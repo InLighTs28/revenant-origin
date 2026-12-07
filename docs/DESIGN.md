@@ -222,6 +222,6 @@ Un désert gris et plat, nuit éternelle, brume épaisse, cendres qui flottent, 
 
 ## 9. Pistes pour plus tard
 
-- **Modèle Figura** : une armure creuse, vide là où il n'y a pas de pièce, avec des yeux de feu d'âme (voir [`FIGURA.md`](FIGURA.md)).
+- **Modèle Figura** : avatar premium, distribué à part (contenu payant, hors de ce dépôt).
 - **HUD propre** (jauge d'Ancrage en flamme, compteur d'âmes, icônes de la Légion), à la manière de ZyoN.
 - **Une masse forgée d'âmes**, propre au Revenant.

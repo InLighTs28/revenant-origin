@@ -19,7 +19,6 @@ This repository is meant to be **studied**. Start here:
 |---|---|
 | [`docs/DESIGN.md`](docs/DESIGN.md) | The design: fantasy, core loop, non-linearity, server balance. *(French)* |
 | [`docs/GUIDE_LECTURE.md`](docs/GUIDE_LECTURE.md) | Reading guide: which file to open first, the techniques each one shows, how to make your own origin. *(French)* |
-| [`docs/FIGURA.md`](docs/FIGURA.md) | The hollow-armor Figura avatar. *(French)* |
 
 ## Content
 
@@ -27,7 +26,6 @@ This repository is meant to be **studied**. Start here:
 |---|---|---|
 | [`datapack/`](datapack) | **Revenant**: the origin, powers, functions, the Ashen Reach dimension, the Path tree | `saves/<world>/datapacks/` |
 | [`resourcepack/`](resourcepack) | **Revenant - Resources**: texts (EN/FR), shadow skins, icons | `resourcepacks/` |
-| [`figura/revenant/`](figura/revenant) | Optional Figura avatar (hollow armor) | `figura/avatars/` |
 | [`tools/`](tools) | The generator that writes the packs, the static checker, the zip/jar builders | — |
 
 **Requirements:** Origins 1.55.0+ and Apoli 1.147.0+ (NeoForge 1.21.1, Overgrown's builds). Since Apoli 1.142 the datapack zip also carries the resources, so the resource pack is optional.
