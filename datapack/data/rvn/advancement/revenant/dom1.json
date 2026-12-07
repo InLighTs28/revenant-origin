@@ -1,0 +1,26 @@
+{
+  "display": {
+    "icon": {
+      "id": "minecraft:chain"
+    },
+    "title": {
+      "translate": "rvn.adv.dom1.t",
+      "fallback": "Dominion I · A Name"
+    },
+    "description": {
+      "translate": "rvn.adv.dom1.d",
+      "fallback": "The realm beyond the veil learns your name.",
+      "color": "#E8E1CF"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "granted": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "parent": "rvn:revenant/bank"
+}

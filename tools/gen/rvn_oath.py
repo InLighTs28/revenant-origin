@@ -46,6 +46,9 @@ power("oath_queue", {
     "condition": score("rvn.respec", ">=", 1),
     "entity_action": seq(
         {"type": "apoli:reset_skills", "tree": f"{NS}:revenant", "refund": True},
+        # rvn.respec = 2 (réinitialisation complète, menu de debug) : on retire aussi les points.
+        {"type": "apoli:if_else", "condition": score("rvn.respec", ">=", 2),
+         "if_action": {"type": "apoli:add_skill_points", "skill_tree": f"{NS}:revenant", "points": -100000}},
         cmd("scoreboard players set @s rvn.respec 0"),
         cmd('title @s actionbar {"translate":"rvn.msg.renounced","fallback":"Your oath is broken. The Threshold opens again (key K).","color":"gold"}')),
 })

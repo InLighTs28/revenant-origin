@@ -1,0 +1,26 @@
+{
+  "display": {
+    "icon": {
+      "id": "minecraft:dragon_head"
+    },
+    "title": {
+      "translate": "rvn.adv.legend.t",
+      "fallback": "Crown of the Dead"
+    },
+    "description": {
+      "translate": "rvn.adv.legend.d",
+      "fallback": "Raise a legendary shadow. There will never be another in this world.",
+      "color": "#E8E1CF"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "granted": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "parent": "rvn:revenant/arise"
+}

@@ -21,3 +21,7 @@ function rvn:hud/sync
 # Les tags « pont » posés par Apoli (rvn.sun, rvn.possessing) ne valent que pour ce tick.
 tag @s remove rvn.sun
 tag @s remove rvn.possessing
+execute if entity @s[tag=rvn.c_iron,advancements={rvn:revenant/oath_iron=false}] run advancement grant @s only rvn:revenant/oath_iron
+execute if entity @s[tag=rvn.c_shadow,advancements={rvn:revenant/oath_shadow=false}] run advancement grant @s only rvn:revenant/oath_shadow
+execute if entity @s[tag=rvn.c_veil,advancements={rvn:revenant/oath_veil=false}] run advancement grant @s only rvn:revenant/oath_veil
+execute if entity @s[tag=rvn.c_vigil,advancements={rvn:revenant/oath_vigil=false}] run advancement grant @s only rvn:revenant/oath_vigil

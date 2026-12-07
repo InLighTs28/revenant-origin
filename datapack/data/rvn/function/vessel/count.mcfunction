@@ -9,3 +9,4 @@ execute if items entity @s armor.feet #rvn:vessel run scoreboard players add @s 
 # Passage à l'état d'Ombre, ou retour dans un corps : un son et un mot.
 execute if score @s rvn.vessel matches 0 unless score @s rvn.vprev matches 0 run function rvn:vessel/to_shade
 execute if score @s rvn.vprev matches 0 unless score @s rvn.vessel matches 0 run function rvn:vessel/to_body
+execute if score @s rvn.vessel matches 4 unless entity @s[advancements={rvn:revenant/fortress=true}] run advancement grant @s only rvn:revenant/fortress

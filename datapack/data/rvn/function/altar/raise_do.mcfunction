@@ -14,3 +14,8 @@ title @s title {"translate":"rvn.msg.dominion","fallback":"Dominion","color":"gr
 playsound minecraft:block.end_portal.spawn player @s ~ ~ ~ 0.5 0.6
 particle minecraft:soul_fire_flame ~ ~1 ~ 1 1 1 0.05 60
 function rvn:altar/menu
+execute if score @s rvn.emp matches 1.. run advancement grant @s only rvn:revenant/dom1
+execute if score @s rvn.emp matches 2.. run advancement grant @s only rvn:revenant/dom2
+execute if score @s rvn.emp matches 3.. run advancement grant @s only rvn:revenant/dom3
+execute if score @s rvn.emp matches 4.. run advancement grant @s only rvn:revenant/dom4
+execute if score @s rvn.emp matches 5.. run advancement grant @s only rvn:revenant/dom5

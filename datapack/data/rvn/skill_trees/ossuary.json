@@ -2,14 +2,14 @@
   "parent": "rvn:call",
   "name": {
     "translate": "rvn.node.ossuary.n",
-    "fallback": "Deep Ossuary"
+    "fallback": "III · Deep Ossuary"
   },
   "description": {
     "translate": "rvn.node.ossuary.d",
     "fallback": "+4 places in the Ossuary."
   },
   "icon": {
-    "texture": "rvn:textures/gui/node/shadow.png",
+    "texture": "minecraft:textures/item/bundle.png",
     "width": 16,
     "height": 16
   },

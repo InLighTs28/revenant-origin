@@ -2,14 +2,14 @@
   "parent": "rvn:grasp",
   "name": {
     "translate": "rvn.node.judgment.n",
-    "fallback": "Ashen Judgment"
+    "fallback": "III · Ashen Judgment"
   },
   "description": {
     "translate": "rvn.node.judgment.d",
     "fallback": "Sneak + primary: drag a target into your realm for a 10 s duel."
   },
   "icon": {
-    "texture": "rvn:textures/gui/node/iron.png",
+    "texture": "minecraft:textures/item/netherite_sword.png",
     "width": 16,
     "height": 16
   },

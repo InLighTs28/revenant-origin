@@ -1,0 +1,26 @@
+{
+  "display": {
+    "icon": {
+      "id": "minecraft:netherite_sword"
+    },
+    "title": {
+      "translate": "rvn.adv.judgment.t",
+      "fallback": "The Verdict"
+    },
+    "description": {
+      "translate": "rvn.adv.judgment.d",
+      "fallback": "Win a duel inside your own realm.",
+      "color": "#E8E1CF"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "granted": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "parent": "rvn:revenant/oath_iron"
+}

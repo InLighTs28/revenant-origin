@@ -2,14 +2,14 @@
   "parent": "rvn:oath_veil",
   "name": {
     "translate": "rvn.node.night.n",
-    "fallback": "Night Harvest"
+    "fallback": "II · Night Harvest"
   },
   "description": {
     "translate": "rvn.node.night.d",
     "fallback": "At night, every kill gives +1 soul."
   },
   "icon": {
-    "texture": "rvn:textures/gui/node/realm.png",
+    "texture": "minecraft:textures/item/clock_32.png",
     "width": 16,
     "height": 16
   },

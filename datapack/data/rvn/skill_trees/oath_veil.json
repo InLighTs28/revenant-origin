@@ -2,14 +2,14 @@
   "parent": "rvn:revenant",
   "name": {
     "translate": "rvn.node.oath_veil.n",
-    "fallback": "OATH OF THE VEIL · The Ferryman"
+    "fallback": "I · OATH OF THE VEIL · The Ferryman"
   },
   "description": {
     "translate": "rvn.node.oath_veil.d",
-    "fallback": "The veil is your road. Signature: Veil Step (secondary). Crossing the veil costs no souls."
+    "fallback": "The veil is your road. Signature: Veil Step (secondary). Crossing the veil costs no souls. Start of a branch: closes the other three oaths."
   },
   "icon": {
-    "texture": "rvn:textures/gui/node/realm.png",
+    "texture": "minecraft:textures/item/ender_eye.png",
     "width": 16,
     "height": 16
   },

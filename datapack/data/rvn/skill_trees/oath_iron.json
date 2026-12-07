@@ -2,14 +2,14 @@
   "parent": "rvn:revenant",
   "name": {
     "translate": "rvn.node.oath_iron.n",
-    "fallback": "OATH OF IRON · The Tyrant"
+    "fallback": "I · OATH OF IRON · The Tyrant"
   },
   "description": {
     "translate": "rvn.node.oath_iron.d",
-    "fallback": "You become the fortress. Signature: Shell of Sighs (secondary). Only one shadow may walk with you."
+    "fallback": "You become the fortress. Signature: Shell of Sighs (secondary). Only one shadow may walk with you. Start of a branch: closes the other three oaths."
   },
   "icon": {
-    "texture": "rvn:textures/gui/node/iron.png",
+    "texture": "minecraft:textures/item/netherite_chestplate.png",
     "width": 16,
     "height": 16
   },

@@ -1,0 +1,26 @@
+{
+  "display": {
+    "icon": {
+      "id": "minecraft:golden_apple"
+    },
+    "title": {
+      "translate": "rvn.adv.reprieve.t",
+      "fallback": "Not Today"
+    },
+    "description": {
+      "translate": "rvn.adv.reprieve.d",
+      "fallback": "Hold an ally back from the edge of death.",
+      "color": "#E8E1CF"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "granted": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "parent": "rvn:revenant/oath_vigil"
+}

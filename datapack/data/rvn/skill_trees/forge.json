@@ -2,14 +2,14 @@
   "parent": "rvn:tempered",
   "name": {
     "translate": "rvn.node.forge.n",
-    "fallback": "Forge of the Vessel"
+    "fallback": "III · Forge of the Vessel"
   },
   "description": {
     "translate": "rvn.node.forge.d",
     "fallback": "At the Altar: infuse each worn armor piece (+1 armor, +0.5 toughness), 30 souls each."
   },
   "icon": {
-    "texture": "rvn:textures/gui/node/iron.png",
+    "texture": "minecraft:textures/item/netherite_upgrade_smithing_template.png",
     "width": 16,
     "height": 16
   },

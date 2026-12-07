@@ -13,8 +13,13 @@ The first playable draft of the Revenant. Nothing is balanced yet, nothing has b
 - Grave Smash, Shell of Sighs, Grasp of the Dead, Ashen Judgment, Veil Crossing, Usurpation.
 - English and French texts.
 
-## Unreleased
+## 0.1.0-alpha.2
 - Origin screen reskin (iron frame, ash background, soul-flame impact, illustrated banner).
 - Lore-only descriptions; every rule moved to custom badges.
 - The four Oaths (Iron, Shadows, Veil, Vigil) chosen at Dominion 2, renounceable at the Altar.
 - Figura avatar removed from this repository (paid content, distributed separately).
+- Origin screen v2: chipped hammered-iron frame, corner claws, skull clasp, soul veins, cracked ash ground, crowned name plate, vertebra scroll bar.
+- Path tree: clean vanilla icons, ranks I to IV, clear start (oaths) and end (keystones).
+- 20 advancements telling the Revenant's story (Dominion I to V, oaths, Rise, Crown of the Dead...).
+- Debug menu: /function rvn:debug (operator).
+- tools/make_playable.py: rebuild + package a playable version in one command.

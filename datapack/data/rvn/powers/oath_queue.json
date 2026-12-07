@@ -17,6 +17,20 @@
         "refund": true
       },
       {
+        "type": "apoli:if_else",
+        "condition": {
+          "type": "apoli:scoreboard",
+          "objective": "rvn.respec",
+          "comparison": ">=",
+          "compare_to": 2
+        },
+        "if_action": {
+          "type": "apoli:add_skill_points",
+          "skill_tree": "rvn:revenant",
+          "points": -100000
+        }
+      },
+      {
         "type": "apoli:execute_command",
         "command": "scoreboard players set @s rvn.respec 0"
       },

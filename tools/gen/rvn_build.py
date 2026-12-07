@@ -1337,6 +1337,7 @@ wfn("hud/sync", """
 
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "rvn_v2.py"), encoding="utf-8").read())
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "rvn_oath.py"), encoding="utf-8").read())
+exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "rvn_extra.py"), encoding="utf-8").read())
 
 # ===========================================================================
 # 5. Langues (resource pack)

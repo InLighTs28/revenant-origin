@@ -2,14 +2,14 @@
   "parent": "rvn:oath_iron",
   "name": {
     "translate": "rvn.node.tempered.n",
-    "fallback": "Tempered Iron"
+    "fallback": "II · Tempered Iron"
   },
   "description": {
     "translate": "rvn.node.tempered.d",
     "fallback": "In Fortress (4 pieces): +1 armor toughness and +20 % knockback resistance more."
   },
   "icon": {
-    "texture": "rvn:textures/gui/node/iron.png",
+    "texture": "minecraft:textures/item/iron_ingot.png",
     "width": 16,
     "height": 16
   },

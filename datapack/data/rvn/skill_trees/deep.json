@@ -2,14 +2,14 @@
   "parent": "rvn:throne",
   "name": {
     "translate": "rvn.node.deep.n",
-    "fallback": "Deep Anchor"
+    "fallback": "III · Deep Anchor"
   },
   "description": {
     "translate": "rvn.node.deep.d",
     "fallback": "As a Shade, your Anchor only fades under the sun."
   },
   "icon": {
-    "texture": "rvn:textures/gui/node/realm.png",
+    "texture": "minecraft:textures/block/lodestone_top.png",
     "width": 16,
     "height": 16
   },

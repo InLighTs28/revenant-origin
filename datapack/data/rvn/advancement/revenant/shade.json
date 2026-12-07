@@ -1,0 +1,26 @@
+{
+  "display": {
+    "icon": {
+      "id": "minecraft:phantom_membrane"
+    },
+    "title": {
+      "translate": "rvn.adv.shade.t",
+      "fallback": "Hollow"
+    },
+    "description": {
+      "translate": "rvn.adv.shade.d",
+      "fallback": "Take off every piece of iron and see what is left of you.",
+      "color": "#E8E1CF"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "granted": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "parent": "rvn:revenant/root"
+}

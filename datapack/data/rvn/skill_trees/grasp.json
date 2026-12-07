@@ -2,14 +2,14 @@
   "parent": "rvn:oath_iron",
   "name": {
     "translate": "rvn.node.grasp.n",
-    "fallback": "Grasp of the Dead"
+    "fallback": "II · Grasp of the Dead"
   },
   "description": {
     "translate": "rvn.node.grasp.d",
     "fallback": "Ternary power (no echo nearby): a claw pulls every target 8 blocks ahead towards you."
   },
   "icon": {
-    "texture": "rvn:textures/gui/node/iron.png",
+    "texture": "minecraft:textures/item/chain.png",
     "width": 16,
     "height": 16
   },

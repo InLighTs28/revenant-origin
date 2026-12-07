@@ -2,14 +2,14 @@
   "parent": "rvn:dusk",
   "name": {
     "translate": "rvn.node.k_shadow.n",
-    "fallback": "KEYSTONE · King of Graves"
+    "fallback": "IV · KEYSTONE · King of Graves"
   },
   "description": {
     "translate": "rvn.node.k_shadow.d",
-    "fallback": "+1 shadow active at once, and your shadows slowly mend."
+    "fallback": "+1 shadow active at once, and your shadows slowly mend. End of the branch."
   },
   "icon": {
-    "texture": "rvn:textures/gui/node/key.png",
+    "texture": "minecraft:textures/item/nether_star.png",
     "width": 16,
     "height": 16
   },

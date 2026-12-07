@@ -1,0 +1,26 @@
+{
+  "display": {
+    "icon": {
+      "id": "minecraft:goat_horn"
+    },
+    "title": {
+      "translate": "rvn.adv.dom2.t",
+      "fallback": "Dominion II · The Threshold"
+    },
+    "description": {
+      "translate": "rvn.adv.dom2.d",
+      "fallback": "Four oaths wait beyond the Threshold. Press K.",
+      "color": "#E8E1CF"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "granted": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "parent": "rvn:revenant/dom1"
+}

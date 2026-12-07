@@ -20,3 +20,5 @@ effect give @s minecraft:saturation 1 20 true
 execute store result score @s rvn.name run random value 0..11
 # Départ « au plus bas » : aucune armure offerte. S'effacer ne tue pas, ça renvoie dans les Confins.
 function rvn:origin/welcome
+advancement revoke @s from rvn:revenant/root
+advancement grant @s only rvn:revenant/root

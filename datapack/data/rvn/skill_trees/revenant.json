@@ -5,10 +5,10 @@
   },
   "description": {
     "translate": "rvn.tree.desc",
-    "fallback": "Swear one oath (4 points: Dominion 1 and 2), then grow its branch. Points: 2 per Dominion tier, 1 per legendary shadow. An oath can be renounced at your Altar."
+    "fallback": "START: the four oaths, top row (rank I, 4 points = Dominion 1 + 2). Then go down your branch. END: the keystone at the bottom (rank IV). Points: 2 per Dominion tier, 1 per legendary shadow. Renounce at your Altar."
   },
   "icon": {
-    "texture": "rvn:textures/gui/node/root.png",
+    "texture": "minecraft:textures/item/iron_chestplate.png",
     "width": 16,
     "height": 16
   },

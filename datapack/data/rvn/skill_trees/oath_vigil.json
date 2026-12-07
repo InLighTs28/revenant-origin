@@ -2,14 +2,14 @@
   "parent": "rvn:revenant",
   "name": {
     "translate": "rvn.node.oath_vigil.n",
-    "fallback": "OATH OF THE VIGIL · The Keeper"
+    "fallback": "I · OATH OF THE VIGIL · The Keeper"
   },
   "description": {
     "translate": "rvn.node.oath_vigil.d",
-    "fallback": "You guard the living. Signature: Soul Bulwark (secondary), a shield for every ally around you."
+    "fallback": "You guard the living. Signature: Soul Bulwark (secondary), a shield for every ally around you. Start of a branch: closes the other three oaths."
   },
   "icon": {
-    "texture": "rvn:textures/gui/node/soul.png",
+    "texture": "minecraft:textures/item/totem_of_undying.png",
     "width": 16,
     "height": 16
   },

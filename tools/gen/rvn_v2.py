@@ -347,9 +347,9 @@ L("rvn.msg.point", "+1 Path point · press K", "+1 point de Voie · touche K")
 wjson(f"data/{NS}/skill_trees/revenant.json", {
     "name": T("rvn.tree.name", "THE FOUR OATHS", "LES QUATRE SERMENTS"),
     "description": T("rvn.tree.desc",
-        "Swear one oath (4 points: Dominion 1 and 2), then grow its branch. Points: 2 per Dominion tier, 1 per legendary shadow. An oath can be renounced at your Altar.",
-        "Prête un serment (4 points : paliers d'Emprise 1 et 2), puis fais pousser sa branche. Points : 2 par palier d'Emprise, 1 par ombre légendaire. Un serment se renie à l'Autel."),
-    "icon": {"texture": f"{NS}:textures/gui/node/root.png", "width": 16, "height": 16},
+        "START: the four oaths, top row (rank I, 4 points = Dominion 1 + 2). Then go down your branch. END: the keystone at the bottom (rank IV). Points: 2 per Dominion tier, 1 per legendary shadow. Renounce at your Altar.",
+        "DÉBUT : les quatre serments, en haut (rang I, 4 points = Emprise 1 + 2). Puis on descend sa branche. FIN : la clé de voûte, en bas (rang IV). Points : 2 par palier d'Emprise, 1 par ombre légendaire. On renie à l'Autel."),
+    "icon": {"texture": "minecraft:textures/item/iron_chestplate.png", "width": 16, "height": 16},
     "frame": "challenge",
     "background": f"{NS}:textures/gui/advancements/ash.png",
     "auto_grant": False, "refundable": True,
@@ -435,7 +435,27 @@ NODES = [
      "KEYSTONE · Beacon", "Every 10 s, allies within 8 blocks slowly regenerate.",
      "CLÉ · Phare", "Toutes les 10 s, les alliés à 8 blocs se régénèrent doucement."),
 ]
+# Icônes : des textures du jeu (propres, lisibles, reconnues d'un coup d'œil).
+ICONS = {
+    "oath_iron": "item/netherite_chestplate", "grasp": "item/chain", "tempered": "item/iron_ingot",
+    "judgment": "item/netherite_sword", "forge": "item/netherite_upgrade_smithing_template", "k_iron": "item/netherite_ingot",
+    "oath_shadow": "item/echo_shard", "legion": "item/bone", "call": "item/goat_horn",
+    "dusk": "item/phantom_membrane", "ossuary": "item/bundle", "k_shadow": "item/nether_star",
+    "oath_veil": "item/ender_eye", "throne": "block/respawn_anchor_top_off", "night": "item/clock_32",
+    "deep": "block/lodestone_top", "mist": "item/ender_pearl", "k_realm": "item/heart_of_the_sea",
+    "oath_vigil": "item/totem_of_undying", "pact": "item/lead", "reprieve": "item/golden_apple",
+    "lantern": "item/soul_lantern", "guard": "item/turtle_helmet", "k_vigil": "block/beacon",
+}
+RANK = ["I", "II", "III", "IV"]
 for (nid, parent, icon, x, y, cost, frame, tags, pw, en_n, en_d, fr_n, fr_d) in NODES:
+    # Rang dans le nom (I = serment, en haut ; IV = clé de voûte, la fin de la branche).
+    en_n, fr_n = f"{RANK[y]} · {en_n}", f"{RANK[y]} · {fr_n}"
+    if y == 0:
+        en_d += " Start of a branch: closes the other three oaths."
+        fr_d += " Début d'une branche : ferme les trois autres serments."
+    if y == 3:
+        en_d += " End of the branch."
+        fr_d += " Fin de la branche."
     powers = [f"{NS}:{p}" for p in pw]
     if tags:
         # Pouvoir « drapeau » : il pose des tags tant que le nœud est acquis (les fonctions lisent les tags).
@@ -450,7 +470,7 @@ for (nid, parent, icon, x, y, cost, frame, tags, pw, en_n, en_d, fr_n, fr_d) in 
     node = {"parent": f"{NS}:{parent}",
             "name": T(f"rvn.node.{nid}.n", en_n, fr_n),
             "description": T(f"rvn.node.{nid}.d", en_d, fr_d),
-            "icon": {"texture": f"{NS}:textures/gui/node/{icon}.png", "width": 16, "height": 16},
+            "icon": {"texture": f"minecraft:textures/{ICONS[nid]}.png", "width": 16, "height": 16},
             "frame": frame, "cost": {"points": cost}, "placement": [x, y], "powers": powers}
     if nid in OATHS:
         # Les quatre serments s'excluent : c'est le « choix de classe ».

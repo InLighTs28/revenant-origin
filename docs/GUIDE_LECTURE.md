@@ -86,6 +86,12 @@ Chaque texte est `{"translate": "rvn.xxx", "fallback": "English text"}`. Le *fal
 - **Bannière** : une image coupée en tranches de **12 px** (la hauteur d'une ligne), chacune devient un caractère d'une police bitmap (`assets/rvn/font/slice.json`). La description affiche ces caractères les uns sous les autres.
 - **Description = lore, badges = règles** : la description d'un pouvoir raconte, sans chiffres. Touches, coûts et valeurs sont dans les badges (`origins:tooltip`, icônes maison 16×16). Les textes sont dans `tools/gen/rvn_lore.py`.
 
+### 2.12 Les avancements comme récit
+Chaque avancement n'a qu'un critère `minecraft:impossible` : le jeu ne le donne jamais seul, ce sont les fonctions qui font `advancement grant` au bon moment (`tools/gen/rvn_extra.py`, fonction `hook()`).
+
+### 2.13 Tester vite : le menu de debug
+`/function rvn:debug` (opérateur) : boutons cliquables pour passer en Ombre, donner une armure, des âmes, monter l'Emprise, remplir l'Ossuaire, faire apparaître un écho, aller au royaume, remettre tout à zéro.
+
 ### 2.11 Un « choix de classe » avec l'arbre natif
 Les quatre serments sont quatre nœuds frères avec `excludes` mutuels : en prendre un ferme les autres. Chaque nœud donne sa signature (`powers`) et un pouvoir « drapeau » qui pose des tags (`rvn.c_iron`…) lus par les fonctions. Renier = l'action `apoli:reset_skills` avec `refund: true`, déclenchée depuis une fonction par un score file d'attente (`rvn.respec`).
 

@@ -2,14 +2,14 @@
   "parent": "rvn:oath_shadow",
   "name": {
     "translate": "rvn.node.call.n",
-    "fallback": "Call of the Grave"
+    "fallback": "II · Call of the Grave"
   },
   "description": {
     "translate": "rvn.node.call.d",
     "fallback": "+15 % chance to raise a shadow."
   },
   "icon": {
-    "texture": "rvn:textures/gui/node/shadow.png",
+    "texture": "minecraft:textures/item/goat_horn.png",
     "width": 16,
     "height": 16
   },

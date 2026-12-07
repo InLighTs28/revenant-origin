@@ -1,0 +1,26 @@
+{
+  "display": {
+    "icon": {
+      "id": "minecraft:ender_pearl"
+    },
+    "title": {
+      "translate": "rvn.adv.oath_veil.t",
+      "fallback": "Oath of the Veil"
+    },
+    "description": {
+      "translate": "rvn.adv.oath_veil.d",
+      "fallback": "You swore that no wall of this world would hold you.",
+      "color": "#E8E1CF"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "granted": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "parent": "rvn:revenant/dom2"
+}

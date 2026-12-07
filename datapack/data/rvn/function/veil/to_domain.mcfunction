@@ -4,3 +4,4 @@ function rvn:veil/to_domain_m with storage rvn:tmp dom
 scoreboard players set @s rvn.rtick 0
 playsound minecraft:ambient.soul_sand_valley.additions player @s ~ ~ ~ 1 0.5
 effect give @s minecraft:darkness 2 0 true
+advancement grant @s only rvn:revenant/crossing

@@ -2,14 +2,14 @@
   "parent": "rvn:legion",
   "name": {
     "translate": "rvn.node.dusk.n",
-    "fallback": "Dusk Shadows"
+    "fallback": "III · Dusk Shadows"
   },
   "description": {
     "translate": "rvn.node.dusk.d",
     "fallback": "Your shadows endure daylight."
   },
   "icon": {
-    "texture": "rvn:textures/gui/node/shadow.png",
+    "texture": "minecraft:textures/item/phantom_membrane.png",
     "width": 16,
     "height": 16
   },

@@ -2,14 +2,14 @@
   "parent": "rvn:deep",
   "name": {
     "translate": "rvn.node.k_realm.n",
-    "fallback": "KEYSTONE · Sovereign"
+    "fallback": "IV · KEYSTONE · Sovereign"
   },
   "description": {
     "translate": "rvn.node.k_realm.d",
-    "fallback": "Every soul you bank at the Altar counts for 1.25."
+    "fallback": "Every soul you bank at the Altar counts for 1.25. End of the branch."
   },
   "icon": {
-    "texture": "rvn:textures/gui/node/key.png",
+    "texture": "minecraft:textures/item/heart_of_the_sea.png",
     "width": 16,
     "height": 16
   },

@@ -20,3 +20,5 @@ execute at @e[tag=rvn.esel] run particle minecraft:reverse_portal ~ ~ ~ 0.3 0.6 
 playsound minecraft:entity.warden.emerge player @a ~ ~ ~ 0.5 1.6
 title @s actionbar {"translate":"rvn.msg.arise","fallback":"Rise.","color":"dark_purple","bold":true}
 kill @e[tag=rvn.esel]
+advancement grant @s only rvn:revenant/arise
+execute if score #c rvn.tmp matches 4.. run advancement grant @s only rvn:revenant/legend

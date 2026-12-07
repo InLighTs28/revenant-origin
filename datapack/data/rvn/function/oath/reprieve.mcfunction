@@ -14,3 +14,4 @@ execute as @a[tag=rvn.saved] at @s run particle minecraft:soul_fire_flame ~ ~1 ~
 execute as @a[tag=rvn.saved] at @s run playsound minecraft:item.totem.use player @a ~ ~ ~ 0.4 1.6
 title @a[tag=rvn.saved] actionbar {"translate":"rvn.msg.reprieved","fallback":"A Revenant holds you back from death.","color":"#6FECDE"}
 tag @a remove rvn.saved
+advancement grant @s only rvn:revenant/reprieve

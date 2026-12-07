@@ -2,14 +2,14 @@
   "parent": "rvn:oath_shadow",
   "name": {
     "translate": "rvn.node.legion.n",
-    "fallback": "Wider Legion"
+    "fallback": "II · Wider Legion"
   },
   "description": {
     "translate": "rvn.node.legion.d",
     "fallback": "+1 shadow active at once."
   },
   "icon": {
-    "texture": "rvn:textures/gui/node/shadow.png",
+    "texture": "minecraft:textures/item/bone.png",
     "width": 16,
     "height": 16
   },

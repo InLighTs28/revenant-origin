@@ -2,14 +2,14 @@
   "parent": "rvn:reprieve",
   "name": {
     "translate": "rvn.node.guard.n",
-    "fallback": "Warding Shadows"
+    "fallback": "III · Warding Shadows"
   },
   "description": {
     "translate": "rvn.node.guard.d",
     "fallback": "Your shadows grant Resistance to every player standing near them."
   },
   "icon": {
-    "texture": "rvn:textures/gui/node/soul.png",
+    "texture": "minecraft:textures/item/turtle_helmet.png",
     "width": 16,
     "height": 16
   },

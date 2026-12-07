@@ -2,14 +2,14 @@
   "parent": "rvn:oath_veil",
   "name": {
     "translate": "rvn.node.throne.n",
-    "fallback": "The Throne"
+    "fallback": "II · The Throne"
   },
   "description": {
     "translate": "rvn.node.throne.d",
     "fallback": "Unlocks the Throne at the Altar: sneak on it 3 s to recover all your health."
   },
   "icon": {
-    "texture": "rvn:textures/gui/node/realm.png",
+    "texture": "minecraft:textures/block/respawn_anchor_top_off.png",
     "width": 16,
     "height": 16
   },

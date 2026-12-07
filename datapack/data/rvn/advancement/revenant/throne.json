@@ -1,0 +1,26 @@
+{
+  "display": {
+    "icon": {
+      "id": "minecraft:respawn_anchor"
+    },
+    "title": {
+      "translate": "rvn.adv.throne.t",
+      "fallback": "Seat of Ash"
+    },
+    "description": {
+      "translate": "rvn.adv.throne.d",
+      "fallback": "Sit on your Throne and let the realm stitch you back together.",
+      "color": "#E8E1CF"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "granted": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "parent": "rvn:revenant/bank"
+}

@@ -9,3 +9,4 @@ scoreboard players set @s rvn.souls 0
 playsound minecraft:particle.soul_escape player @s ~ ~ ~ 1 0.6
 particle minecraft:sculk_soul ~ ~1 ~ 0.5 0.5 0.5 0.05 30
 function rvn:altar/menu
+advancement grant @s only rvn:revenant/bank

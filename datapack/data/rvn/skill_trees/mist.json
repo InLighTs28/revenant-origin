@@ -2,14 +2,14 @@
   "parent": "rvn:night",
   "name": {
     "translate": "rvn.node.mist.n",
-    "fallback": "Mistwalker"
+    "fallback": "III · Mistwalker"
   },
   "description": {
     "translate": "rvn.node.mist.d",
     "fallback": "Veil Step reaches 14 blocks and costs no soul."
   },
   "icon": {
-    "texture": "rvn:textures/gui/node/realm.png",
+    "texture": "minecraft:textures/item/ender_pearl.png",
     "width": 16,
     "height": 16
   },

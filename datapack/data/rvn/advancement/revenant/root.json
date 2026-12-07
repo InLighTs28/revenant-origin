@@ -1,0 +1,26 @@
+{
+  "display": {
+    "icon": {
+      "id": "minecraft:iron_chestplate"
+    },
+    "title": {
+      "translate": "rvn.adv.root.t",
+      "fallback": "The Ironbound"
+    },
+    "description": {
+      "translate": "rvn.adv.root.d",
+      "fallback": "The flesh let go. The soul did not.",
+      "color": "#E8E1CF"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false,
+    "background": "rvn:textures/gui/advancements/ash.png"
+  },
+  "criteria": {
+    "granted": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

@@ -2,14 +2,14 @@
   "parent": "rvn:judgment",
   "name": {
     "translate": "rvn.node.k_iron.n",
-    "fallback": "KEYSTONE · Indestructible"
+    "fallback": "IV · KEYSTONE · Indestructible"
   },
   "description": {
     "translate": "rvn.node.k_iron.d",
-    "fallback": "The Shell fills twice as fast and holds twice as much."
+    "fallback": "The Shell fills twice as fast and holds twice as much. End of the branch."
   },
   "icon": {
-    "texture": "rvn:textures/gui/node/key.png",
+    "texture": "minecraft:textures/item/netherite_ingot.png",
     "width": 16,
     "height": 16
   },

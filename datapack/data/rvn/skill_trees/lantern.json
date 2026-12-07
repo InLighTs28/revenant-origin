@@ -2,14 +2,14 @@
   "parent": "rvn:pact",
   "name": {
     "translate": "rvn.node.lantern.n",
-    "fallback": "Soul Lantern"
+    "fallback": "III · Soul Lantern"
   },
   "description": {
     "translate": "rvn.node.lantern.d",
     "fallback": "Hostile creatures within 16 blocks of you glow for everyone."
   },
   "icon": {
-    "texture": "rvn:textures/gui/node/soul.png",
+    "texture": "minecraft:textures/item/soul_lantern.png",
     "width": 16,
     "height": 16
   },

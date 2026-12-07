@@ -1,0 +1,26 @@
+{
+  "display": {
+    "icon": {
+      "id": "minecraft:echo_shard"
+    },
+    "title": {
+      "translate": "rvn.adv.first_soul.t",
+      "fallback": "First Breath"
+    },
+    "description": {
+      "translate": "rvn.adv.first_soul.d",
+      "fallback": "Tear a soul from a living thing and drink it.",
+      "color": "#E8E1CF"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "granted": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "parent": "rvn:revenant/root"
+}
