@@ -12,3 +12,9 @@ The first playable draft of the Revenant. Nothing is balanced yet, nothing has b
 - The Three Paths skill tree (Iron, Shadows, Realm) with exclusive keystones.
 - Grave Smash, Shell of Sighs, Grasp of the Dead, Ashen Judgment, Veil Crossing, Usurpation.
 - English and French texts.
+
+## Unreleased
+- Origin screen reskin (iron frame, ash background, soul-flame impact, illustrated banner).
+- Lore-only descriptions; every rule moved to custom badges.
+- The four Oaths (Iron, Shadows, Veil, Vigil) chosen at Dominion 2, renounceable at the Altar.
+- Figura avatar removed from this repository (paid content, distributed separately).

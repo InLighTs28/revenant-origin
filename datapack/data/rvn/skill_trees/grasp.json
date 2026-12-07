@@ -1,5 +1,5 @@
 {
-  "parent": "rvn:shell",
+  "parent": "rvn:oath_iron",
   "name": {
     "translate": "rvn.node.grasp.n",
     "fallback": "Grasp of the Dead"

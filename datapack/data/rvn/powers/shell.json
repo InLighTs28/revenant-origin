@@ -6,15 +6,17 @@
   },
   "description": {
     "translate": "rvn.power.shell.desc",
-    "fallback": "§7§f[Secondary]§7 Your hits (and a little the hits you take) fill a reserve. Release it as §aabsorption§7 for 4 s; press again within those 4 s to turn what is left into §ahealing§7. Cooldown 12 s. §8(Path of Iron)"
+    "fallback": "The violence you deal and endure seeps into your plates as sighs. Release them as a shell, then as healing.",
+    "color": "#E8E1CF"
   },
   "badges": [
     {
       "type": "origins:tooltip",
-      "sprite": "origins:textures/gui/badge/isaacfanta/active.png",
+      "sprite": "rvn:textures/gui/badge/iron.png",
+      "fallback": "origins:textures/gui/badge/isaacfanta/info.png",
       "text": {
         "translate": "rvn.badge.shell",
-        "fallback": "§3§lSHELL OF SIGHS\n§fYour hit §8→ §7+1.5 reserve\n§fHit taken §8→ §7+0.5 reserve\n§fMax §8→ §78 HP\n§fPress §8→ §7absorption 4 s\n§fPress again §8→ §7heal what is left\n§fCooldown §8→ §712 s"
+        "fallback": "§3§lSHELL OF SIGHS\n§bYour hit §3→ §f+1.5 reserve\n§bHit taken §3→ §f+0.5 reserve\n§bMax §3→ §f8 HP\n§bPress §3→ §fabsorption 4 s\n§bPress again §3→ §fheal what is left\n§bCooldown §3→ §f12 s"
       }
     }
   ],

@@ -2,19 +2,30 @@
   "type": "apoli:active_self",
   "name": {
     "translate": "rvn.power.crossing.name",
-    "fallback": "§8Veil Crossing"
+    "fallback": "§3Veil Crossing"
   },
   "description": {
     "translate": "rvn.power.crossing.desc",
-    "fallback": "§7§f[Sneak + Secondary]§7 Cross the veil. From the world: costs §f5 carried souls§7 and takes you to your Altar. From the Ashen Reach: brings you back where you left. Cooldown 30 s."
+    "fallback": "The veil is thin for you. Step through it to your Altar, and step back to where you left the world.",
+    "color": "#E8E1CF"
   },
   "badges": [
     {
       "type": "origins:tooltip",
-      "sprite": "origins:textures/gui/badge/isaacfanta/info.png",
+      "sprite": "rvn:textures/gui/badge/realm.png",
+      "fallback": "origins:textures/gui/badge/isaacfanta/info.png",
       "text": {
         "translate": "rvn.badge.crossing",
-        "fallback": "§8§lASHEN REACH\n§fYour domain §8→ §7a grey wasteland, yours alone\n§fInside §8→ §aRegeneration I§7, no fading\n§fAltar §8→ §7right-click: bank souls, Dominion, build\n§fBed §8→ §7you may respawn in your realm"
+        "fallback": "§3§lASHEN REACH\n§bYour domain §3→ §fa grey wasteland, yours alone\n§bInside §3→ §aRegeneration I§f, no fading\n§bAltar §3→ §fright-click: bank souls, Dominion, build\n§bBed §3→ §fyou may respawn in your realm"
+      }
+    },
+    {
+      "type": "origins:tooltip",
+      "sprite": "rvn:textures/gui/badge/key.png",
+      "fallback": "origins:textures/gui/badge/isaacfanta/info.png",
+      "text": {
+        "translate": "rvn.badge.crossing2",
+        "fallback": "§6§lVEIL CROSSING\n§bKey §3→ §fsneak + secondary\n§bFrom the world §3→ §f5 carried souls, to your Altar\n§bFrom the Reach §3→ §fback where you left\n§bCooldown §3→ §f30 s"
       }
     }
   ],

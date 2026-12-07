@@ -6,15 +6,17 @@
   },
   "description": {
     "translate": "rvn.power.souls.desc",
-    "fallback": "§7Every kill tears out a soul: §a+1 soul and +½ heart§7 (player §a+5§7, boss §a+25§7). You can only §fcarry§7 so many: when you die you §close half§7 of them. Bank them at your §fAltar§7 to keep them safe and spend them."
+    "fallback": "Each life you end tears a soul loose, and you drink it in. What you carry can be lost; what you lay on your Altar is yours forever.",
+    "color": "#E8E1CF"
   },
   "badges": [
     {
       "type": "origins:tooltip",
-      "sprite": "origins:textures/gui/badge/isaacfanta/bar.png",
+      "sprite": "rvn:textures/gui/badge/soul.png",
+      "fallback": "origins:textures/gui/badge/isaacfanta/info.png",
       "text": {
         "translate": "rvn.badge.souls",
-        "fallback": "§3§lSOULS\n§fCreature §8→ §a+1§7, +½ heart\n§fPlayer §8→ §a+5§7, +1 heart\n§fBoss §8→ §a+25§7, +4 hearts\n§fCarry limit §8→ §750 + 50 per Dominion tier\n§fDeath §8→ §chalf the carried souls are lost"
+        "fallback": "§3§lSOULS\n§bCreature §3→ §a+1§f, +½ heart\n§bPlayer §3→ §a+5§f, +1 heart\n§bBoss §3→ §a+25§f, +4 hearts\n§bCarry limit §3→ §f50 + 50 per Dominion tier\n§bDeath §3→ §chalf the carried souls are lost"
       }
     }
   ],

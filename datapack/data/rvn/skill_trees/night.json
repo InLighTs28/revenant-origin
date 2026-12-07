@@ -1,5 +1,5 @@
 {
-  "parent": "rvn:veil",
+  "parent": "rvn:oath_veil",
   "name": {
     "translate": "rvn.node.night.n",
     "fallback": "Night Harvest"
@@ -18,7 +18,7 @@
     "points": 1
   },
   "placement": [
-    10,
+    8,
     1
   ],
   "powers": [

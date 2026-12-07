@@ -1,5 +1,5 @@
 {
-  "parent": "rvn:knights",
+  "parent": "rvn:oath_shadow",
   "name": {
     "translate": "rvn.node.legion.n",
     "fallback": "Wider Legion"
@@ -18,7 +18,7 @@
     "points": 1
   },
   "placement": [
-    4,
+    3,
     1
   ],
   "powers": [

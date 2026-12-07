@@ -1,0 +1,59 @@
+{
+  "type": "apoli:simple",
+  "name": {
+    "translate": "rvn.power.oaths.name",
+    "fallback": "§6The Four Oaths"
+  },
+  "description": {
+    "translate": "rvn.power.oaths.desc",
+    "fallback": "When your Dominion reaches its second tier, your Altar opens the Threshold. There you swear one oath, and it shapes all you will become. Hover the badges to read them.",
+    "color": "#E8E1CF"
+  },
+  "badges": [
+    {
+      "type": "origins:tooltip",
+      "sprite": "rvn:textures/gui/badge/iron.png",
+      "fallback": "origins:textures/gui/badge/isaacfanta/info.png",
+      "text": {
+        "translate": "rvn.badge.oath_iron",
+        "fallback": "§f§lOATH OF IRON §3· §fThe Tyrant\n§bRole §3→ §ffront line, duels\n§bSignature §3→ §fShell of Sighs\n§bBranch §3→ §fGrasp, Judgment, Forge\n§bPrice §3→ §cone shadow at a time"
+      }
+    },
+    {
+      "type": "origins:tooltip",
+      "sprite": "rvn:textures/gui/badge/shadow.png",
+      "fallback": "origins:textures/gui/badge/isaacfanta/info.png",
+      "text": {
+        "translate": "rvn.badge.oath_shadow",
+        "fallback": "§5§lOATH OF SHADOWS §3· §fThe Necromancer\n§bRole §3→ §fan army of shadows\n§bSignature §3→ §fRally\n§bBranch §3→ §fwider Legion, dusk shadows, King of Graves\n§bGift §3→ §fknight shadows, +1 shadow at once"
+      }
+    },
+    {
+      "type": "origins:tooltip",
+      "sprite": "rvn:textures/gui/badge/realm.png",
+      "fallback": "origins:textures/gui/badge/isaacfanta/info.png",
+      "text": {
+        "translate": "rvn.badge.oath_veil",
+        "fallback": "§6§lOATH OF THE VEIL §3· §fThe Ferryman\n§bRole §3→ §fmobility, the realm\n§bSignature §3→ §fVeil Step\n§bBranch §3→ §fThrone, Night Harvest, Sovereign\n§bGift §3→ §fcrossing the veil is free"
+      }
+    },
+    {
+      "type": "origins:tooltip",
+      "sprite": "rvn:textures/gui/badge/soul.png",
+      "fallback": "origins:textures/gui/badge/isaacfanta/info.png",
+      "text": {
+        "translate": "rvn.badge.oath_vigil",
+        "fallback": "§b§lOATH OF THE VIGIL §3· §fThe Keeper\n§bRole §3→ §fprotect your allies\n§bSignature §3→ §fSoul Bulwark\n§bBranch §3→ §fPact, Reprieve, Lantern, Beacon\n§bGift §3→ §fyour allies' kills feed you too (Pact)"
+      }
+    },
+    {
+      "type": "origins:tooltip",
+      "sprite": "rvn:textures/gui/badge/oath.png",
+      "fallback": "origins:textures/gui/badge/isaacfanta/info.png",
+      "text": {
+        "translate": "rvn.badge.oath_rule",
+        "fallback": "§6§lTHE THRESHOLD\n§bWhen §3→ §fDominion 2 (an oath costs 4 points)\n§bWhere §3→ §fPath tree, key K\n§bSignature key §3→ §fsecondary, standing\n§bRenounce §3→ §fat the Altar, 100 banked souls, points refunded\n§bOne per world §3→ §fonly one player can be the Revenant"
+      }
+    }
+  ]
+}

@@ -85,17 +85,25 @@ C'est la **décision centrale** de l'origin : **me soigner maintenant, ou invest
 
 ---
 
-## 4. La non-linéarité : les trois Voies ⚑ À VALIDER
+## 4. La non-linéarité : les quatre Serments
 
-Chaque palier d'Emprise, chaque légendaire levé et certains paliers du Codex donnent **1 point de Voie**. Il y a environ **12 points** à gagner pour **24 nœuds** : **impossible de tout prendre**. Deux Revenants (sur deux mondes) ne joueront pas pareil.
+Jusqu'au **palier d'Emprise 2**, tous les Revenants partagent le même noyau : l'Enveloppe, les âmes, l'Écrasement, la Marée, Lever et la Légion, la Traversée. Au palier 2, l'Autel annonce que **le Seuil s'ouvre** : dans l'arbre (touche K), on prête **un serment parmi quatre**. C'est le « changement de classe » : plusieurs choix possibles, un seul pris, et il donne une identité à la partie.
 
-On utilise l'**arbre de compétences natif d'Apoli** (touche K, fichier `skill_trees/*.json`) : pas de menu à réinventer, et c'est un excellent exemple à étudier.
+| Serment | Rôle | Signature (active 2, debout) | Branche | Prix ou don |
+|---|---|---|---|---|
+| **Fer** · le Tyran | première ligne, duels | Carapace de soupirs | Étreinte, Fer trempé, Jugement, Forge, clé Indestructible | une seule ombre à la fois |
+| **Ombres** · le Nécromant | une armée | Ralliement (ombres téléportées, Force + Vitesse 8 s) | Légion élargie, Appel, Crépuscule, Ossuaire, clé Roi des tombes | ombres-chevaliers, +1 ombre active |
+| **Voile** · le Passeur | mobilité, royaume | Pas du voile (8 blocs, jamais à travers un mur) | Trône, Moisson nocturne, Ancrage profond, Marche-brume, clé Souverain | Traversée gratuite |
+| **Veille** · le Gardien | soutien du groupe | Rempart d'âmes (Absorption II + Résistance à tous les joueurs à 8 blocs) | Pacte, Sursis, Lanterne, Ombres gardiennes, clé Phare | les kills des alliés le nourrissent (Pacte) |
 
-| Voie | Fantasme | Exemples de nœuds |
-|---|---|---|
-| **Voie du Fer** (le Seigneur de guerre) | Mordekaiser : seul, lourd, imparable au contact. | Étreinte (attire les ennemis), Jugement des Cendres, Carapace renforcée, Forge de l'enveloppe, Écrasement plus large. |
-| **Voie des Ombres** (le Monarque) | Jin-Woo : la Légion. | Plus d'ombres actives, rangs d'ombres (Soldat → Chevalier → Élite), Échange (te téléporter sur une ombre), chance de Lever, Ombres qui supportent le jour. |
-| **Voie du Royaume** (le Tyran) | Le maître de l'au-delà : contrôle, politique, territoire. | Pactes avec d'autres joueurs, Traversée moins chère, Trône, Moisson noire dirigée, Jugement sur les joueurs, Ossuaire agrandi. |
+Règles :
+- Un serment coûte **4 points**, exactement les points des paliers 1 et 2 : le Seuil tombe au palier 2 sans règle en plus.
+- Les quatre nœuds de serment s'**excluent** (`excludes`) : c'est l'arbre natif d'Apoli qui fait le choix de classe.
+- Les quatre signatures sont sur **la même touche** : on n'en a jamais qu'une.
+- On peut **renier** son serment à l'Autel (100 âmes déposées) : l'arbre est remis à zéro, les points rendus.
+- Points : 2 par palier (10), +1 par ombre légendaire (4) ; serment 4 + branche 8 : la branche complète demande des légendaires.
+
+Pourquoi c'est sain en multijoueur : le Revenant reste unique, mais deux serments sur quatre (Veille, et dans une moindre mesure Voile avec ses pas qui ne traversent pas les murs) sont pensés pour **jouer avec les autres** plutôt qu'au-dessus d'eux. Le Gardien grandit grâce aux kills de ses alliés au lieu de les leur voler.
 
 Autres sources de non-linéarité :
 

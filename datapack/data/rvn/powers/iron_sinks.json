@@ -2,11 +2,12 @@
   "type": "apoli:action_over_time",
   "name": {
     "translate": "rvn.power.iron_sinks.name",
-    "fallback": "§8Iron Sinks"
+    "fallback": "§3Iron Sinks"
   },
   "description": {
     "translate": "rvn.power.iron_sinks.desc",
-    "fallback": "§7With §f3 pieces§7 or more, you §csink§7 in water. Take your armor off to swim... and become a Shade."
+    "fallback": "Water does not forgive iron. Clad in plate, you walk the riverbed instead of swimming.",
+    "color": "#E8E1CF"
   },
   "interval": 1,
   "condition": {
@@ -28,5 +29,16 @@
     "type": "apoli:add_velocity",
     "y": -0.035,
     "space": "world"
-  }
+  },
+  "badges": [
+    {
+      "type": "origins:tooltip",
+      "sprite": "rvn:textures/gui/badge/warn.png",
+      "fallback": "origins:textures/gui/badge/isaacfanta/info.png",
+      "text": {
+        "translate": "rvn.badge.sinks",
+        "fallback": "§c§lIRON SINKS\n§b3+ pieces in water §3→ §csink\n§bShade §3→ §fswims freely"
+      }
+    }
+  ]
 }

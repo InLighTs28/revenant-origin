@@ -2,19 +2,39 @@
   "type": "apoli:action_on_callback",
   "hidden": true,
   "entity_action_added": {
-    "type": "apoli:execute_command",
-    "command": "tag @s add rvn.p_indes"
+    "type": "apoli:and",
+    "actions": [
+      {
+        "type": "apoli:execute_command",
+        "command": "tag @s add rvn.p_indes"
+      }
+    ]
   },
   "entity_action_gained": {
-    "type": "apoli:execute_command",
-    "command": "tag @s add rvn.p_indes"
+    "type": "apoli:and",
+    "actions": [
+      {
+        "type": "apoli:execute_command",
+        "command": "tag @s add rvn.p_indes"
+      }
+    ]
   },
   "entity_action_lost": {
-    "type": "apoli:execute_command",
-    "command": "tag @s remove rvn.p_indes"
+    "type": "apoli:and",
+    "actions": [
+      {
+        "type": "apoli:execute_command",
+        "command": "tag @s remove rvn.p_indes"
+      }
+    ]
   },
   "entity_action_removed": {
-    "type": "apoli:execute_command",
-    "command": "tag @s remove rvn.p_indes"
+    "type": "apoli:and",
+    "actions": [
+      {
+        "type": "apoli:execute_command",
+        "command": "tag @s remove rvn.p_indes"
+      }
+    ]
   }
 }

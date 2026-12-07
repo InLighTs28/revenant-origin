@@ -1,0 +1,34 @@
+{
+  "parent": "rvn:revenant",
+  "name": {
+    "translate": "rvn.node.oath_iron.n",
+    "fallback": "OATH OF IRON · The Tyrant"
+  },
+  "description": {
+    "translate": "rvn.node.oath_iron.d",
+    "fallback": "You become the fortress. Signature: Shell of Sighs (secondary). Only one shadow may walk with you."
+  },
+  "icon": {
+    "texture": "rvn:textures/gui/node/iron.png",
+    "width": 16,
+    "height": 16
+  },
+  "frame": "goal",
+  "cost": {
+    "points": 4
+  },
+  "placement": [
+    1,
+    0
+  ],
+  "powers": [
+    "rvn:shell",
+    "rvn:shell_fill",
+    "rvn:path/oath_iron"
+  ],
+  "excludes": [
+    "rvn:oath_shadow",
+    "rvn:oath_veil",
+    "rvn:oath_vigil"
+  ]
+}

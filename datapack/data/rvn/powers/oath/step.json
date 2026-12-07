@@ -1,0 +1,41 @@
+{
+  "type": "apoli:active_self",
+  "name": {
+    "translate": "rvn.power.step.name",
+    "fallback": "§6Veil Step"
+  },
+  "description": {
+    "translate": "rvn.power.step.desc",
+    "fallback": "For the Ferryman the world is only a curtain. You step behind it, and out again a little further on.",
+    "color": "#E8E1CF"
+  },
+  "badges": [
+    {
+      "type": "origins:tooltip",
+      "sprite": "rvn:textures/gui/badge/realm.png",
+      "fallback": "origins:textures/gui/badge/isaacfanta/info.png",
+      "text": {
+        "translate": "rvn.badge.step",
+        "fallback": "§6§lVEIL STEP\n§bKey §3→ §fsecondary, standing\n§bDistance §3→ §f8 blocks ahead (14 with Mistwalker)\n§bWalls §3→ §fstops before them, never through\n§bCost §3→ §f1 carried soul (free with Mistwalker)\n§bCooldown §3→ §f8 s"
+      }
+    }
+  ],
+  "key": {
+    "key": "key.origins.secondary_active",
+    "continuous": false
+  },
+  "cooldown": 160,
+  "hud_render": {
+    "should_render": true,
+    "sprite_location": "apoli:textures/gui/resource_bar.png",
+    "icon_index": 3
+  },
+  "condition": {
+    "type": "apoli:sneaking",
+    "inverted": true
+  },
+  "entity_action": {
+    "type": "apoli:execute_command",
+    "command": "function rvn:oath/step"
+  }
+}

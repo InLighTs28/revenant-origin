@@ -1,0 +1,33 @@
+{
+  "parent": "rvn:revenant",
+  "name": {
+    "translate": "rvn.node.oath_shadow.n",
+    "fallback": "OATH OF SHADOWS · The Necromancer"
+  },
+  "description": {
+    "translate": "rvn.node.oath_shadow.d",
+    "fallback": "Your Legion is your strength. Signature: Rally (secondary). Shadows rise as knights, +1 shadow at once."
+  },
+  "icon": {
+    "texture": "rvn:textures/gui/node/shadow.png",
+    "width": 16,
+    "height": 16
+  },
+  "frame": "goal",
+  "cost": {
+    "points": 4
+  },
+  "placement": [
+    4,
+    0
+  ],
+  "powers": [
+    "rvn:oath/rally",
+    "rvn:path/oath_shadow"
+  ],
+  "excludes": [
+    "rvn:oath_iron",
+    "rvn:oath_veil",
+    "rvn:oath_vigil"
+  ]
+}

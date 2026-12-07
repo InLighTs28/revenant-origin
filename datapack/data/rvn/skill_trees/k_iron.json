@@ -23,9 +23,5 @@
   ],
   "powers": [
     "rvn:path/k_iron"
-  ],
-  "excludes": [
-    "rvn:k_shadow",
-    "rvn:k_realm"
   ]
 }

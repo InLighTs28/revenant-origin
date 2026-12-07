@@ -15,4 +15,7 @@ execute if score @s rvn.emp matches 2.. run scoreboard players add #act rvn.tmp 
 execute if score @s rvn.emp matches 4.. run scoreboard players add #act rvn.tmp 1
 execute if entity @s[tag=rvn.p_legion] run scoreboard players add #act rvn.tmp 1
 execute if entity @s[tag=rvn.p_monarch] run scoreboard players add #act rvn.tmp 1
-execute if score #act rvn.tmp matches 5.. run scoreboard players set #act rvn.tmp 4
+# Serments : le Nécromant +1, le Tyran n'en garde qu'une.
+execute if entity @s[tag=rvn.c_shadow] run scoreboard players add #act rvn.tmp 1
+execute if score #act rvn.tmp matches 6.. run scoreboard players set #act rvn.tmp 5
+execute if entity @s[tag=rvn.c_iron] run scoreboard players set #act rvn.tmp 1

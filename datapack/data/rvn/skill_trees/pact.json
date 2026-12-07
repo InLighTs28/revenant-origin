@@ -1,0 +1,27 @@
+{
+  "parent": "rvn:oath_vigil",
+  "name": {
+    "translate": "rvn.node.pact.n",
+    "fallback": "Pact of the Living"
+  },
+  "description": {
+    "translate": "rvn.node.pact.d",
+    "fallback": "When an ally within 16 blocks kills a creature, you gain its soul too. Fight together, grow together."
+  },
+  "icon": {
+    "texture": "rvn:textures/gui/node/soul.png",
+    "width": 16,
+    "height": 16
+  },
+  "frame": "task",
+  "cost": {
+    "points": 1
+  },
+  "placement": [
+    9,
+    1
+  ],
+  "powers": [
+    "rvn:path/pact"
+  ]
+}

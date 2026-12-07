@@ -1,0 +1,27 @@
+{
+  "parent": "rvn:oath_vigil",
+  "name": {
+    "translate": "rvn.node.reprieve.n",
+    "fallback": "Reprieve"
+  },
+  "description": {
+    "translate": "rvn.node.reprieve.d",
+    "fallback": "When an ally within 12 blocks falls under 3 hearts, you spend 5 souls to keep them standing."
+  },
+  "icon": {
+    "texture": "rvn:textures/gui/node/soul.png",
+    "width": 16,
+    "height": 16
+  },
+  "frame": "task",
+  "cost": {
+    "points": 1
+  },
+  "placement": [
+    11,
+    1
+  ],
+  "powers": [
+    "rvn:path/reprieve"
+  ]
+}

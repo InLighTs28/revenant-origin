@@ -6,15 +6,26 @@
   },
   "description": {
     "translate": "rvn.power.smash.desc",
-    "fallback": "§7§f[Primary]§7 Slam the ground in a line (5 blocks): §c5 soul damage§7 (+1 per Dominion tier), §c+50 %§7 if only one target is hit. Needs 2 armor pieces. Cooldown 6 s."
+    "fallback": "You bring your fist down and the ground splits along a line of grave-light. A lone foe bears all of its weight.",
+    "color": "#E8E1CF"
   },
   "badges": [
     {
       "type": "origins:tooltip",
-      "sprite": "origins:textures/gui/badge/isaacfanta/active.png",
+      "sprite": "rvn:textures/gui/badge/key.png",
+      "fallback": "origins:textures/gui/badge/isaacfanta/info.png",
       "text": {
         "translate": "rvn.badge.smash",
-        "fallback": "§f§lGRAVE SMASH\n§fKey §8→ §7primary active\n§fDamage §8→ §75 + Dominion\n§fSingle target §8→ §7×1.5\n§fCooldown §8→ §76 s"
+        "fallback": "§f§lGRAVE SMASH\n§bKey §3→ §fprimary active\n§bDamage §3→ §f5 + Dominion\n§bSingle target §3→ §f×1.5\n§bCooldown §3→ §f6 s"
+      }
+    },
+    {
+      "type": "origins:tooltip",
+      "sprite": "rvn:textures/gui/badge/warn.png",
+      "fallback": "origins:textures/gui/badge/isaacfanta/info.png",
+      "text": {
+        "translate": "rvn.badge.smash2",
+        "fallback": "§f§lCONDITIONS\n§bNeeds §3→ §f2 armor pieces\n§bShape §3→ §fa line of 5 blocks, pierces"
       }
     }
   ],

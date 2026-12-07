@@ -9,4 +9,5 @@ execute if score @s rvn.menu matches 21 if entity @s[tag=rvn.p_forge] run functi
 execute if score @s rvn.menu matches 22 if entity @s[tag=rvn.p_forge] run function rvn:altar/forge {slot:"chest"}
 execute if score @s rvn.menu matches 23 if entity @s[tag=rvn.p_forge] run function rvn:altar/forge {slot:"legs"}
 execute if score @s rvn.menu matches 24 if entity @s[tag=rvn.p_forge] run function rvn:altar/forge {slot:"feet"}
+execute if score @s rvn.menu matches 41 if entity @s[tag=rvn.oathed] run function rvn:oath/renounce
 execute if score @s rvn.menu matches 31 run function rvn:legion/ossuary

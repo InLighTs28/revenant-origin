@@ -1,11 +1,11 @@
 {
   "name": {
     "translate": "rvn.tree.name",
-    "fallback": "THE THREE PATHS"
+    "fallback": "THE FOUR OATHS"
   },
   "description": {
     "translate": "rvn.tree.desc",
-    "fallback": "Iron (left), Shadows (centre), Realm (right). Points: 2 per Dominion tier, 1 per legendary shadow. You cannot take everything; only one keystone."
+    "fallback": "Swear one oath (4 points: Dominion 1 and 2), then grow its branch. Points: 2 per Dominion tier, 1 per legendary shadow. An oath can be renounced at your Altar."
   },
   "icon": {
     "texture": "rvn:textures/gui/node/root.png",

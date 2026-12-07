@@ -2,7 +2,7 @@
   "parent": "rvn:dusk",
   "name": {
     "translate": "rvn.node.k_shadow.n",
-    "fallback": "KEYSTONE · Monarch"
+    "fallback": "KEYSTONE · King of Graves"
   },
   "description": {
     "translate": "rvn.node.k_shadow.d",
@@ -18,14 +18,10 @@
     "points": 3
   },
   "placement": [
-    5,
+    4,
     3
   ],
   "powers": [
     "rvn:path/k_shadow"
-  ],
-  "excludes": [
-    "rvn:k_iron",
-    "rvn:k_realm"
   ]
 }

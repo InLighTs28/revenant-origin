@@ -6,15 +6,17 @@
   },
   "description": {
     "translate": "rvn.power.judgment.desc",
-    "fallback": "§7§f[Sneak + Primary]§7 Drag the creature you look at into §fyour realm§7 for §f10 s§7: no one can help it. If it dies there: §a+10 souls§7, §aStrength§7 and §aResistance§7 for 90 s. Bosses cannot be judged. Cooldown 150 s. §8(Path of Iron)"
+    "fallback": "Some fights deserve no witnesses. You drag your foe into your realm, where no one can save it.",
+    "color": "#E8E1CF"
   },
   "badges": [
     {
       "type": "origins:tooltip",
-      "sprite": "origins:textures/gui/badge/isaacfanta/ultimate.png",
+      "sprite": "rvn:textures/gui/badge/realm.png",
+      "fallback": "origins:textures/gui/badge/isaacfanta/info.png",
       "text": {
         "translate": "rvn.badge.judgment",
-        "fallback": "§4§lASHEN JUDGMENT\n§fKey §8→ §7sneak + primary\n§fRange §8→ §710 blocks\n§fDuel §8→ §710 s in your realm\n§fVictory §8→ §7+10 souls, Strength I + Resistance I 90 s\n§fCooldown §8→ §7150 s"
+        "fallback": "§4§lASHEN JUDGMENT\n§bKey §3→ §fsneak + primary\n§bRange §3→ §f10 blocks\n§bDuel §3→ §f10 s in your realm\n§bVictory §3→ §f+10 souls, Strength I + Resistance I 90 s\n§bCooldown §3→ §f150 s"
       }
     }
   ],

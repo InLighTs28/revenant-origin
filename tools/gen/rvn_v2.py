@@ -164,7 +164,10 @@ wfn("legion/count", """
     execute if score @s rvn.emp matches 4.. run scoreboard players add #act rvn.tmp 1
     execute if entity @s[tag=rvn.p_legion] run scoreboard players add #act rvn.tmp 1
     execute if entity @s[tag=rvn.p_monarch] run scoreboard players add #act rvn.tmp 1
-    execute if score #act rvn.tmp matches 5.. run scoreboard players set #act rvn.tmp 4
+    # Serments : le Nécromant +1, le Tyran n'en garde qu'une.
+    execute if entity @s[tag=rvn.c_shadow] run scoreboard players add #act rvn.tmp 1
+    execute if score #act rvn.tmp matches 6.. run scoreboard players set #act rvn.tmp 5
+    execute if entity @s[tag=rvn.c_iron] run scoreboard players set #act rvn.tmp 1
 """)
 
 # --- Légion : appeler / renvoyer -------------------------------------------------------
@@ -175,8 +178,8 @@ power("legion", {
         "§7§f[Sneak + Ternary]§7 Call your shadows from the Ossuary, or send them back. §f1 active§7 at first, up to §f4§7. Each costs §f1 carried soul§7 every 10 s. §cThey dissolve in daylight.§7 A fallen shadow is not lost: it returns to the Ossuary.",
         "§7§f[Accroupi + Active 3]§7 Appelle tes ombres depuis l'Ossuaire, ou renvoie-les. §f1 active§7 au début, jusqu'à §f4§7. Chacune coûte §f1 âme portée§7 toutes les 10 s. §cElles se dissipent en plein jour.§7 Une ombre tombée n'est pas perdue : elle retourne à l'Ossuaire."),
     "badges": [badge("rvn.badge.legion",
-        "§5§lLEGION\n§fActive shadows §8→ §71, +1 at Dominion 2 and 4, +1 per node (max 4)\n§fOssuary §8→ §73 + Dominion places\n§fUpkeep §8→ §71 soul / shadow / 10 s\n§fDaylight §8→ §cshadows dissolve\n§fOrder §8→ §7legendaries first, then the strongest",
-        "§5§lLÉGION\n§fOmbres actives §8→ §71, +1 aux paliers 2 et 4, +1 par nœud (max 4)\n§fOssuaire §8→ §73 + Emprise places\n§fEntretien §8→ §71 âme / ombre / 10 s\n§fPlein jour §8→ §cles ombres se dissipent\n§fOrdre §8→ §7légendaires d'abord, puis les plus fortes", "active")],
+        "§5§lLEGION\n§fActive shadows §8→ §71, +1 at Dominion 2 and 4, +1 per node or oath (max 5)\n§fOssuary §8→ §73 + Dominion places\n§fUpkeep §8→ §71 soul / shadow / 10 s\n§fDaylight §8→ §cshadows dissolve\n§fOrder §8→ §7legendaries first, then the strongest",
+        "§5§lLÉGION\n§fOmbres actives §8→ §71, +1 aux paliers 2 et 4, +1 par nœud ou serment (max 5)\n§fOssuaire §8→ §73 + Emprise places\n§fEntretien §8→ §71 âme / ombre / 10 s\n§fPlein jour §8→ §cles ombres se dissipent\n§fOrdre §8→ §7légendaires d'abord, puis les plus fortes", "active")],
     "key": key("ternary"), "cooldown": 40,
     "hud_render": {"should_render": False},
     "condition": SNEAK(),
@@ -254,6 +257,7 @@ wfn("legion/bind", """
     execute if entity @p[tag=rvn.owner,tag=rvn.p_knights] run tag @s add rvn.knight
     execute if entity @p[tag=rvn.owner,tag=rvn.p_dusk] run tag @s add rvn.sunproof
     execute if entity @p[tag=rvn.owner,tag=rvn.p_monarch] run tag @s add rvn.monarch
+    execute if entity @p[tag=rvn.owner,tag=rvn.p_guard] run tag @s add rvn.guard
     particle minecraft:sculk_soul ~ ~1 ~ 0.3 0.6 0.3 0.03 20
 """)
 wfn("legion/dismiss", """
@@ -335,90 +339,122 @@ power("skill_points", {
 })
 L("rvn.msg.point", "+1 Path point · press K", "+1 point de Voie · touche K")
 
-# --- L'arbre des trois Voies ---------------------------------------------------------------
+# --- L'arbre des Serments ------------------------------------------------------------------
+# Une seule arbre, quatre colonnes. La première rangée = les quatre SERMENTS (exclusifs entre eux) :
+# en prendre un ferme les trois autres. Tout le reste d'une colonne dépend de son serment.
+# Coût d'un serment : 4 points = exactement les points des paliers d'Emprise 1 et 2.
+# C'est ce qui place « le Seuil » au palier 2 sans aucune autre règle.
 wjson(f"data/{NS}/skill_trees/revenant.json", {
-    "name": T("rvn.tree.name", "THE THREE PATHS", "LES TROIS VOIES"),
+    "name": T("rvn.tree.name", "THE FOUR OATHS", "LES QUATRE SERMENTS"),
     "description": T("rvn.tree.desc",
-        "Iron (left), Shadows (centre), Realm (right). Points: 2 per Dominion tier, 1 per legendary shadow. You cannot take everything; only one keystone.",
-        "Fer (gauche), Ombres (centre), Royaume (droite). Points : 2 par palier d'Emprise, 1 par ombre légendaire. Impossible de tout prendre ; une seule clé de voûte."),
+        "Swear one oath (4 points: Dominion 1 and 2), then grow its branch. Points: 2 per Dominion tier, 1 per legendary shadow. An oath can be renounced at your Altar.",
+        "Prête un serment (4 points : paliers d'Emprise 1 et 2), puis fais pousser sa branche. Points : 2 par palier d'Emprise, 1 par ombre légendaire. Un serment se renie à l'Autel."),
     "icon": {"texture": f"{NS}:textures/gui/node/root.png", "width": 16, "height": 16},
     "frame": "challenge",
     "background": f"{NS}:textures/gui/advancements/ash.png",
     "auto_grant": False, "refundable": True,
     "condition": {"type": "origins:origin", "layer": "origins:origin", "origin": f"{NS}:revenant"},
 })
-KEYS = ["k_iron", "k_shadow", "k_realm"]
+OATHS = ["oath_iron", "oath_shadow", "oath_veil", "oath_vigil"]
 NODES = [
-    # id, parent, icône, x, y, coût, cadre, tag posé (ou None), pouvoirs donnés, EN nom/desc, FR nom/desc
-    ("shell", "revenant", "iron", 1, 0, 1, "task", "p_shell", ["shell", "shell_fill"],
-     "Shell of Sighs", "Secondary power: your hits fill a reserve you release as absorption, then healing.",
-     "Carapace de soupirs", "Pouvoir secondaire : tes coups remplissent une réserve que tu libères en absorption, puis en soin."),
-    ("grasp", "shell", "iron", 0, 1, 1, "task", None, ["grasp"],
+    # id, parent, icône, x, y, coût, cadre, tags posés, pouvoirs donnés, EN nom/desc, FR nom/desc
+    # ---------------------------------------------------------------- Serment du Fer
+    ("oath_iron", "revenant", "iron", 1, 0, 4, "goal", ["c_iron", "oathed"], ["shell", "shell_fill"],
+     "OATH OF IRON · The Tyrant", "You become the fortress. Signature: Shell of Sighs (secondary). Only one shadow may walk with you.",
+     "SERMENT DU FER · Le Tyran", "Tu deviens la forteresse. Signature : Carapace de soupirs (active 2). Une seule ombre peut marcher avec toi."),
+    ("grasp", "oath_iron", "iron", 0, 1, 1, "task", [], ["grasp"],
      "Grasp of the Dead", "Ternary power (no echo nearby): a claw pulls every target 8 blocks ahead towards you.",
      "Étreinte des morts", "Active 3 (sans écho proche) : une griffe attire vers toi chaque cible à 8 blocs."),
-    ("tempered", "shell", "iron", 2, 1, 1, "task", None, ["path/tempered"],
+    ("tempered", "oath_iron", "iron", 2, 1, 1, "task", [], ["path/tempered"],
      "Tempered Iron", "In Fortress (4 pieces): +1 armor toughness and +20 % knockback resistance more.",
      "Fer trempé", "En Forteresse (4 pièces) : +1 robustesse et +20 % de résistance au recul en plus."),
-    ("judgment", "grasp", "iron", 0, 2, 2, "goal", None, ["judgment"],
+    ("judgment", "grasp", "iron", 0, 2, 2, "goal", [], ["judgment"],
      "Ashen Judgment", "Sneak + primary: drag a target into your realm for a 10 s duel.",
      "Jugement des Cendres", "Accroupi + active 1 : emporte une cible dans ton royaume pour un duel de 10 s."),
-    ("forge", "tempered", "iron", 2, 2, 1, "goal", "p_forge", [],
+    ("forge", "tempered", "iron", 2, 2, 1, "goal", ["p_forge"], [],
      "Forge of the Vessel", "At the Altar: infuse each worn armor piece (+1 armor, +0.5 toughness), 30 souls each.",
      "Forge de l'enveloppe", "À l'Autel : imprègne chaque pièce portée (+1 armure, +0,5 robustesse), 30 âmes chacune."),
-    ("k_iron", "judgment", "key", 1, 3, 3, "challenge", "p_indes", [],
+    ("k_iron", "judgment", "key", 1, 3, 3, "challenge", ["p_indes"], [],
      "KEYSTONE · Indestructible", "The Shell fills twice as fast and holds twice as much.",
      "CLÉ · Indestructible", "La Carapace se remplit deux fois plus vite et contient deux fois plus."),
-    ("knights", "revenant", "shadow", 5, 0, 1, "task", "p_knights", [],
-     "Knight Rank", "Your shadows rise as knights: +5 hearts and +1 damage.",
-     "Rang de chevalier", "Tes ombres se lèvent en chevaliers : +5 cœurs et +1 dégât."),
-    ("legion", "knights", "shadow", 4, 1, 1, "task", "p_legion", [],
+    # ---------------------------------------------------------------- Serment des Ombres
+    ("oath_shadow", "revenant", "shadow", 4, 0, 4, "goal", ["c_shadow", "oathed", "p_knights"], ["oath/rally"],
+     "OATH OF SHADOWS · The Necromancer", "Your Legion is your strength. Signature: Rally (secondary). Shadows rise as knights, +1 shadow at once.",
+     "SERMENT DES OMBRES · Le Nécromant", "Ta Légion est ta force. Signature : Ralliement (active 2). Tes ombres se lèvent en chevaliers, +1 ombre en même temps."),
+    ("legion", "oath_shadow", "shadow", 3, 1, 1, "task", ["p_legion"], [],
      "Wider Legion", "+1 shadow active at once.",
      "Légion élargie", "+1 ombre active en même temps."),
-    ("call", "knights", "shadow", 6, 1, 1, "task", "p_call", [],
+    ("call", "oath_shadow", "shadow", 5, 1, 1, "task", ["p_call"], [],
      "Call of the Grave", "+15 % chance to raise a shadow.",
      "Appel de la tombe", "+15 % de chance de lever une ombre."),
-    ("dusk", "legion", "shadow", 4, 2, 2, "goal", "p_dusk", [],
+    ("dusk", "legion", "shadow", 3, 2, 2, "goal", ["p_dusk"], [],
      "Dusk Shadows", "Your shadows endure daylight.",
      "Ombres du crépuscule", "Tes ombres supportent le plein jour."),
-    ("ossuary", "call", "shadow", 6, 2, 1, "goal", "p_ossuary", [],
+    ("ossuary", "call", "shadow", 5, 2, 1, "goal", ["p_ossuary"], [],
      "Deep Ossuary", "+4 places in the Ossuary.",
      "Ossuaire profond", "+4 places dans l'Ossuaire."),
-    ("k_shadow", "dusk", "key", 5, 3, 3, "challenge", "p_monarch", [],
-     "KEYSTONE · Monarch", "+1 shadow active at once, and your shadows slowly mend.",
-     "CLÉ · Monarque", "+1 ombre active en même temps, et tes ombres se régénèrent lentement."),
-    ("veil", "revenant", "realm", 9, 0, 1, "task", "p_veil", [],
-     "Thin Veil", "Crossing the veil no longer costs souls.",
-     "Voile mince", "Passer le voile ne coûte plus d'âmes."),
-    ("throne", "veil", "realm", 8, 1, 1, "task", "p_throne", [],
+    ("k_shadow", "dusk", "key", 4, 3, 3, "challenge", ["p_monarch"], [],
+     "KEYSTONE · King of Graves", "+1 shadow active at once, and your shadows slowly mend.",
+     "CLÉ · Roi des tombes", "+1 ombre active en même temps, et tes ombres se régénèrent lentement."),
+    # ---------------------------------------------------------------- Serment du Voile
+    ("oath_veil", "revenant", "realm", 7, 0, 4, "goal", ["c_veil", "oathed", "p_veil"], ["oath/step"],
+     "OATH OF THE VEIL · The Ferryman", "The veil is your road. Signature: Veil Step (secondary). Crossing the veil costs no souls.",
+     "SERMENT DU VOILE · Le Passeur", "Le voile est ta route. Signature : Pas du voile (active 2). Passer le voile ne coûte plus d'âmes."),
+    ("throne", "oath_veil", "realm", 6, 1, 1, "task", ["p_throne"], [],
      "The Throne", "Unlocks the Throne at the Altar: sneak on it 3 s to recover all your health.",
      "Le Trône", "Débloque le Trône à l'Autel : accroupi dessus 3 s, tu récupères toute ta vie."),
-    ("night", "veil", "realm", 10, 1, 1, "task", "p_night", [],
+    ("night", "oath_veil", "realm", 8, 1, 1, "task", ["p_night"], [],
      "Night Harvest", "At night, every kill gives +1 soul.",
      "Moisson nocturne", "La nuit, chaque mise à mort donne +1 âme."),
-    ("deep", "throne", "realm", 8, 2, 2, "goal", "p_deep", [],
+    ("deep", "throne", "realm", 6, 2, 2, "goal", ["p_deep"], [],
      "Deep Anchor", "As a Shade, your Anchor only fades under the sun.",
      "Ancrage profond", "En Ombre, ton Ancrage ne baisse plus qu'au soleil."),
-    ("k_realm", "night", "key", 9, 3, 3, "challenge", "p_tithe", [],
+    ("mist", "night", "realm", 8, 2, 1, "goal", ["p_mist"], [],
+     "Mistwalker", "Veil Step reaches 14 blocks and costs no soul.",
+     "Marche-brume", "Le Pas du voile porte à 14 blocs et ne coûte plus d'âme."),
+    ("k_realm", "deep", "key", 7, 3, 3, "challenge", ["p_tithe"], [],
      "KEYSTONE · Sovereign", "Every soul you bank at the Altar counts for 1.25.",
      "CLÉ · Souverain", "Chaque âme déposée à l'Autel compte pour 1,25."),
+    # ---------------------------------------------------------------- Serment de la Veille
+    ("oath_vigil", "revenant", "soul", 10, 0, 4, "goal", ["c_vigil", "oathed"], ["oath/bulwark"],
+     "OATH OF THE VIGIL · The Keeper", "You guard the living. Signature: Soul Bulwark (secondary), a shield for every ally around you.",
+     "SERMENT DE LA VEILLE · Le Gardien", "Tu veilles sur les vivants. Signature : Rempart d'âmes (active 2), un bouclier pour chaque allié autour de toi."),
+    ("pact", "oath_vigil", "soul", 9, 1, 1, "task", ["p_pact"], [],
+     "Pact of the Living", "When an ally within 16 blocks kills a creature, you gain its soul too. Fight together, grow together.",
+     "Pacte des vivants", "Quand un allié à 16 blocs tue une créature, tu reçois aussi son âme. Combattre ensemble, grandir ensemble."),
+    ("reprieve", "oath_vigil", "soul", 11, 1, 1, "task", ["p_reprieve"], [],
+     "Reprieve", "When an ally within 12 blocks falls under 3 hearts, you spend 5 souls to keep them standing.",
+     "Sursis", "Quand un allié à 12 blocs tombe sous 3 cœurs, tu dépenses 5 âmes pour le garder debout."),
+    ("lantern", "pact", "soul", 9, 2, 2, "goal", ["p_lantern"], [],
+     "Soul Lantern", "Hostile creatures within 16 blocks of you glow for everyone.",
+     "Lanterne des âmes", "Les créatures hostiles à 16 blocs de toi brillent pour tout le monde."),
+    ("guard", "reprieve", "soul", 11, 2, 1, "goal", ["p_guard"], [],
+     "Warding Shadows", "Your shadows grant Resistance to every player standing near them.",
+     "Ombres gardiennes", "Tes ombres donnent Résistance à chaque joueur qui se tient près d'elles."),
+    ("k_vigil", "lantern", "key", 10, 3, 3, "challenge", ["p_beacon"], [],
+     "KEYSTONE · Beacon", "Every 10 s, allies within 8 blocks slowly regenerate.",
+     "CLÉ · Phare", "Toutes les 10 s, les alliés à 8 blocs se régénèrent doucement."),
 ]
-for (nid, parent, icon, x, y, cost, frame, tag, pw, en_n, en_d, fr_n, fr_d) in NODES:
+for (nid, parent, icon, x, y, cost, frame, tags, pw, en_n, en_d, fr_n, fr_d) in NODES:
     powers = [f"{NS}:{p}" for p in pw]
-    if tag:
-        # Pouvoir « drapeau » : il pose un tag tant que le nœud est acquis (les fonctions lisent les tags).
+    if tags:
+        # Pouvoir « drapeau » : il pose des tags tant que le nœud est acquis (les fonctions lisent les tags).
+        def tagcmd(op):
+            return seq(*[cmd(f"tag @s {op} rvn.{t}") for t in tags])
         power(f"path/{nid}", {"type": "apoli:action_on_callback", "hidden": True,
-                              "entity_action_added": cmd(f"tag @s add rvn.{tag}"),
-                              "entity_action_gained": cmd(f"tag @s add rvn.{tag}"),
-                              "entity_action_lost": cmd(f"tag @s remove rvn.{tag}"),
-                              "entity_action_removed": cmd(f"tag @s remove rvn.{tag}")})
+                              "entity_action_added": tagcmd("add"),
+                              "entity_action_gained": tagcmd("add"),
+                              "entity_action_lost": tagcmd("remove"),
+                              "entity_action_removed": tagcmd("remove")})
         powers.append(f"{NS}:path/{nid}")
     node = {"parent": f"{NS}:{parent}",
             "name": T(f"rvn.node.{nid}.n", en_n, fr_n),
             "description": T(f"rvn.node.{nid}.d", en_d, fr_d),
             "icon": {"texture": f"{NS}:textures/gui/node/{icon}.png", "width": 16, "height": 16},
             "frame": frame, "cost": {"points": cost}, "placement": [x, y], "powers": powers}
-    if nid in KEYS:
-        node["excludes"] = [f"{NS}:{k}" for k in KEYS if k != nid]
+    if nid in OATHS:
+        # Les quatre serments s'excluent : c'est le « choix de classe ».
+        node["excludes"] = [f"{NS}:{k}" for k in OATHS if k != nid]
     wjson(f"data/{NS}/skill_trees/{nid}.json", node)
 
 power("path/tempered", {"type": "apoli:conditioned_attribute", "hidden": True, "tick_rate": 10,

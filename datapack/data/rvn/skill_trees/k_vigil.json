@@ -1,0 +1,27 @@
+{
+  "parent": "rvn:lantern",
+  "name": {
+    "translate": "rvn.node.k_vigil.n",
+    "fallback": "KEYSTONE · Beacon"
+  },
+  "description": {
+    "translate": "rvn.node.k_vigil.d",
+    "fallback": "Every 10 s, allies within 8 blocks slowly regenerate."
+  },
+  "icon": {
+    "texture": "rvn:textures/gui/node/key.png",
+    "width": 16,
+    "height": 16
+  },
+  "frame": "challenge",
+  "cost": {
+    "points": 3
+  },
+  "placement": [
+    10,
+    3
+  ],
+  "powers": [
+    "rvn:path/k_vigil"
+  ]
+}

@@ -1,5 +1,5 @@
 {
-  "parent": "rvn:knights",
+  "parent": "rvn:oath_shadow",
   "name": {
     "translate": "rvn.node.call.n",
     "fallback": "Call of the Grave"
@@ -18,7 +18,7 @@
     "points": 1
   },
   "placement": [
-    6,
+    5,
     1
   ],
   "powers": [

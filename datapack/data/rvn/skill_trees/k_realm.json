@@ -1,5 +1,5 @@
 {
-  "parent": "rvn:night",
+  "parent": "rvn:deep",
   "name": {
     "translate": "rvn.node.k_realm.n",
     "fallback": "KEYSTONE · Sovereign"
@@ -18,14 +18,10 @@
     "points": 3
   },
   "placement": [
-    9,
+    7,
     3
   ],
   "powers": [
     "rvn:path/k_realm"
-  ],
-  "excludes": [
-    "rvn:k_iron",
-    "rvn:k_shadow"
   ]
 }

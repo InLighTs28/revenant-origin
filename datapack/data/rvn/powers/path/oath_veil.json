@@ -1,0 +1,72 @@
+{
+  "type": "apoli:action_on_callback",
+  "hidden": true,
+  "entity_action_added": {
+    "type": "apoli:and",
+    "actions": [
+      {
+        "type": "apoli:execute_command",
+        "command": "tag @s add rvn.c_veil"
+      },
+      {
+        "type": "apoli:execute_command",
+        "command": "tag @s add rvn.oathed"
+      },
+      {
+        "type": "apoli:execute_command",
+        "command": "tag @s add rvn.p_veil"
+      }
+    ]
+  },
+  "entity_action_gained": {
+    "type": "apoli:and",
+    "actions": [
+      {
+        "type": "apoli:execute_command",
+        "command": "tag @s add rvn.c_veil"
+      },
+      {
+        "type": "apoli:execute_command",
+        "command": "tag @s add rvn.oathed"
+      },
+      {
+        "type": "apoli:execute_command",
+        "command": "tag @s add rvn.p_veil"
+      }
+    ]
+  },
+  "entity_action_lost": {
+    "type": "apoli:and",
+    "actions": [
+      {
+        "type": "apoli:execute_command",
+        "command": "tag @s remove rvn.c_veil"
+      },
+      {
+        "type": "apoli:execute_command",
+        "command": "tag @s remove rvn.oathed"
+      },
+      {
+        "type": "apoli:execute_command",
+        "command": "tag @s remove rvn.p_veil"
+      }
+    ]
+  },
+  "entity_action_removed": {
+    "type": "apoli:and",
+    "actions": [
+      {
+        "type": "apoli:execute_command",
+        "command": "tag @s remove rvn.c_veil"
+      },
+      {
+        "type": "apoli:execute_command",
+        "command": "tag @s remove rvn.oathed"
+      },
+      {
+        "type": "apoli:execute_command",
+        "command": "tag @s remove rvn.p_veil"
+      }
+    ]
+  }
+}

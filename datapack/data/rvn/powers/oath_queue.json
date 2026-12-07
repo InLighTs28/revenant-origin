@@ -1,0 +1,29 @@
+{
+  "type": "apoli:action_over_time",
+  "hidden": true,
+  "interval": 5,
+  "condition": {
+    "type": "apoli:scoreboard",
+    "objective": "rvn.respec",
+    "comparison": ">=",
+    "compare_to": 1
+  },
+  "entity_action": {
+    "type": "apoli:and",
+    "actions": [
+      {
+        "type": "apoli:reset_skills",
+        "tree": "rvn:revenant",
+        "refund": true
+      },
+      {
+        "type": "apoli:execute_command",
+        "command": "scoreboard players set @s rvn.respec 0"
+      },
+      {
+        "type": "apoli:execute_command",
+        "command": "title @s actionbar {\"translate\":\"rvn.msg.renounced\",\"fallback\":\"Your oath is broken. The Threshold opens again (key K).\",\"color\":\"gold\"}"
+      }
+    ]
+  }
+}

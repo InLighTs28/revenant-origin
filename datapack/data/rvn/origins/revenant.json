@@ -1,11 +1,71 @@
 {
   "name": {
     "translate": "rvn.origin.name",
-    "fallback": "Revenant"
+    "fallback": "Revenant",
+    "color": "#C8FFF8"
   },
   "description": {
-    "translate": "rvn.origin.desc",
-    "fallback": "§7A soul that refused to fade, bound into iron.\n\n§8» §7Your armor is your body: without it you are a Shade that slowly fades.\n§8» §7You do not eat or heal: you devour souls.\n§8» §7Beyond the veil, an empty grey realm waits for you to build it."
+    "text": "",
+    "extra": [
+      {
+        "translate": "rvn.origin.banner",
+        "fallback": "\n\n\n",
+        "font": "rvn:slice",
+        "color": "white"
+      },
+      {
+        "translate": "rvn.origin.quote",
+        "fallback": "“The flesh let go. The soul did not.”",
+        "color": "#C8FFF8",
+        "italic": true
+      },
+      {
+        "text": "\n"
+      },
+      {
+        "text": "\n",
+        "font": "rvn:slice",
+        "color": "white"
+      },
+      {
+        "translate": "rvn.origin.p1",
+        "fallback": "Some souls are too stubborn to cross. This one clung to the world until the world gave it something to hold: cold iron, an empty helm, a body of plates and rivets.",
+        "color": "#E8E1CF",
+        "italic": false
+      },
+      {
+        "text": "\n\n"
+      },
+      {
+        "translate": "rvn.origin.p2",
+        "fallback": "It does not eat, it does not sleep, it does not heal. It gathers. Every death it causes leaves an echo, and every echo becomes a stone of the realm it raises beyond the veil.",
+        "color": "#E8E1CF",
+        "italic": false
+      },
+      {
+        "text": "\n\n"
+      },
+      {
+        "translate": "rvn.origin.p3",
+        "fallback": "Those it fells may rise again under its banner. Those who walk beside it, it keeps.",
+        "color": "#6FECDE",
+        "italic": false
+      },
+      {
+        "text": "\n"
+      },
+      {
+        "text": "\n",
+        "font": "rvn:slice",
+        "color": "white"
+      },
+      {
+        "translate": "rvn.origin.p4",
+        "fallback": "There is only ever one. At the Threshold it swears an oath: Iron, Shadows, Veil or Vigil.",
+        "color": "#E0B054",
+        "italic": false
+      }
+    ]
   },
   "icon": {
     "id": "minecraft:iron_chestplate"
@@ -29,6 +89,15 @@
     "rvn:crossing",
     "rvn:altar",
     "rvn:reach",
-    "rvn:skill_points"
-  ]
+    "rvn:skill_points",
+    "rvn:oaths",
+    "rvn:oath_queue"
+  ],
+  "custom_gui": {
+    "background": "rvn:textures/gui/origin",
+    "impact_name": {
+      "translate": "rvn.gui.impact",
+      "fallback": "Dominion"
+    }
+  }
 }

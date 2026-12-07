@@ -1,5 +1,5 @@
 {
-  "parent": "rvn:shell",
+  "parent": "rvn:oath_iron",
   "name": {
     "translate": "rvn.node.tempered.n",
     "fallback": "Tempered Iron"

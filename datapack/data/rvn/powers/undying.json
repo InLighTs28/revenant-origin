@@ -2,11 +2,12 @@
   "type": "apoli:multiple",
   "name": {
     "translate": "rvn.power.undying.name",
-    "fallback": "§8Undying Hunger"
+    "fallback": "§3Undying Hunger"
   },
   "description": {
     "translate": "rvn.power.undying.desc",
-    "fallback": "§7You are dead: you §cnever regenerate§7 on your own and §ccannot eat§7, but you never starve. Only souls, your Shell and your realm mend you."
+    "fallback": "The dead know neither hunger nor healing. Bread turns to ash in your helm; only souls and your realm can stitch you back together.",
+    "color": "#E8E1CF"
   },
   "no_regen": {
     "type": "apoli:disable_regen"
@@ -23,5 +24,16 @@
       "operation": "add_multiplied_total",
       "amount": -1.0
     }
-  }
+  },
+  "badges": [
+    {
+      "type": "origins:tooltip",
+      "sprite": "rvn:textures/gui/badge/warn.png",
+      "fallback": "origins:textures/gui/badge/isaacfanta/info.png",
+      "text": {
+        "translate": "rvn.badge.undying",
+        "fallback": "§c§lTHE UNDYING\n§bNatural regeneration §3→ §cnone\n§bFood §3→ §ccannot eat\n§bHunger §3→ §anever\n§bMending §3→ §fsouls, Shell, Throne, your realm"
+      }
+    }
+  ]
 }

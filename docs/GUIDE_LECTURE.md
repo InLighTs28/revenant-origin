@@ -81,11 +81,19 @@ Les nœuds de `skill_trees/` ont un champ `"powers"`. Quand le joueur achète le
 ### 2.9 Les textes en deux langues
 Chaque texte est `{"translate": "rvn.xxx", "fallback": "English text"}`. Le *fallback* s'affiche si le resource pack manque ; les traductions sont dans `assets/rvn/lang/en_us.json` et `fr_fr.json`.
 
+### 2.10 L'écran d'origine : skin, bannière, badges
+- **Skin** : champ `custom_gui` de l'origine → `{"background": "rvn:textures/gui/origin"}`. Le dossier doit contenir les mêmes images que le thème par défaut d'Origins, **aux mêmes tailles** (`background`, `border`, `name_plate`, `scroll_bar`, `impact/*`). `tools/gen/rvn_gui.py` part des images d'Origins et ne change que la matière.
+- **Bannière** : une image coupée en tranches de **12 px** (la hauteur d'une ligne), chacune devient un caractère d'une police bitmap (`assets/rvn/font/slice.json`). La description affiche ces caractères les uns sous les autres.
+- **Description = lore, badges = règles** : la description d'un pouvoir raconte, sans chiffres. Touches, coûts et valeurs sont dans les badges (`origins:tooltip`, icônes maison 16×16). Les textes sont dans `tools/gen/rvn_lore.py`.
+
+### 2.11 Un « choix de classe » avec l'arbre natif
+Les quatre serments sont quatre nœuds frères avec `excludes` mutuels : en prendre un ferme les autres. Chaque nœud donne sa signature (`powers`) et un pouvoir « drapeau » qui pose des tags (`rvn.c_iron`…) lus par les fonctions. Renier = l'action `apoli:reset_skills` avec `refund: true`, déclenchée depuis une fonction par un score file d'attente (`rvn.respec`).
+
 ---
 
 ## 3. Le générateur
 
-Tout le pack est écrit par `tools/gen/rvn_build.py` (+ `rvn_v2.py`, `rvn_art.py`). Pourquoi ?
+Tout le pack est écrit par `tools/gen/rvn_build.py` (+ `rvn_v2.py`, `rvn_oath.py`, `rvn_lore.py`, `rvn_art.py`, `rvn_gui.py`). Pourquoi ?
 - les **deux langues** restent synchronisées (une seule fonction `T(clé, anglais, français)`) ;
 - les blocs répétés (badges, conditions, nœuds de l'arbre) ne sont écrits qu'une fois ;
 - `tools/gen/rvn_check.py` vérifie le pack **sans lancer le jeu** : fonctions appelées qui existent, macros bien formées, scores créés, pouvoirs tous donnés.
@@ -93,6 +101,7 @@ Tout le pack est écrit par `tools/gen/rvn_build.py` (+ `rvn_v2.py`, `rvn_art.py
 ```powershell
 python -X utf8 tools/gen/rvn_build.py datapack resourcepack
 python -X utf8 tools/gen/rvn_art.py datapack resourcepack assets
+python -X utf8 tools/gen/rvn_gui.py resourcepack
 python -X utf8 tools/gen/rvn_check.py datapack
 ```
 

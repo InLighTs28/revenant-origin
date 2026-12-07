@@ -1,5 +1,5 @@
 {
-  "parent": "rvn:veil",
+  "parent": "rvn:oath_veil",
   "name": {
     "translate": "rvn.node.throne.n",
     "fallback": "The Throne"
@@ -18,7 +18,7 @@
     "points": 1
   },
   "placement": [
-    8,
+    6,
     1
   ],
   "powers": [

@@ -2,19 +2,30 @@
   "type": "apoli:multiple",
   "name": {
     "translate": "rvn.power.dark_tide.name",
-    "fallback": "§7Dark Tide"
+    "fallback": "§fDark Tide"
   },
   "description": {
     "translate": "rvn.power.dark_tide.desc",
-    "fallback": "§7Each hit gives a §fcharge§7 (3 max, 4 s). At 3 charges, an aura of ashes hurts nearby hostiles (§c1 dmg/s§7, radius 4) and you gain §aSpeed I§7. Needs at least 1 armor piece."
+    "fallback": "Blow after blow, ash gathers around you, until it becomes a storm that bites all who come close.",
+    "color": "#E8E1CF"
   },
   "badges": [
     {
       "type": "origins:tooltip",
-      "sprite": "origins:textures/gui/badge/isaacfanta/passive.png",
+      "sprite": "rvn:textures/gui/badge/iron.png",
+      "fallback": "origins:textures/gui/badge/isaacfanta/info.png",
       "text": {
         "translate": "rvn.badge.tide",
-        "fallback": "§7§lDARK TIDE\n§fHit §8→ §7+1 charge (3 max, 4 s)\n§f3 charges §8→ §7aura 1 dmg/s, radius 4, Speed I\n§fDominion 5 §8→ §7radius 6"
+        "fallback": "§f§lDARK TIDE\n§bHit §3→ §f+1 charge (3 max, 4 s)\n§b3 charges §3→ §faura 1 dmg/s, radius 4, Speed I\n§bDominion 5 §3→ §fradius 6"
+      }
+    },
+    {
+      "type": "origins:tooltip",
+      "sprite": "rvn:textures/gui/badge/warn.png",
+      "fallback": "origins:textures/gui/badge/isaacfanta/info.png",
+      "text": {
+        "translate": "rvn.badge.tide2",
+        "fallback": "§f§lCONDITIONS\n§bNeeds §3→ §f1 armor piece"
       }
     }
   ],

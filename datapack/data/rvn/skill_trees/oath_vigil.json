@@ -1,0 +1,33 @@
+{
+  "parent": "rvn:revenant",
+  "name": {
+    "translate": "rvn.node.oath_vigil.n",
+    "fallback": "OATH OF THE VIGIL · The Keeper"
+  },
+  "description": {
+    "translate": "rvn.node.oath_vigil.d",
+    "fallback": "You guard the living. Signature: Soul Bulwark (secondary), a shield for every ally around you."
+  },
+  "icon": {
+    "texture": "rvn:textures/gui/node/soul.png",
+    "width": 16,
+    "height": 16
+  },
+  "frame": "goal",
+  "cost": {
+    "points": 4
+  },
+  "placement": [
+    10,
+    0
+  ],
+  "powers": [
+    "rvn:oath/bulwark",
+    "rvn:path/oath_vigil"
+  ],
+  "excludes": [
+    "rvn:oath_iron",
+    "rvn:oath_shadow",
+    "rvn:oath_veil"
+  ]
+}

@@ -8,7 +8,8 @@ Pourquoi un générateur ?
 
 Usage : python rvn_build.py <dossier datapack> <dossier resource pack>
 """
-import json, os, sys, shutil
+import json, os, sys, shutil, re
+from rvn_lore import ORIGIN_DESC, LORE, SPRITE, SPRITE_FALLBACK, EXTRA, BONE
 
 DP, RP = sys.argv[1], sys.argv[2]
 NS = "rvn"
@@ -16,10 +17,22 @@ LANG = {"en_us": {}, "fr_fr": {}}
 
 # --------------------------------------------------------------------------- helpers
 
+def recolor(s, is_badge):
+    """Pas de gris sur l'écran d'origine. Les anciens textes suivaient la convention
+    « §fÉtiquette §8→ §7valeur » : on la traduit vers la palette de l'origine
+    (étiquettes cyan clair, flèches cyan sombre, valeurs blanches)."""
+    if is_badge:
+        s = s.replace("\n§f", "\n§b")
+    return s.replace("§7", "§f").replace("§8", "§3")
+
+
 def T(key, en, fr):
     """Texte traduit : enregistre la clé dans les deux fichiers de langue et renvoie le
     composant JSON {translate, fallback}. Le fallback (anglais) s'affiche si le resource
     pack n'est pas chargé."""
+    if re.match(r"rvn\.(power|badge|node|tree|oath)\.", key):
+        b = key.startswith("rvn.badge.")
+        en, fr = recolor(en, b), recolor(fr, b)
     LANG["en_us"][key] = en
     LANG["fr_fr"][key] = fr
     return {"translate": key, "fallback": en}
@@ -50,6 +63,15 @@ def wfn(name, text):
 
 
 def power(name, obj):
+    # Description poétique (rvn_lore.LORE) à la place de l'ancienne description technique,
+    # et badges complémentaires (rvn_lore.EXTRA) pour que rien de technique ne se perde.
+    if name in LORE and "description" in obj:
+        k = obj["description"]["translate"]
+        obj["description"] = dict(T(k, *LORE[name]), color=BONE)
+    if name in EXTRA:
+        obj.setdefault("badges", [])
+        for (bk, spr, en, fr) in EXTRA[name]:
+            obj["badges"].append(badge(f"rvn.badge.{bk}", en, fr, spr))
     wjson(f"data/{NS}/powers/{name}.json", obj)
 
 
@@ -84,8 +106,13 @@ def sound(s, vol=1.0, pitch=1.0):
 
 
 def badge(key, en, fr, sprite="info"):
+    """Badge = icône + infobulle. Icônes maison (rvn_gui.py), dans la DA de l'origine ;
+    "fallback" = icône d'Origins si le resource pack manque."""
+    short = key.split(".")[-1]
+    spr = SPRITE.get(short) or SPRITE_FALLBACK.get(sprite, sprite)
     return {"type": "origins:tooltip",
-            "sprite": f"origins:textures/gui/badge/isaacfanta/{sprite}.png",
+            "sprite": f"{NS}:textures/gui/badge/{spr}.png",
+            "fallback": "origins:textures/gui/badge/isaacfanta/info.png",
             "text": T(key, en, fr)}
 
 
@@ -115,30 +142,45 @@ wjson("data/origins/origin_layers/origin.json", {"replace": False, "origins": [f
 POWERS = [
     "core", "vessel", "anchor", "souls", "undying", "iron_sinks", "dark_tide",
     "smash", "usurp", "arise", "legion", "legion_spawner", "crossing",
-    "altar", "reach", "skill_points",
+    "altar", "reach", "skill_points", "oaths", "oath_queue",
 ]
 # Ces pouvoirs ne sont PAS dans l'origine : ce sont les nœuds de l'arbre des Voies qui les donnent
 # (skill_trees/*.json). C'est ce qui rend la progression non linéaire.
 TREE_POWERS = ["shell", "shell_fill", "grasp", "judgment"]
 
+def origin_desc():
+    """La description : une bannière dessinée (police rvn:slice, 3 tranches de 12 px),
+    puis des paragraphes de lore, chacun avec sa couleur. Aucun chiffre ici : les règles
+    sont dans les badges des pouvoirs."""
+    parts = [{"translate": "rvn.origin.banner", "fallback": "\ue500\n\ue501\n\ue502\n",
+              "font": f"{NS}:slice", "color": "white"}]
+    L("rvn.origin.banner", "\ue500\n\ue501\n\ue502\n", "\ue500\n\ue501\n\ue502\n")
+    for i, e in enumerate(ORIGIN_DESC):
+        nxt = ORIGIN_DESC[i + 1][0] if i + 1 < len(ORIGIN_DESC) else None
+        if e[0] == "§div":
+            parts.append({"text": "\n", "font": f"{NS}:slice", "color": "white"})
+            continue
+        k, col, it, en, fr = e
+        L(f"rvn.origin.{k}", en, fr)
+        parts.append({"translate": f"rvn.origin.{k}", "fallback": en, "color": col, "italic": it})
+        if nxt:
+            # Une ligne vide entre deux paragraphes ; un simple retour avant un séparateur.
+            parts.append({"text": "\n" if nxt == "§div" else "\n\n"})
+    return {"text": "", "extra": parts}
+
+
 wjson(f"data/{NS}/origins/revenant.json", {
-    "name": T("rvn.origin.name", "Revenant", "Revenant"),
-    "description": T(
-        "rvn.origin.desc",
-        "§7A soul that refused to fade, bound into iron.\n\n"
-        "§8» §7Your armor is your body: without it you are a Shade that slowly fades.\n"
-        "§8» §7You do not eat or heal: you devour souls.\n"
-        "§8» §7Beyond the veil, an empty grey realm waits for you to build it.",
-        "§7Une âme qui a refusé de s'effacer, enchâssée dans le fer.\n\n"
-        "§8» §7Ton armure est ton corps : sans elle, tu n'es qu'une Ombre qui s'efface.\n"
-        "§8» §7Tu ne manges pas, tu ne guéris pas : tu dévores des âmes.\n"
-        "§8» §7Au-delà du voile, un royaume gris et vide attend que tu le bâtisses."),
+    "name": dict(T("rvn.origin.name", "Revenant", "Revenant"), color="#C8FFF8"),
+    "description": origin_desc(),
     "icon": {"id": "minecraft:iron_chestplate"},
     "order": 200,
     "impact": 3,
     # L'UNIQUE : un seul joueur peut être Revenant dans ce monde (champ natif d'Origins 1.55).
     "max_players": 1,
     "powers": [f"{NS}:{p}" for p in POWERS],
+    # Le skin de l'écran (images dessinées par tools/gen/rvn_gui.py).
+    "custom_gui": {"background": f"{NS}:textures/gui/origin",
+                   "impact_name": T("rvn.gui.impact", "Dominion", "Emprise")},
 })
 
 # ===========================================================================
@@ -582,6 +624,11 @@ wfn("load", """
     scoreboard objectives add rvn.q6 dummy
     scoreboard objectives add rvn.q7 dummy
     scoreboard objectives add rvn.world dummy
+    # Serments (rvn_oath.py)
+    scoreboard objectives add rvn.respec dummy
+    scoreboard objectives add rvn.mk minecraft.custom:minecraft.mob_kills
+    scoreboard objectives add rvn.hp dummy
+    scoreboard objectives add rvn.rpcd dummy
     scoreboard players set #2 rvn.tmp 2
     scoreboard players set #20 rvn.tmp 20
     scoreboard players set #40 rvn.tmp 40
@@ -594,6 +641,8 @@ wfn("tick", """
     # Les échos (ombres des victimes) et les ombres de la Légion.
     execute as @e[type=minecraft:marker,tag=rvn.echo] at @s run function rvn:echo/tick
     execute as @e[tag=rvn.shadow,tag=!rvn.sunproof] at @s if predicate rvn:daylight run function rvn:legion/sunburn
+    # Les serments qui agissent sur les AUTRES joueurs (Veille) : voir rvn:oath/tick.
+    function rvn:oath/tick
 """)
 
 wfn("tick/player", """
@@ -1057,6 +1106,7 @@ MENU = [
     ("rvn.menu.f_legs", "[Infuse leggings · 30]", "[Imprégner les jambières · 30]", 23, "aqua"),
     ("rvn.menu.f_feet", "[Infuse boots · 30]", "[Imprégner les bottes · 30]", 24, "aqua"),
     ("rvn.menu.ossuary", "[Ossuary: your shadows]", "[Ossuaire : tes ombres]", 31, "dark_purple"),
+    ("rvn.menu.renounce", "[Renounce your oath · 100]", "[Renier ton serment · 100]", 41, "red"),
 ]
 def btn(k, en, fr, v, col):
     L(k, en, fr)
@@ -1076,7 +1126,10 @@ wfn("altar/menu", f"""
     execute if entity @s[tag=rvn.p_forge] run tellraw @s [{{"translate":"rvn.menu.forge","fallback":"Forge of the Vessel: ","color":"gray"}},{B[21]}," ",{B[22]}]
     execute if entity @s[tag=rvn.p_forge] run tellraw @s ["  ",{B[23]}," ",{B[24]}]
     tellraw @s [{B[31]}]
+    execute if score @s rvn.emp matches 2.. unless entity @s[tag=rvn.oathed] run tellraw @s {{"translate":"rvn.menu.threshold","fallback":"The Threshold is open: press K and swear an oath.","color":"gold","italic":true}}
+    execute if entity @s[tag=rvn.oathed] run tellraw @s [{B[41]}]
 """)
+L("rvn.menu.threshold", "The Threshold is open: press K and swear an oath.", "Le Seuil est ouvert : touche K, et prête serment.")
 L("rvn.menu.title", "ALTAR OF THE ASHEN REACH", "AUTEL DES CONFINS CENDRÉS")
 L("rvn.menu.state", "Carried: %s · Banked: %s · Dominion: %s/5", "Portées : %s · Déposées : %s · Emprise : %s/5")
 L("rvn.menu.costs", "Dominion costs: 30 · 100 · 250 · 600 · 1200 banked souls", "Coûts d'Emprise : 30 · 100 · 250 · 600 · 1200 âmes déposées")
@@ -1104,6 +1157,7 @@ wfn("altar/do", """
     execute if score @s rvn.menu matches 22 if entity @s[tag=rvn.p_forge] run function rvn:altar/forge {slot:"chest"}
     execute if score @s rvn.menu matches 23 if entity @s[tag=rvn.p_forge] run function rvn:altar/forge {slot:"legs"}
     execute if score @s rvn.menu matches 24 if entity @s[tag=rvn.p_forge] run function rvn:altar/forge {slot:"feet"}
+    execute if score @s rvn.menu matches 41 if entity @s[tag=rvn.oathed] run function rvn:oath/renounce
     execute if score @s rvn.menu matches 31 run function rvn:legion/ossuary
 """)
 wfn("altar/deposit", """
@@ -1140,6 +1194,8 @@ wfn("altar/raise_do", f"""
     scoreboard players add @s rvn.emp 1
     # Chaque palier donne 2 points de Voie (versés par le pouvoir rvn:skill_points).
     scoreboard players add @s rvn.sppend 2
+    # Palier 2 : le Seuil s'ouvre, le Revenant peut prêter serment (rvn_oath.py).
+    execute if score @s rvn.emp matches 2 unless entity @s[tag=rvn.oathed] run function rvn:oath/threshold
 {title_lines}
     title @s title {{"translate":"rvn.msg.dominion","fallback":"Dominion","color":"gray"}}
     playsound minecraft:block.end_portal.spawn player @s ~ ~ ~ 0.5 0.6
@@ -1280,6 +1336,7 @@ wfn("hud/sync", """
 """)
 
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "rvn_v2.py"), encoding="utf-8").read())
+exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "rvn_oath.py"), encoding="utf-8").read())
 
 # ===========================================================================
 # 5. Langues (resource pack)

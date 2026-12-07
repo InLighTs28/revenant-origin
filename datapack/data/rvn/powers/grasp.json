@@ -6,7 +6,8 @@
   },
   "description": {
     "translate": "rvn.power.grasp.desc",
-    "fallback": "§7§f[Ternary]§7 A claw of ash reaches 8 blocks ahead: §c4 soul damage§7 and §dpulls§7 every target towards you. Cooldown 10 s. §8(Path of Iron)"
+    "fallback": "A claw of ash leaves your gauntlet and drags whatever it touches to your feet.",
+    "color": "#E8E1CF"
   },
   "key": {
     "key": "key.origins.ternary_active",
@@ -80,5 +81,16 @@
         "pitch": 1.4
       }
     ]
-  }
+  },
+  "badges": [
+    {
+      "type": "origins:tooltip",
+      "sprite": "rvn:textures/gui/badge/key.png",
+      "fallback": "origins:textures/gui/badge/isaacfanta/info.png",
+      "text": {
+        "translate": "rvn.badge.grasp",
+        "fallback": "§5§lGRASP OF THE DEAD\n§bKey §3→ §fternary, no echo nearby\n§bRange §3→ §f8 blocks, pierces\n§bHit §3→ §f4 soul damage, pull\n§bCooldown §3→ §f10 s"
+      }
+    }
+  ]
 }

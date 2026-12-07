@@ -3,6 +3,8 @@ $scoreboard players remove @s rvn.bank $(cost)
 scoreboard players add @s rvn.emp 1
 # Chaque palier donne 2 points de Voie (versés par le pouvoir rvn:skill_points).
 scoreboard players add @s rvn.sppend 2
+# Palier 2 : le Seuil s'ouvre, le Revenant peut prêter serment (rvn_oath.py).
+execute if score @s rvn.emp matches 2 unless entity @s[tag=rvn.oathed] run function rvn:oath/threshold
 execute if score @s rvn.emp matches 1 run title @s subtitle {"translate":"rvn.tier.1","fallback":"Ash Lord","color":"gold"}
 execute if score @s rvn.emp matches 2 run title @s subtitle {"translate":"rvn.tier.2","fallback":"Jailer","color":"gold"}
 execute if score @s rvn.emp matches 3 run title @s subtitle {"translate":"rvn.tier.3","fallback":"Judge","color":"gold"}

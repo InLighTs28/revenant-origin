@@ -40,6 +40,11 @@ scoreboard objectives add rvn.q5 dummy
 scoreboard objectives add rvn.q6 dummy
 scoreboard objectives add rvn.q7 dummy
 scoreboard objectives add rvn.world dummy
+# Serments (rvn_oath.py)
+scoreboard objectives add rvn.respec dummy
+scoreboard objectives add rvn.mk minecraft.custom:minecraft.mob_kills
+scoreboard objectives add rvn.hp dummy
+scoreboard objectives add rvn.rpcd dummy
 scoreboard players set #2 rvn.tmp 2
 scoreboard players set #20 rvn.tmp 20
 scoreboard players set #40 rvn.tmp 40

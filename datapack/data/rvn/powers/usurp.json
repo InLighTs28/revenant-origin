@@ -6,7 +6,8 @@
   },
   "description": {
     "translate": "rvn.power.usurp.desc",
-    "fallback": "§7§f[Primary, as a Shade]§7 Slip into the creature you look at and §bpossess§7 it for 30 s. Your Anchor stops fading meanwhile. Bosses resist. Cooldown 60 s. §8(experimental)"
+    "fallback": "Without a body, borrow one. A Shade can slip into a living creature and wear it for a while.",
+    "color": "#E8E1CF"
   },
   "key": {
     "key": "key.origins.primary_active",
@@ -80,5 +81,16 @@
         "pitch": 0.5
       }
     ]
-  }
+  },
+  "badges": [
+    {
+      "type": "origins:tooltip",
+      "sprite": "rvn:textures/gui/badge/key.png",
+      "fallback": "origins:textures/gui/badge/isaacfanta/info.png",
+      "text": {
+        "translate": "rvn.badge.usurp",
+        "fallback": "§b§lUSURPATION\n§bKey §3→ §fprimary, as a Shade\n§bRange §3→ §f6 blocks\n§bDuration §3→ §f30 s, Anchor frozen\n§bImmune §3→ §fplayers, bosses\n§bCooldown §3→ §f60 s\n§cExperimental"
+      }
+    }
+  ]
 }
