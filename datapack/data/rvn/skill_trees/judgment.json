@@ -1,0 +1,27 @@
+{
+  "parent": "rvn:grasp",
+  "name": {
+    "translate": "rvn.node.judgment.n",
+    "fallback": "Ashen Judgment"
+  },
+  "description": {
+    "translate": "rvn.node.judgment.d",
+    "fallback": "Sneak + primary: drag a target into your realm for a 10 s duel."
+  },
+  "icon": {
+    "texture": "rvn:textures/gui/node/iron.png",
+    "width": 16,
+    "height": 16
+  },
+  "frame": "goal",
+  "cost": {
+    "points": 2
+  },
+  "placement": [
+    0,
+    2
+  ],
+  "powers": [
+    "rvn:judgment"
+  ]
+}

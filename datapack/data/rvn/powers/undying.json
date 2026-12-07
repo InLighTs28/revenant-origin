@@ -1,0 +1,27 @@
+{
+  "type": "apoli:multiple",
+  "name": {
+    "translate": "rvn.power.undying.name",
+    "fallback": "§8Undying Hunger"
+  },
+  "description": {
+    "translate": "rvn.power.undying.desc",
+    "fallback": "§7You are dead: you §cnever regenerate§7 on your own and §ccannot eat§7, but you never starve. Only souls, your Shell and your realm mend you."
+  },
+  "no_regen": {
+    "type": "apoli:disable_regen"
+  },
+  "no_food": {
+    "type": "apoli:prevent_item_use",
+    "item_condition": {
+      "type": "apoli:food"
+    }
+  },
+  "no_hunger": {
+    "type": "apoli:modify_exhaustion",
+    "modifier": {
+      "operation": "add_multiplied_total",
+      "amount": -1.0
+    }
+  }
+}

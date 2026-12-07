@@ -1,0 +1,7 @@
+# rvn:origin/added — le pouvoir est (re)chargé : nouvelle origine OU reconnexion.
+# On donne un identifiant unique au Revenant (sert à placer son domaine dans les Confins).
+execute unless score @s rvn.id matches 1.. run function rvn:origin/new_id
+scoreboard players add @s rvn.emp 0
+scoreboard players add @s rvn.bank 0
+scoreboard players add @s rvn.souls 0
+execute unless score @s rvn.anchor matches 0.. run scoreboard players set @s rvn.anchor 2000

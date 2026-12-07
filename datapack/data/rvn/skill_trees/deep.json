@@ -1,0 +1,27 @@
+{
+  "parent": "rvn:throne",
+  "name": {
+    "translate": "rvn.node.deep.n",
+    "fallback": "Deep Anchor"
+  },
+  "description": {
+    "translate": "rvn.node.deep.d",
+    "fallback": "As a Shade, your Anchor only fades under the sun."
+  },
+  "icon": {
+    "texture": "rvn:textures/gui/node/realm.png",
+    "width": 16,
+    "height": 16
+  },
+  "frame": "goal",
+  "cost": {
+    "points": 2
+  },
+  "placement": [
+    8,
+    2
+  ],
+  "powers": [
+    "rvn:path/deep"
+  ]
+}

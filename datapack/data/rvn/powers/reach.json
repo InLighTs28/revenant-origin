@@ -1,0 +1,23 @@
+{
+  "type": "apoli:multiple",
+  "hidden": true,
+  "regen": {
+    "type": "apoli:action_over_time",
+    "interval": 40,
+    "condition": {
+      "type": "apoli:dimension",
+      "dimension": "rvn:ashen_reach"
+    },
+    "entity_action": {
+      "type": "apoli:apply_effect",
+      "effect": {
+        "effect": "minecraft:regeneration",
+        "duration": 60,
+        "amplifier": 0,
+        "is_ambient": true,
+        "show_particles": false,
+        "show_icon": true
+      }
+    }
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "parent": "rvn:judgment",
+  "name": {
+    "translate": "rvn.node.k_iron.n",
+    "fallback": "KEYSTONE · Indestructible"
+  },
+  "description": {
+    "translate": "rvn.node.k_iron.d",
+    "fallback": "The Shell fills twice as fast and holds twice as much."
+  },
+  "icon": {
+    "texture": "rvn:textures/gui/node/key.png",
+    "width": 16,
+    "height": 16
+  },
+  "frame": "challenge",
+  "cost": {
+    "points": 3
+  },
+  "placement": [
+    1,
+    3
+  ],
+  "powers": [
+    "rvn:path/k_iron"
+  ],
+  "excludes": [
+    "rvn:k_shadow",
+    "rvn:k_realm"
+  ]
+}

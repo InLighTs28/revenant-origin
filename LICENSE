@@ -1,0 +1,31 @@
+Revenant — licence en deux parties / two-part licence
+Copyright (c) 2026 InLighTs
+
+1. CODE — MIT License
+   Applies to every .json, .mcfunction, .mcmeta, .lua and .py file of this repository
+   (datapack logic, Figura script, build tools).
+
+   Permission is hereby granted, free of charge, to any person obtaining a copy of this
+   code, to deal in it without restriction, including without limitation the rights to
+   use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of it,
+   and to permit persons to whom it is furnished to do so, subject to the following
+   condition: the above copyright notice and this permission notice shall be included
+   in all copies or substantial portions of the code.
+
+   THE CODE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED,
+   INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A
+   PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT
+   HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY ARISING FROM THE CODE OR
+   ITS USE.
+
+   In plain words: study it, copy the patterns, build your own origin with them.
+
+2. ART AND IDENTITY — All Rights Reserved
+   Applies to textures, images, the "Revenant" origin name and logo, and the written
+   texts (lore, descriptions, translations).
+   You may use the packs to play and include them unmodified in modpacks distributed
+   through CurseForge or Modrinth. You may not re-upload them or publish modified
+   versions without written permission from the author.
+
+Revenant is a fan-inspired, original work. It is not affiliated with or endorsed by
+Riot Games. No Riot Games asset (art, model, sound, text) is used.

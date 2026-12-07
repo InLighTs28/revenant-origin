@@ -1,0 +1,21 @@
+# rvn:legion/plan — remplit la file selon l'Ossuaire et le nombre d'ombres actives (#act).
+execute if score #act rvn.tmp matches 1.. if entity @s[tag=rvn.l4] run scoreboard players set @s rvn.q4 1
+execute if score #act rvn.tmp matches 1.. if entity @s[tag=rvn.l4] run scoreboard players remove #act rvn.tmp 1
+execute if score #act rvn.tmp matches 1.. if entity @s[tag=rvn.l5] run scoreboard players set @s rvn.q5 1
+execute if score #act rvn.tmp matches 1.. if entity @s[tag=rvn.l5] run scoreboard players remove #act rvn.tmp 1
+execute if score #act rvn.tmp matches 1.. if entity @s[tag=rvn.l6] run scoreboard players set @s rvn.q6 1
+execute if score #act rvn.tmp matches 1.. if entity @s[tag=rvn.l6] run scoreboard players remove #act rvn.tmp 1
+execute if score #act rvn.tmp matches 1.. if entity @s[tag=rvn.l7] run scoreboard players set @s rvn.q7 1
+execute if score #act rvn.tmp matches 1.. if entity @s[tag=rvn.l7] run scoreboard players remove #act rvn.tmp 1
+scoreboard players operation #h rvn.tmp = @s rvn.o3
+execute if score #h rvn.tmp > #act rvn.tmp run scoreboard players operation #h rvn.tmp = #act rvn.tmp
+scoreboard players operation @s rvn.q3 = #h rvn.tmp
+scoreboard players operation #act rvn.tmp -= #h rvn.tmp
+scoreboard players operation #h rvn.tmp = @s rvn.o2
+execute if score #h rvn.tmp > #act rvn.tmp run scoreboard players operation #h rvn.tmp = #act rvn.tmp
+scoreboard players operation @s rvn.q2 = #h rvn.tmp
+scoreboard players operation #act rvn.tmp -= #h rvn.tmp
+scoreboard players operation #h rvn.tmp = @s rvn.o1
+execute if score #h rvn.tmp > #act rvn.tmp run scoreboard players operation #h rvn.tmp = #act rvn.tmp
+scoreboard players operation @s rvn.q1 = #h rvn.tmp
+scoreboard players operation #act rvn.tmp -= #h rvn.tmp

@@ -1,0 +1,212 @@
+{
+  "type": "apoli:multiple",
+  "name": {
+    "translate": "rvn.power.vessel.name",
+    "fallback": "§fThe Vessel"
+  },
+  "description": {
+    "translate": "rvn.power.vessel.desc",
+    "fallback": "§7Your body is your §fmetal armor§7. Each piece (chainmail, iron, gold, diamond, netherite) gives §a+1 heart§7 and §a+10 %§7 knockback resistance. Four pieces make you a §fFortress§7. Without any, you are a §bShade§7: translucent, weak §c(-75 % damage)§7, and fading."
+  },
+  "badges": [
+    {
+      "type": "origins:tooltip",
+      "sprite": "origins:textures/gui/badge/isaacfanta/passive.png",
+      "text": {
+        "translate": "rvn.badge.vessel",
+        "fallback": "§f§lVESSEL\n§f0 §8→ §bShade §7(-75 % dmg, fading)\n§f1+ §8→ §7Dark Tide\n§f2+ §8→ §7Grave Smash\n§f4 §8→ §7Fortress: +2 toughness, -8 % speed\n§8Leather and turtle shell do not count."
+      }
+    }
+  ],
+  "hp1": {
+    "type": "apoli:conditioned_attribute",
+    "tick_rate": 10,
+    "condition": {
+      "type": "apoli:scoreboard",
+      "objective": "rvn.vessel",
+      "comparison": ">=",
+      "compare_to": 1
+    },
+    "modifiers": [
+      {
+        "attribute": "minecraft:generic.max_health",
+        "operation": "addition",
+        "value": 2.0
+      },
+      {
+        "attribute": "minecraft:generic.knockback_resistance",
+        "operation": "addition",
+        "value": 0.1
+      }
+    ]
+  },
+  "hp2": {
+    "type": "apoli:conditioned_attribute",
+    "tick_rate": 10,
+    "condition": {
+      "type": "apoli:scoreboard",
+      "objective": "rvn.vessel",
+      "comparison": ">=",
+      "compare_to": 2
+    },
+    "modifiers": [
+      {
+        "attribute": "minecraft:generic.max_health",
+        "operation": "addition",
+        "value": 2.0
+      },
+      {
+        "attribute": "minecraft:generic.knockback_resistance",
+        "operation": "addition",
+        "value": 0.1
+      }
+    ]
+  },
+  "hp3": {
+    "type": "apoli:conditioned_attribute",
+    "tick_rate": 10,
+    "condition": {
+      "type": "apoli:scoreboard",
+      "objective": "rvn.vessel",
+      "comparison": ">=",
+      "compare_to": 3
+    },
+    "modifiers": [
+      {
+        "attribute": "minecraft:generic.max_health",
+        "operation": "addition",
+        "value": 2.0
+      },
+      {
+        "attribute": "minecraft:generic.knockback_resistance",
+        "operation": "addition",
+        "value": 0.1
+      }
+    ]
+  },
+  "hp4": {
+    "type": "apoli:conditioned_attribute",
+    "tick_rate": 10,
+    "condition": {
+      "type": "apoli:scoreboard",
+      "objective": "rvn.vessel",
+      "comparison": ">=",
+      "compare_to": 4
+    },
+    "modifiers": [
+      {
+        "attribute": "minecraft:generic.max_health",
+        "operation": "addition",
+        "value": 2.0
+      },
+      {
+        "attribute": "minecraft:generic.knockback_resistance",
+        "operation": "addition",
+        "value": 0.1
+      }
+    ]
+  },
+  "fortress": {
+    "type": "apoli:conditioned_attribute",
+    "tick_rate": 10,
+    "condition": {
+      "type": "apoli:scoreboard",
+      "objective": "rvn.vessel",
+      "comparison": "==",
+      "compare_to": 4
+    },
+    "modifiers": [
+      {
+        "attribute": "minecraft:generic.armor_toughness",
+        "operation": "addition",
+        "value": 2.0
+      },
+      {
+        "attribute": "minecraft:generic.movement_speed",
+        "operation": "multiply_base",
+        "value": -0.08
+      }
+    ]
+  },
+  "shade_body": {
+    "type": "apoli:model_color",
+    "condition": {
+      "type": "apoli:scoreboard",
+      "objective": "rvn.vessel",
+      "comparison": "==",
+      "compare_to": 0
+    },
+    "red": 0.62,
+    "green": 0.75,
+    "blue": 0.85,
+    "alpha": 0.35
+  },
+  "shade_weak": {
+    "type": "apoli:modify_damage_dealt",
+    "condition": {
+      "type": "apoli:scoreboard",
+      "objective": "rvn.vessel",
+      "comparison": "==",
+      "compare_to": 0
+    },
+    "modifier": {
+      "operation": "multiply_total_multiplicative",
+      "amount": -0.75
+    }
+  },
+  "shade_fall": {
+    "type": "apoli:invulnerability",
+    "condition": {
+      "type": "apoli:scoreboard",
+      "objective": "rvn.vessel",
+      "comparison": "==",
+      "compare_to": 0
+    },
+    "damage_condition": {
+      "type": "apoli:in_tag",
+      "tag": "minecraft:is_fall"
+    }
+  },
+  "shade_float": {
+    "type": "apoli:action_over_time",
+    "interval": 10,
+    "condition": {
+      "type": "apoli:scoreboard",
+      "objective": "rvn.vessel",
+      "comparison": "==",
+      "compare_to": 0
+    },
+    "entity_action": {
+      "type": "apoli:apply_effect",
+      "effect": {
+        "effect": "minecraft:slow_falling",
+        "duration": 15,
+        "amplifier": 0,
+        "is_ambient": true,
+        "show_particles": false,
+        "show_icon": false
+      }
+    }
+  },
+  "shade_mist": {
+    "type": "apoli:particle",
+    "condition": {
+      "type": "apoli:scoreboard",
+      "objective": "rvn.vessel",
+      "comparison": "==",
+      "compare_to": 0
+    },
+    "particle": {
+      "type": "minecraft:soul"
+    },
+    "frequency": 6,
+    "count": 1,
+    "spread": {
+      "x": 0.3,
+      "y": 0.6,
+      "z": 0.3
+    },
+    "offset_y": 0.8,
+    "visible_while_invisible": true
+  }
+}

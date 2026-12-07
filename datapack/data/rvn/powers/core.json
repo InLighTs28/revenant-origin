@@ -1,0 +1,95 @@
+{
+  "type": "apoli:multiple",
+  "hidden": true,
+  "tick": {
+    "type": "apoli:action_over_time",
+    "interval": 1,
+    "entity_action": {
+      "type": "apoli:execute_command",
+      "command": "function rvn:tick/player"
+    }
+  },
+  "life": {
+    "type": "apoli:action_on_callback",
+    "entity_action_gained": {
+      "type": "apoli:and",
+      "actions": [
+        {
+          "type": "apoli:execute_command",
+          "command": "function rvn:origin/gained"
+        },
+        {
+          "type": "apoli:reset_skills",
+          "tree": "rvn:revenant",
+          "refund": false
+        },
+        {
+          "type": "apoli:add_skill_points",
+          "skill_tree": "rvn:revenant",
+          "points": -100000
+        },
+        {
+          "type": "apoli:grant_skill_tree",
+          "skill_tree": "rvn:revenant"
+        }
+      ]
+    },
+    "entity_action_added": {
+      "type": "apoli:and",
+      "actions": [
+        {
+          "type": "apoli:execute_command",
+          "command": "function rvn:origin/added"
+        },
+        {
+          "type": "apoli:grant_skill_tree",
+          "skill_tree": "rvn:revenant"
+        }
+      ]
+    },
+    "entity_action_lost": {
+      "type": "apoli:and",
+      "actions": [
+        {
+          "type": "apoli:execute_command",
+          "command": "function rvn:origin/lost"
+        },
+        {
+          "type": "apoli:reset_skills",
+          "tree": "rvn:revenant",
+          "refund": false
+        },
+        {
+          "type": "apoli:revoke_skill_tree",
+          "skill_tree": "rvn:revenant"
+        }
+      ]
+    },
+    "entity_action_respawned": {
+      "type": "apoli:execute_command",
+      "command": "function rvn:origin/respawned"
+    }
+  },
+  "sun": {
+    "type": "apoli:action_over_time",
+    "interval": 1,
+    "condition": {
+      "type": "apoli:exposed_to_sun"
+    },
+    "entity_action": {
+      "type": "apoli:execute_command",
+      "command": "tag @s add rvn.sun"
+    }
+  },
+  "possess_flag": {
+    "type": "apoli:action_over_time",
+    "interval": 1,
+    "condition": {
+      "type": "apoli:possessing"
+    },
+    "entity_action": {
+      "type": "apoli:execute_command",
+      "command": "tag @s add rvn.possessing"
+    }
+  }
+}

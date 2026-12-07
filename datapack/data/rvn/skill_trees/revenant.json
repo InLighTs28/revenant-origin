@@ -1,0 +1,24 @@
+{
+  "name": {
+    "translate": "rvn.tree.name",
+    "fallback": "THE THREE PATHS"
+  },
+  "description": {
+    "translate": "rvn.tree.desc",
+    "fallback": "Iron (left), Shadows (centre), Realm (right). Points: 2 per Dominion tier, 1 per legendary shadow. You cannot take everything; only one keystone."
+  },
+  "icon": {
+    "texture": "rvn:textures/gui/node/root.png",
+    "width": 16,
+    "height": 16
+  },
+  "frame": "challenge",
+  "background": "rvn:textures/gui/advancements/ash.png",
+  "auto_grant": false,
+  "refundable": true,
+  "condition": {
+    "type": "origins:origin",
+    "layer": "origins:origin",
+    "origin": "rvn:revenant"
+  }
+}

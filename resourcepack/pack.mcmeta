@@ -1,0 +1,9 @@
+{
+  "pack": {
+    "pack_format": 34,
+    "description": {
+      "translate": "rvn.pack.res",
+      "fallback": "§8§lREVENANT §7» §fResources\n§7Texts, shadows, icons"
+    }
+  }
+}

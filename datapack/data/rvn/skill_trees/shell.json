@@ -1,0 +1,29 @@
+{
+  "parent": "rvn:revenant",
+  "name": {
+    "translate": "rvn.node.shell.n",
+    "fallback": "Shell of Sighs"
+  },
+  "description": {
+    "translate": "rvn.node.shell.d",
+    "fallback": "Secondary power: your hits fill a reserve you release as absorption, then healing."
+  },
+  "icon": {
+    "texture": "rvn:textures/gui/node/iron.png",
+    "width": 16,
+    "height": 16
+  },
+  "frame": "task",
+  "cost": {
+    "points": 1
+  },
+  "placement": [
+    1,
+    0
+  ],
+  "powers": [
+    "rvn:shell",
+    "rvn:shell_fill",
+    "rvn:path/shell"
+  ]
+}

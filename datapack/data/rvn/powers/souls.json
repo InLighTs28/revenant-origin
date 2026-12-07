@@ -1,0 +1,192 @@
+{
+  "type": "apoli:multiple",
+  "name": {
+    "translate": "rvn.power.souls.name",
+    "fallback": "§3Soul Harvest"
+  },
+  "description": {
+    "translate": "rvn.power.souls.desc",
+    "fallback": "§7Every kill tears out a soul: §a+1 soul and +½ heart§7 (player §a+5§7, boss §a+25§7). You can only §fcarry§7 so many: when you die you §close half§7 of them. Bank them at your §fAltar§7 to keep them safe and spend them."
+  },
+  "badges": [
+    {
+      "type": "origins:tooltip",
+      "sprite": "origins:textures/gui/badge/isaacfanta/bar.png",
+      "text": {
+        "translate": "rvn.badge.souls",
+        "fallback": "§3§lSOULS\n§fCreature §8→ §a+1§7, +½ heart\n§fPlayer §8→ §a+5§7, +1 heart\n§fBoss §8→ §a+25§7, +4 hearts\n§fCarry limit §8→ §750 + 50 per Dominion tier\n§fDeath §8→ §chalf the carried souls are lost"
+      }
+    }
+  ],
+  "bar": {
+    "type": "apoli:resource",
+    "min": 0,
+    "max": 300,
+    "start_value": 0,
+    "hud_render": {
+      "should_render": true,
+      "sprite_location": "apoli:textures/gui/resource_bar.png",
+      "icon_index": 4
+    }
+  },
+  "greater": {
+    "type": "apoli:self_action_on_kill",
+    "target_condition": {
+      "type": "apoli:command",
+      "command": "execute if entity @s[type=#rvn:greater_souls]",
+      "comparison": ">=",
+      "compare_to": 1
+    },
+    "entity_action": {
+      "type": "apoli:and",
+      "actions": [
+        {
+          "type": "apoli:execute_command",
+          "command": "function rvn:souls/gain {n:25}"
+        },
+        {
+          "type": "apoli:heal",
+          "amount": 8
+        },
+        {
+          "type": "apoli:spawn_particles",
+          "particle": {
+            "type": "minecraft:sculk_soul"
+          },
+          "count": 20,
+          "speed": 0.03,
+          "force": false,
+          "spread": {
+            "x": 0.4,
+            "y": 0.6,
+            "z": 0.4
+          },
+          "offset_y": 1.0
+        },
+        {
+          "type": "apoli:play_sound",
+          "sound": "minecraft:particle.soul_escape",
+          "volume": 1.0,
+          "pitch": 0.8
+        }
+      ]
+    }
+  },
+  "player": {
+    "type": "apoli:self_action_on_kill",
+    "target_condition": {
+      "type": "apoli:entity_type",
+      "entity_type": "minecraft:player"
+    },
+    "entity_action": {
+      "type": "apoli:and",
+      "actions": [
+        {
+          "type": "apoli:execute_command",
+          "command": "function rvn:souls/gain {n:5}"
+        },
+        {
+          "type": "apoli:heal",
+          "amount": 2
+        },
+        {
+          "type": "apoli:spawn_particles",
+          "particle": {
+            "type": "minecraft:sculk_soul"
+          },
+          "count": 20,
+          "speed": 0.03,
+          "force": false,
+          "spread": {
+            "x": 0.4,
+            "y": 0.6,
+            "z": 0.4
+          },
+          "offset_y": 1.0
+        },
+        {
+          "type": "apoli:play_sound",
+          "sound": "minecraft:particle.soul_escape",
+          "volume": 1.0,
+          "pitch": 0.8
+        }
+      ]
+    }
+  },
+  "lesser": {
+    "type": "apoli:self_action_on_kill",
+    "target_condition": {
+      "type": "apoli:command",
+      "command": "execute if entity @s[type=!minecraft:player,type=!#rvn:greater_souls]",
+      "comparison": ">=",
+      "compare_to": 1
+    },
+    "entity_action": {
+      "type": "apoli:and",
+      "actions": [
+        {
+          "type": "apoli:execute_command",
+          "command": "function rvn:souls/gain {n:1}"
+        },
+        {
+          "type": "apoli:heal",
+          "amount": 1
+        },
+        {
+          "type": "apoli:spawn_particles",
+          "particle": {
+            "type": "minecraft:sculk_soul"
+          },
+          "count": 6,
+          "speed": 0.03,
+          "force": false,
+          "spread": {
+            "x": 0.4,
+            "y": 0.6,
+            "z": 0.4
+          },
+          "offset_y": 1.0
+        },
+        {
+          "type": "apoli:play_sound",
+          "sound": "minecraft:particle.soul_escape",
+          "volume": 1.0,
+          "pitch": 0.8
+        }
+      ]
+    }
+  },
+  "echo": {
+    "type": "apoli:action_on_kill",
+    "bientity_action": {
+      "type": "apoli:and",
+      "actions": [
+        {
+          "type": "apoli:actor_action",
+          "action": {
+            "type": "apoli:execute_command",
+            "command": "scoreboard players operation #k rvn.tmp = @s rvn.id"
+          }
+        },
+        {
+          "type": "apoli:target_action",
+          "action": {
+            "type": "apoli:execute_command",
+            "command": "function rvn:echo/spawn"
+          }
+        }
+      ]
+    }
+  },
+  "verdict": {
+    "type": "apoli:self_action_on_kill",
+    "target_condition": {
+      "type": "apoli:has_command_tag",
+      "command_tag": "rvn.judged"
+    },
+    "entity_action": {
+      "type": "apoli:execute_command",
+      "command": "function rvn:judgment/victory"
+    }
+  }
+}

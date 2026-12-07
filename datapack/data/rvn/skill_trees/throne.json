@@ -1,0 +1,27 @@
+{
+  "parent": "rvn:veil",
+  "name": {
+    "translate": "rvn.node.throne.n",
+    "fallback": "The Throne"
+  },
+  "description": {
+    "translate": "rvn.node.throne.d",
+    "fallback": "Unlocks the Throne at the Altar: sneak on it 3 s to recover all your health."
+  },
+  "icon": {
+    "texture": "rvn:textures/gui/node/realm.png",
+    "width": 16,
+    "height": 16
+  },
+  "frame": "task",
+  "cost": {
+    "points": 1
+  },
+  "placement": [
+    8,
+    1
+  ],
+  "powers": [
+    "rvn:path/throne"
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "type": "apoli:action_over_time",
+  "hidden": true,
+  "interval": 5,
+  "condition": {
+    "type": "apoli:scoreboard",
+    "objective": "rvn.sppend",
+    "comparison": ">=",
+    "compare_to": 1
+  },
+  "entity_action": {
+    "type": "apoli:and",
+    "actions": [
+      {
+        "type": "apoli:add_skill_points",
+        "skill_tree": "rvn:revenant",
+        "points": 1
+      },
+      {
+        "type": "apoli:execute_command",
+        "command": "scoreboard players remove @s rvn.sppend 1"
+      },
+      {
+        "type": "apoli:execute_command",
+        "command": "title @s actionbar {\"translate\":\"rvn.msg.point\",\"fallback\":\"+1 Path point · press K\",\"color\":\"gold\"}"
+      }
+    ]
+  }
+}

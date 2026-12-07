@@ -1,0 +1,27 @@
+{
+  "parent": "rvn:knights",
+  "name": {
+    "translate": "rvn.node.legion.n",
+    "fallback": "Wider Legion"
+  },
+  "description": {
+    "translate": "rvn.node.legion.d",
+    "fallback": "+1 shadow active at once."
+  },
+  "icon": {
+    "texture": "rvn:textures/gui/node/shadow.png",
+    "width": 16,
+    "height": 16
+  },
+  "frame": "task",
+  "cost": {
+    "points": 1
+  },
+  "placement": [
+    4,
+    1
+  ],
+  "powers": [
+    "rvn:path/legion"
+  ]
+}

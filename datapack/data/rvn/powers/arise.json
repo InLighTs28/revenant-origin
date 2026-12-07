@@ -1,0 +1,49 @@
+{
+  "type": "apoli:active_self",
+  "name": {
+    "translate": "rvn.power.arise.name",
+    "fallback": "§5Rise"
+  },
+  "description": {
+    "translate": "rvn.power.arise.desc",
+    "fallback": "§7When you kill a creature, its §5echo§7 floats for 6 s. §f[Ternary]§7 near an echo: spend souls to try and §5raise its shadow§7 into your Legion. 3 tries per echo. Stronger creatures cost more and resist more."
+  },
+  "badges": [
+    {
+      "type": "origins:tooltip",
+      "sprite": "origins:textures/gui/badge/isaacfanta/ultimate.png",
+      "text": {
+        "translate": "rvn.badge.arise",
+        "fallback": "§5§lRISE\n§fSoldier §8→ §73 souls, 70 %\n§fTracker §8→ §74 souls, 60 %\n§fColossus §8→ §78 souls, 40 %\n§fLegendary §8→ §730 souls, 25 %, once per world\n§f+5 % §7per Dominion tier, §f+10 % §7in a soul sand valley\n§8Animals and villagers leave no echo."
+      }
+    }
+  ],
+  "key": {
+    "key": "key.origins.ternary_active",
+    "continuous": false
+  },
+  "cooldown": 10,
+  "hud_render": {
+    "should_render": false
+  },
+  "condition": {
+    "type": "apoli:and",
+    "conditions": [
+      {
+        "type": "apoli:sneaking",
+        "inverted": true
+      },
+      {
+        "type": "apoli:command",
+        "command": "execute if entity @e[type=minecraft:marker,tag=rvn.echo,distance=..6]",
+        "comparison": ">=",
+        "compare_to": 1,
+        "inverted": false
+      }
+    ]
+  },
+  "entity_action": {
+    "type": "apoli:execute_command",
+    "command": "function rvn:legion/arise"
+  }
+}

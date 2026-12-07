@@ -1,0 +1,27 @@
+{
+  "parent": "rvn:legion",
+  "name": {
+    "translate": "rvn.node.dusk.n",
+    "fallback": "Dusk Shadows"
+  },
+  "description": {
+    "translate": "rvn.node.dusk.d",
+    "fallback": "Your shadows endure daylight."
+  },
+  "icon": {
+    "texture": "rvn:textures/gui/node/shadow.png",
+    "width": 16,
+    "height": 16
+  },
+  "frame": "goal",
+  "cost": {
+    "points": 2
+  },
+  "placement": [
+    4,
+    2
+  ],
+  "powers": [
+    "rvn:path/dusk"
+  ]
+}

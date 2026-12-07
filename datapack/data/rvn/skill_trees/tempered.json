@@ -1,0 +1,27 @@
+{
+  "parent": "rvn:shell",
+  "name": {
+    "translate": "rvn.node.tempered.n",
+    "fallback": "Tempered Iron"
+  },
+  "description": {
+    "translate": "rvn.node.tempered.d",
+    "fallback": "In Fortress (4 pieces): +1 armor toughness and +20 % knockback resistance more."
+  },
+  "icon": {
+    "texture": "rvn:textures/gui/node/iron.png",
+    "width": 16,
+    "height": 16
+  },
+  "frame": "task",
+  "cost": {
+    "points": 1
+  },
+  "placement": [
+    2,
+    1
+  ],
+  "powers": [
+    "rvn:path/tempered"
+  ]
+}

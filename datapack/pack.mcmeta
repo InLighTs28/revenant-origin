@@ -1,0 +1,9 @@
+{
+  "pack": {
+    "pack_format": 48,
+    "description": {
+      "translate": "rvn.pack.data",
+      "fallback": "§8§lREVENANT §7» §fThe Ironbound\n§7Origin · souls & iron"
+    }
+  }
+}

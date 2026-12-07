@@ -1,0 +1,77 @@
+{
+  "type": "apoli:active_self",
+  "name": {
+    "translate": "rvn.power.judgment.name",
+    "fallback": "§4Ashen Judgment"
+  },
+  "description": {
+    "translate": "rvn.power.judgment.desc",
+    "fallback": "§7§f[Sneak + Primary]§7 Drag the creature you look at into §fyour realm§7 for §f10 s§7: no one can help it. If it dies there: §a+10 souls§7, §aStrength§7 and §aResistance§7 for 90 s. Bosses cannot be judged. Cooldown 150 s. §8(Path of Iron)"
+  },
+  "badges": [
+    {
+      "type": "origins:tooltip",
+      "sprite": "origins:textures/gui/badge/isaacfanta/ultimate.png",
+      "text": {
+        "translate": "rvn.badge.judgment",
+        "fallback": "§4§lASHEN JUDGMENT\n§fKey §8→ §7sneak + primary\n§fRange §8→ §710 blocks\n§fDuel §8→ §710 s in your realm\n§fVictory §8→ §7+10 souls, Strength I + Resistance I 90 s\n§fCooldown §8→ §7150 s"
+      }
+    }
+  ],
+  "key": {
+    "key": "key.origins.primary_active",
+    "continuous": false
+  },
+  "cooldown": 20,
+  "hud_render": {
+    "should_render": false
+  },
+  "condition": {
+    "type": "apoli:sneaking"
+  },
+  "entity_action": {
+    "type": "apoli:and",
+    "actions": [
+      {
+        "type": "apoli:raycast",
+        "distance": 10.0,
+        "block": true,
+        "entity": true,
+        "shape_type": "collider",
+        "fluid_handling": "none",
+        "particle": {
+          "type": "minecraft:sculk_soul"
+        },
+        "spacing": 0.5,
+        "bientity_condition": {
+          "type": "apoli:target_condition",
+          "condition": {
+            "type": "apoli:and",
+            "conditions": [
+              {
+                "type": "apoli:living"
+              },
+              {
+                "type": "apoli:command",
+                "command": "execute if entity @s[type=!#rvn:unjudgeable,tag=!rvn.judged]",
+                "comparison": ">=",
+                "compare_to": 1
+              }
+            ]
+          }
+        },
+        "bientity_action": {
+          "type": "apoli:target_action",
+          "action": {
+            "type": "apoli:execute_command",
+            "command": "tag @s add rvn.jtarget"
+          }
+        }
+      },
+      {
+        "type": "apoli:execute_command",
+        "command": "function rvn:judgment/cast"
+      }
+    ]
+  }
+}

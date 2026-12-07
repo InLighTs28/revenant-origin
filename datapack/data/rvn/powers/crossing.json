@@ -1,0 +1,49 @@
+{
+  "type": "apoli:active_self",
+  "name": {
+    "translate": "rvn.power.crossing.name",
+    "fallback": "§8Veil Crossing"
+  },
+  "description": {
+    "translate": "rvn.power.crossing.desc",
+    "fallback": "§7§f[Sneak + Secondary]§7 Cross the veil. From the world: costs §f5 carried souls§7 and takes you to your Altar. From the Ashen Reach: brings you back where you left. Cooldown 30 s."
+  },
+  "badges": [
+    {
+      "type": "origins:tooltip",
+      "sprite": "origins:textures/gui/badge/isaacfanta/info.png",
+      "text": {
+        "translate": "rvn.badge.crossing",
+        "fallback": "§8§lASHEN REACH\n§fYour domain §8→ §7a grey wasteland, yours alone\n§fInside §8→ §aRegeneration I§7, no fading\n§fAltar §8→ §7right-click: bank souls, Dominion, build\n§fBed §8→ §7you may respawn in your realm"
+      }
+    }
+  ],
+  "key": {
+    "key": "key.origins.secondary_active",
+    "continuous": false
+  },
+  "cooldown": 600,
+  "hud_render": {
+    "should_render": true,
+    "sprite_location": "apoli:textures/gui/resource_bar.png",
+    "icon_index": 5
+  },
+  "condition": {
+    "type": "apoli:and",
+    "conditions": [
+      {
+        "type": "apoli:sneaking"
+      },
+      {
+        "type": "apoli:scoreboard",
+        "objective": "rvn.jt",
+        "comparison": "<=",
+        "compare_to": 0
+      }
+    ]
+  },
+  "entity_action": {
+    "type": "apoli:execute_command",
+    "command": "function rvn:veil/cross"
+  }
+}

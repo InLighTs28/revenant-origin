@@ -1,0 +1,84 @@
+{
+  "type": "apoli:active_self",
+  "name": {
+    "translate": "rvn.power.grasp.name",
+    "fallback": "§5Grasp of the Dead"
+  },
+  "description": {
+    "translate": "rvn.power.grasp.desc",
+    "fallback": "§7§f[Ternary]§7 A claw of ash reaches 8 blocks ahead: §c4 soul damage§7 and §dpulls§7 every target towards you. Cooldown 10 s. §8(Path of Iron)"
+  },
+  "key": {
+    "key": "key.origins.ternary_active",
+    "continuous": false
+  },
+  "cooldown": 200,
+  "hud_render": {
+    "should_render": true,
+    "sprite_location": "apoli:textures/gui/resource_bar.png",
+    "icon_index": 3
+  },
+  "condition": {
+    "type": "apoli:and",
+    "conditions": [
+      {
+        "type": "apoli:sneaking",
+        "inverted": true
+      },
+      {
+        "type": "apoli:command",
+        "command": "execute if entity @e[type=minecraft:marker,tag=rvn.echo,distance=..6]",
+        "comparison": ">=",
+        "compare_to": 1,
+        "inverted": true
+      }
+    ]
+  },
+  "entity_action": {
+    "type": "apoli:and",
+    "actions": [
+      {
+        "type": "apoli:raycast",
+        "distance": 8.0,
+        "block": true,
+        "entity": true,
+        "shape_type": "collider",
+        "fluid_handling": "none",
+        "pierce_entities": true,
+        "radius": 1.5,
+        "particle": {
+          "type": "minecraft:soul_fire_flame"
+        },
+        "spacing": 0.5,
+        "bientity_condition": {
+          "type": "apoli:target_condition",
+          "condition": {
+            "type": "apoli:living"
+          }
+        },
+        "bientity_action": {
+          "type": "apoli:and",
+          "actions": [
+            {
+              "type": "apoli:damage",
+              "amount": 4.0,
+              "damage_type": "rvn:soul"
+            },
+            {
+              "type": "apoli:add_velocity",
+              "reference": "position",
+              "z": -1.3,
+              "y": 0.35
+            }
+          ]
+        }
+      },
+      {
+        "type": "apoli:play_sound",
+        "sound": "minecraft:entity.warden.attack_impact",
+        "volume": 0.8,
+        "pitch": 1.4
+      }
+    ]
+  }
+}

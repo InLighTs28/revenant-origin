@@ -1,0 +1,29 @@
+{
+  "type": "apoli:resource",
+  "name": {
+    "translate": "rvn.power.anchor.name",
+    "fallback": "§bAnchor"
+  },
+  "description": {
+    "translate": "rvn.power.anchor.desc",
+    "fallback": "§7How firmly you hold on to the world of the living. As a §bShade§7 it drops by §c1 %/s§7 (§c3 %/s§7 under the sun). Wear armor or enter your realm to restore it. At §c0 %§7 you are §ctorn away§7 into the Ashen Reach."
+  },
+  "min": 0,
+  "max": 100,
+  "start_value": 100,
+  "hud_render": {
+    "should_render": true,
+    "sprite_location": "apoli:textures/gui/resource_bar.png",
+    "icon_index": 7
+  },
+  "badges": [
+    {
+      "type": "origins:tooltip",
+      "sprite": "origins:textures/gui/badge/isaacfanta/bar.png",
+      "text": {
+        "translate": "rvn.badge.anchor",
+        "fallback": "§b§lANCHOR\n§fShade §8→ §c-1 %/s§7, §c-3 %/s §7in sunlight\n§fArmor or realm §8→ §a+2 %/s\n§fPossessing §8→ §7frozen\n§f0 % §8→ §ctorn into the Ashen Reach"
+      }
+    }
+  ]
+}

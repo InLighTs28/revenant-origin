@@ -1,0 +1,27 @@
+{
+  "parent": "rvn:revenant",
+  "name": {
+    "translate": "rvn.node.veil.n",
+    "fallback": "Thin Veil"
+  },
+  "description": {
+    "translate": "rvn.node.veil.d",
+    "fallback": "Crossing the veil no longer costs souls."
+  },
+  "icon": {
+    "texture": "rvn:textures/gui/node/realm.png",
+    "width": 16,
+    "height": 16
+  },
+  "frame": "task",
+  "cost": {
+    "points": 1
+  },
+  "placement": [
+    9,
+    0
+  ],
+  "powers": [
+    "rvn:path/veil"
+  ]
+}

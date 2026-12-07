@@ -1,0 +1,45 @@
+{
+  "type": "apoli:multiple",
+  "name": {
+    "translate": "rvn.power.dark_tide.name",
+    "fallback": "§7Dark Tide"
+  },
+  "description": {
+    "translate": "rvn.power.dark_tide.desc",
+    "fallback": "§7Each hit gives a §fcharge§7 (3 max, 4 s). At 3 charges, an aura of ashes hurts nearby hostiles (§c1 dmg/s§7, radius 4) and you gain §aSpeed I§7. Needs at least 1 armor piece."
+  },
+  "badges": [
+    {
+      "type": "origins:tooltip",
+      "sprite": "origins:textures/gui/badge/isaacfanta/passive.png",
+      "text": {
+        "translate": "rvn.badge.tide",
+        "fallback": "§7§lDARK TIDE\n§fHit §8→ §7+1 charge (3 max, 4 s)\n§f3 charges §8→ §7aura 1 dmg/s, radius 4, Speed I\n§fDominion 5 §8→ §7radius 6"
+      }
+    }
+  ],
+  "hit": {
+    "type": "apoli:self_action_on_hit",
+    "condition": {
+      "type": "apoli:scoreboard",
+      "objective": "rvn.vessel",
+      "comparison": ">=",
+      "compare_to": 1
+    },
+    "entity_action": {
+      "type": "apoli:execute_command",
+      "command": "function rvn:tide/hit"
+    }
+  },
+  "bar": {
+    "type": "apoli:resource",
+    "min": 0,
+    "max": 3,
+    "start_value": 0,
+    "hud_render": {
+      "should_render": true,
+      "sprite_location": "apoli:textures/gui/resource_bar.png",
+      "icon_index": 2
+    }
+  }
+}

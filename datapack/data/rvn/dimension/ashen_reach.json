@@ -1,0 +1,26 @@
+{
+  "type": "rvn:ashen",
+  "generator": {
+    "type": "minecraft:flat",
+    "settings": {
+      "biome": "rvn:ashen_reach",
+      "lakes": false,
+      "features": false,
+      "structure_overrides": [],
+      "layers": [
+        {
+          "block": "minecraft:bedrock",
+          "height": 1
+        },
+        {
+          "block": "minecraft:deepslate",
+          "height": 28
+        },
+        {
+          "block": "minecraft:tuff",
+          "height": 6
+        }
+      ]
+    }
+  }
+}

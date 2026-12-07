@@ -1,0 +1,34 @@
+{
+  "name": {
+    "translate": "rvn.origin.name",
+    "fallback": "Revenant"
+  },
+  "description": {
+    "translate": "rvn.origin.desc",
+    "fallback": "§7A soul that refused to fade, bound into iron.\n\n§8» §7Your armor is your body: without it you are a Shade that slowly fades.\n§8» §7You do not eat or heal: you devour souls.\n§8» §7Beyond the veil, an empty grey realm waits for you to build it."
+  },
+  "icon": {
+    "id": "minecraft:iron_chestplate"
+  },
+  "order": 200,
+  "impact": 3,
+  "max_players": 1,
+  "powers": [
+    "rvn:core",
+    "rvn:vessel",
+    "rvn:anchor",
+    "rvn:souls",
+    "rvn:undying",
+    "rvn:iron_sinks",
+    "rvn:dark_tide",
+    "rvn:smash",
+    "rvn:usurp",
+    "rvn:arise",
+    "rvn:legion",
+    "rvn:legion_spawner",
+    "rvn:crossing",
+    "rvn:altar",
+    "rvn:reach",
+    "rvn:skill_points"
+  ]
+}

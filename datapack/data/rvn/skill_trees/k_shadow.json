@@ -1,0 +1,31 @@
+{
+  "parent": "rvn:dusk",
+  "name": {
+    "translate": "rvn.node.k_shadow.n",
+    "fallback": "KEYSTONE · Monarch"
+  },
+  "description": {
+    "translate": "rvn.node.k_shadow.d",
+    "fallback": "+1 shadow active at once, and your shadows slowly mend."
+  },
+  "icon": {
+    "texture": "rvn:textures/gui/node/key.png",
+    "width": 16,
+    "height": 16
+  },
+  "frame": "challenge",
+  "cost": {
+    "points": 3
+  },
+  "placement": [
+    5,
+    3
+  ],
+  "powers": [
+    "rvn:path/k_shadow"
+  ],
+  "excludes": [
+    "rvn:k_iron",
+    "rvn:k_realm"
+  ]
+}

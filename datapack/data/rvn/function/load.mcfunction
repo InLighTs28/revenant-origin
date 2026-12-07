@@ -1,0 +1,45 @@
+# rvn:load — crée les scores. Lancée au chargement du monde (#minecraft:load).
+# Convention de nommage : rvn.<chose>. Les « faux joueurs » commencent par # (#next, #n...).
+scoreboard objectives add rvn.id dummy
+scoreboard objectives add rvn.vessel dummy
+scoreboard objectives add rvn.vprev dummy
+scoreboard objectives add rvn.anchor dummy
+scoreboard objectives add rvn.souls dummy
+scoreboard objectives add rvn.bank dummy
+scoreboard objectives add rvn.emp dummy
+scoreboard objectives add rvn.cap dummy
+scoreboard objectives add rvn.tide dummy
+scoreboard objectives add rvn.tidet dummy
+scoreboard objectives add rvn.shell dummy
+scoreboard objectives add rvn.shellt dummy
+scoreboard objectives add rvn.shellcd dummy
+scoreboard objectives add rvn.jt dummy
+scoreboard objectives add rvn.jcd dummy
+scoreboard objectives add rvn.jsrc dummy
+scoreboard objectives add rvn.rtick dummy
+scoreboard objectives add rvn.throne dummy
+scoreboard objectives add rvn.name dummy
+scoreboard objectives add rvn.menu trigger
+scoreboard objectives add rvn.tmp dummy
+scoreboard players add #next rvn.id 0
+scoreboard players set #one rvn.tmp 1
+scoreboard objectives add rvn.reap dummy
+scoreboard objectives add rvn.sppend dummy
+scoreboard objectives add rvn.eown dummy
+scoreboard objectives add rvn.ecls dummy
+scoreboard objectives add rvn.et dummy
+scoreboard objectives add rvn.etry dummy
+scoreboard objectives add rvn.o1 dummy
+scoreboard objectives add rvn.o2 dummy
+scoreboard objectives add rvn.o3 dummy
+scoreboard objectives add rvn.q1 dummy
+scoreboard objectives add rvn.q2 dummy
+scoreboard objectives add rvn.q3 dummy
+scoreboard objectives add rvn.q4 dummy
+scoreboard objectives add rvn.q5 dummy
+scoreboard objectives add rvn.q6 dummy
+scoreboard objectives add rvn.q7 dummy
+scoreboard objectives add rvn.world dummy
+scoreboard players set #2 rvn.tmp 2
+scoreboard players set #20 rvn.tmp 20
+scoreboard players set #40 rvn.tmp 40

@@ -1,0 +1,466 @@
+{
+  "type": "apoli:multiple",
+  "hidden": true,
+  "c1": {
+    "type": "apoli:action_over_time",
+    "interval": 3,
+    "condition": {
+      "type": "apoli:scoreboard",
+      "objective": "rvn.q1",
+      "comparison": ">=",
+      "compare_to": 1
+    },
+    "entity_action": {
+      "type": "apoli:and",
+      "actions": [
+        {
+          "type": "apoli:summon_clone",
+          "wide_texture": "rvn:textures/entity/shadow/soldier.png",
+          "slim_texture": "rvn:textures/entity/shadow/soldier.png",
+          "can_attack": true,
+          "can_sit": false,
+          "follow_owner": true,
+          "inherit_equipment": false,
+          "inherit_enchantments": false,
+          "max_life_ticks": 6000,
+          "summon_id": "rvn:legion",
+          "powers": [
+            "rvn:shadow/body"
+          ],
+          "offset": {
+            "x": 0,
+            "y": 0,
+            "z": -1.5
+          },
+          "space": "local",
+          "bientity_action": {
+            "type": "apoli:and",
+            "actions": [
+              {
+                "type": "apoli:actor_action",
+                "action": {
+                  "type": "apoli:execute_command",
+                  "command": "tag @s add rvn.owner"
+                }
+              },
+              {
+                "type": "apoli:target_action",
+                "action": {
+                  "type": "apoli:execute_command",
+                  "command": "function rvn:legion/bind {c:1}"
+                }
+              },
+              {
+                "type": "apoli:actor_action",
+                "action": {
+                  "type": "apoli:execute_command",
+                  "command": "tag @s remove rvn.owner"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "type": "apoli:execute_command",
+          "command": "scoreboard players remove @s rvn.q1 1"
+        }
+      ]
+    }
+  },
+  "c2": {
+    "type": "apoli:action_over_time",
+    "interval": 3,
+    "condition": {
+      "type": "apoli:scoreboard",
+      "objective": "rvn.q2",
+      "comparison": ">=",
+      "compare_to": 1
+    },
+    "entity_action": {
+      "type": "apoli:and",
+      "actions": [
+        {
+          "type": "apoli:summon_clone",
+          "wide_texture": "rvn:textures/entity/shadow/tracker.png",
+          "slim_texture": "rvn:textures/entity/shadow/tracker.png",
+          "can_attack": true,
+          "can_sit": false,
+          "follow_owner": true,
+          "inherit_equipment": false,
+          "inherit_enchantments": false,
+          "max_life_ticks": 6000,
+          "summon_id": "rvn:legion",
+          "powers": [
+            "rvn:shadow/body"
+          ],
+          "offset": {
+            "x": 1,
+            "y": 0,
+            "z": -1.5
+          },
+          "space": "local",
+          "bientity_action": {
+            "type": "apoli:and",
+            "actions": [
+              {
+                "type": "apoli:actor_action",
+                "action": {
+                  "type": "apoli:execute_command",
+                  "command": "tag @s add rvn.owner"
+                }
+              },
+              {
+                "type": "apoli:target_action",
+                "action": {
+                  "type": "apoli:execute_command",
+                  "command": "function rvn:legion/bind {c:2}"
+                }
+              },
+              {
+                "type": "apoli:actor_action",
+                "action": {
+                  "type": "apoli:execute_command",
+                  "command": "tag @s remove rvn.owner"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "type": "apoli:execute_command",
+          "command": "scoreboard players remove @s rvn.q2 1"
+        }
+      ]
+    }
+  },
+  "c3": {
+    "type": "apoli:action_over_time",
+    "interval": 3,
+    "condition": {
+      "type": "apoli:scoreboard",
+      "objective": "rvn.q3",
+      "comparison": ">=",
+      "compare_to": 1
+    },
+    "entity_action": {
+      "type": "apoli:and",
+      "actions": [
+        {
+          "type": "apoli:summon_clone",
+          "wide_texture": "rvn:textures/entity/shadow/colossus.png",
+          "slim_texture": "rvn:textures/entity/shadow/colossus.png",
+          "can_attack": true,
+          "can_sit": false,
+          "follow_owner": true,
+          "inherit_equipment": false,
+          "inherit_enchantments": false,
+          "max_life_ticks": 6000,
+          "summon_id": "rvn:legion",
+          "powers": [
+            "rvn:shadow/body"
+          ],
+          "offset": {
+            "x": -1,
+            "y": 0,
+            "z": -1.5
+          },
+          "space": "local",
+          "bientity_action": {
+            "type": "apoli:and",
+            "actions": [
+              {
+                "type": "apoli:actor_action",
+                "action": {
+                  "type": "apoli:execute_command",
+                  "command": "tag @s add rvn.owner"
+                }
+              },
+              {
+                "type": "apoli:target_action",
+                "action": {
+                  "type": "apoli:execute_command",
+                  "command": "function rvn:legion/bind {c:3}"
+                }
+              },
+              {
+                "type": "apoli:actor_action",
+                "action": {
+                  "type": "apoli:execute_command",
+                  "command": "tag @s remove rvn.owner"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "type": "apoli:execute_command",
+          "command": "scoreboard players remove @s rvn.q3 1"
+        }
+      ]
+    }
+  },
+  "l4": {
+    "type": "apoli:action_over_time",
+    "interval": 3,
+    "condition": {
+      "type": "apoli:scoreboard",
+      "objective": "rvn.q4",
+      "comparison": ">=",
+      "compare_to": 1
+    },
+    "entity_action": {
+      "type": "apoli:and",
+      "actions": [
+        {
+          "type": "apoli:summon_clone",
+          "wide_texture": "rvn:textures/entity/shadow/crowned.png",
+          "slim_texture": "rvn:textures/entity/shadow/crowned.png",
+          "can_attack": true,
+          "can_sit": false,
+          "follow_owner": true,
+          "inherit_equipment": false,
+          "inherit_enchantments": false,
+          "max_life_ticks": 6000,
+          "summon_id": "rvn:legion",
+          "powers": [
+            "rvn:shadow/body"
+          ],
+          "offset": {
+            "x": 0,
+            "y": 0,
+            "z": -1.5
+          },
+          "space": "local",
+          "bientity_action": {
+            "type": "apoli:and",
+            "actions": [
+              {
+                "type": "apoli:actor_action",
+                "action": {
+                  "type": "apoli:execute_command",
+                  "command": "tag @s add rvn.owner"
+                }
+              },
+              {
+                "type": "apoli:target_action",
+                "action": {
+                  "type": "apoli:execute_command",
+                  "command": "function rvn:legion/bind {c:4}"
+                }
+              },
+              {
+                "type": "apoli:actor_action",
+                "action": {
+                  "type": "apoli:execute_command",
+                  "command": "tag @s remove rvn.owner"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "type": "apoli:execute_command",
+          "command": "scoreboard players set @s rvn.q4 0"
+        }
+      ]
+    }
+  },
+  "l5": {
+    "type": "apoli:action_over_time",
+    "interval": 3,
+    "condition": {
+      "type": "apoli:scoreboard",
+      "objective": "rvn.q5",
+      "comparison": ">=",
+      "compare_to": 1
+    },
+    "entity_action": {
+      "type": "apoli:and",
+      "actions": [
+        {
+          "type": "apoli:summon_clone",
+          "wide_texture": "rvn:textures/entity/shadow/deafened.png",
+          "slim_texture": "rvn:textures/entity/shadow/deafened.png",
+          "can_attack": true,
+          "can_sit": false,
+          "follow_owner": true,
+          "inherit_equipment": false,
+          "inherit_enchantments": false,
+          "max_life_ticks": 6000,
+          "summon_id": "rvn:legion",
+          "powers": [
+            "rvn:shadow/body"
+          ],
+          "offset": {
+            "x": 1,
+            "y": 0,
+            "z": -1.5
+          },
+          "space": "local",
+          "bientity_action": {
+            "type": "apoli:and",
+            "actions": [
+              {
+                "type": "apoli:actor_action",
+                "action": {
+                  "type": "apoli:execute_command",
+                  "command": "tag @s add rvn.owner"
+                }
+              },
+              {
+                "type": "apoli:target_action",
+                "action": {
+                  "type": "apoli:execute_command",
+                  "command": "function rvn:legion/bind {c:5}"
+                }
+              },
+              {
+                "type": "apoli:actor_action",
+                "action": {
+                  "type": "apoli:execute_command",
+                  "command": "tag @s remove rvn.owner"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "type": "apoli:execute_command",
+          "command": "scoreboard players set @s rvn.q5 0"
+        }
+      ]
+    }
+  },
+  "l6": {
+    "type": "apoli:action_over_time",
+    "interval": 3,
+    "condition": {
+      "type": "apoli:scoreboard",
+      "objective": "rvn.q6",
+      "comparison": ">=",
+      "compare_to": 1
+    },
+    "entity_action": {
+      "type": "apoli:and",
+      "actions": [
+        {
+          "type": "apoli:summon_clone",
+          "wide_texture": "rvn:textures/entity/shadow/tide.png",
+          "slim_texture": "rvn:textures/entity/shadow/tide.png",
+          "can_attack": true,
+          "can_sit": false,
+          "follow_owner": true,
+          "inherit_equipment": false,
+          "inherit_enchantments": false,
+          "max_life_ticks": 6000,
+          "summon_id": "rvn:legion",
+          "powers": [
+            "rvn:shadow/body"
+          ],
+          "offset": {
+            "x": -1,
+            "y": 0,
+            "z": -1.5
+          },
+          "space": "local",
+          "bientity_action": {
+            "type": "apoli:and",
+            "actions": [
+              {
+                "type": "apoli:actor_action",
+                "action": {
+                  "type": "apoli:execute_command",
+                  "command": "tag @s add rvn.owner"
+                }
+              },
+              {
+                "type": "apoli:target_action",
+                "action": {
+                  "type": "apoli:execute_command",
+                  "command": "function rvn:legion/bind {c:6}"
+                }
+              },
+              {
+                "type": "apoli:actor_action",
+                "action": {
+                  "type": "apoli:execute_command",
+                  "command": "tag @s remove rvn.owner"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "type": "apoli:execute_command",
+          "command": "scoreboard players set @s rvn.q6 0"
+        }
+      ]
+    }
+  },
+  "l7": {
+    "type": "apoli:action_over_time",
+    "interval": 3,
+    "condition": {
+      "type": "apoli:scoreboard",
+      "objective": "rvn.q7",
+      "comparison": ">=",
+      "compare_to": 1
+    },
+    "entity_action": {
+      "type": "apoli:and",
+      "actions": [
+        {
+          "type": "apoli:summon_clone",
+          "wide_texture": "rvn:textures/entity/shadow/wings.png",
+          "slim_texture": "rvn:textures/entity/shadow/wings.png",
+          "can_attack": true,
+          "can_sit": false,
+          "follow_owner": true,
+          "inherit_equipment": false,
+          "inherit_enchantments": false,
+          "max_life_ticks": 6000,
+          "summon_id": "rvn:legion",
+          "powers": [
+            "rvn:shadow/body"
+          ],
+          "offset": {
+            "x": 0,
+            "y": 0,
+            "z": -1.5
+          },
+          "space": "local",
+          "bientity_action": {
+            "type": "apoli:and",
+            "actions": [
+              {
+                "type": "apoli:actor_action",
+                "action": {
+                  "type": "apoli:execute_command",
+                  "command": "tag @s add rvn.owner"
+                }
+              },
+              {
+                "type": "apoli:target_action",
+                "action": {
+                  "type": "apoli:execute_command",
+                  "command": "function rvn:legion/bind {c:7}"
+                }
+              },
+              {
+                "type": "apoli:actor_action",
+                "action": {
+                  "type": "apoli:execute_command",
+                  "command": "tag @s remove rvn.owner"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "type": "apoli:execute_command",
+          "command": "scoreboard players set @s rvn.q7 0"
+        }
+      ]
+    }
+  }
+}

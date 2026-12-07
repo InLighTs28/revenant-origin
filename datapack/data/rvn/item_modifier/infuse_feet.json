@@ -1,0 +1,38 @@
+[
+  {
+    "function": "minecraft:set_attributes",
+    "replace": false,
+    "modifiers": [
+      {
+        "id": "rvn:infused_armor_feet",
+        "attribute": "minecraft:generic.armor",
+        "amount": 1.0,
+        "operation": "add_value",
+        "slot": "feet"
+      },
+      {
+        "id": "rvn:infused_toughness_feet",
+        "attribute": "minecraft:generic.armor_toughness",
+        "amount": 0.5,
+        "operation": "add_value",
+        "slot": "feet"
+      }
+    ]
+  },
+  {
+    "function": "minecraft:set_custom_data",
+    "tag": "{rvn_infused:1b}"
+  },
+  {
+    "function": "minecraft:set_lore",
+    "mode": "append",
+    "lore": [
+      {
+        "translate": "rvn.item.infused",
+        "fallback": "Soul-infused",
+        "color": "dark_aqua",
+        "italic": false
+      }
+    ]
+  }
+]

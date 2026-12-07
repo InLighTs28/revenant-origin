@@ -1,0 +1,23 @@
+# rvn:tick/player — chaque tick, en tant que chaque Revenant.
+# Appelée par le pouvoir rvn:core (apoli:action_over_time, interval 1).
+function rvn:vessel/count
+function rvn:anchor/tick
+function rvn:tide/tick
+function rvn:shell/tick
+execute if score @s rvn.jcd matches 1.. run scoreboard players remove @s rvn.jcd 1
+execute if score @s rvn.jt matches 1.. run function rvn:judgment/caster_tick
+execute if dimension rvn:ashen_reach run function rvn:reach/tick
+execute unless dimension rvn:ashen_reach run scoreboard players set @s rvn.rtick 0
+execute unless dimension rvn:ashen_reach run tag @s remove rvn.at_altar
+scoreboard players enable @s rvn.menu
+execute if score @s rvn.menu matches 1.. run function rvn:altar/click
+# Toutes les 10 s : l'anti-farm se détend, la Légion coûte son entretien.
+execute store result score #t rvn.tmp run time query gametime
+scoreboard players set #200 rvn.tmp 200
+scoreboard players operation #t rvn.tmp %= #200 rvn.tmp
+execute if score #t rvn.tmp matches 0 if score @s rvn.reap matches 1.. run scoreboard players remove @s rvn.reap 1
+execute if score #t rvn.tmp matches 0 run function rvn:legion/upkeep
+function rvn:hud/sync
+# Les tags « pont » posés par Apoli (rvn.sun, rvn.possessing) ne valent que pour ce tick.
+tag @s remove rvn.sun
+tag @s remove rvn.possessing

@@ -1,0 +1,36 @@
+{
+  "type": "apoli:active_self",
+  "name": {
+    "translate": "rvn.power.legion.name",
+    "fallback": "§5Legion"
+  },
+  "description": {
+    "translate": "rvn.power.legion.desc",
+    "fallback": "§7§f[Sneak + Ternary]§7 Call your shadows from the Ossuary, or send them back. §f1 active§7 at first, up to §f4§7. Each costs §f1 carried soul§7 every 10 s. §cThey dissolve in daylight.§7 A fallen shadow is not lost: it returns to the Ossuary."
+  },
+  "badges": [
+    {
+      "type": "origins:tooltip",
+      "sprite": "origins:textures/gui/badge/isaacfanta/active.png",
+      "text": {
+        "translate": "rvn.badge.legion",
+        "fallback": "§5§lLEGION\n§fActive shadows §8→ §71, +1 at Dominion 2 and 4, +1 per node (max 4)\n§fOssuary §8→ §73 + Dominion places\n§fUpkeep §8→ §71 soul / shadow / 10 s\n§fDaylight §8→ §cshadows dissolve\n§fOrder §8→ §7legendaries first, then the strongest"
+      }
+    }
+  ],
+  "key": {
+    "key": "key.origins.ternary_active",
+    "continuous": false
+  },
+  "cooldown": 40,
+  "hud_render": {
+    "should_render": false
+  },
+  "condition": {
+    "type": "apoli:sneaking"
+  },
+  "entity_action": {
+    "type": "apoli:execute_command",
+    "command": "function rvn:legion/toggle"
+  }
+}

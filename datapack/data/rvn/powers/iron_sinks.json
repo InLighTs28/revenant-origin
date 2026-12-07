@@ -1,0 +1,32 @@
+{
+  "type": "apoli:action_over_time",
+  "name": {
+    "translate": "rvn.power.iron_sinks.name",
+    "fallback": "§8Iron Sinks"
+  },
+  "description": {
+    "translate": "rvn.power.iron_sinks.desc",
+    "fallback": "§7With §f3 pieces§7 or more, you §csink§7 in water. Take your armor off to swim... and become a Shade."
+  },
+  "interval": 1,
+  "condition": {
+    "type": "apoli:and",
+    "conditions": [
+      {
+        "type": "apoli:scoreboard",
+        "objective": "rvn.vessel",
+        "comparison": ">=",
+        "compare_to": 3
+      },
+      {
+        "type": "apoli:submerged_in",
+        "fluid": "minecraft:water"
+      }
+    ]
+  },
+  "entity_action": {
+    "type": "apoli:add_velocity",
+    "y": -0.035,
+    "space": "world"
+  }
+}

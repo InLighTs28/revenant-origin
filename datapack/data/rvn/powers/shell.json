@@ -1,0 +1,37 @@
+{
+  "type": "apoli:active_self",
+  "name": {
+    "translate": "rvn.power.shell.name",
+    "fallback": "§3Shell of Sighs"
+  },
+  "description": {
+    "translate": "rvn.power.shell.desc",
+    "fallback": "§7§f[Secondary]§7 Your hits (and a little the hits you take) fill a reserve. Release it as §aabsorption§7 for 4 s; press again within those 4 s to turn what is left into §ahealing§7. Cooldown 12 s. §8(Path of Iron)"
+  },
+  "badges": [
+    {
+      "type": "origins:tooltip",
+      "sprite": "origins:textures/gui/badge/isaacfanta/active.png",
+      "text": {
+        "translate": "rvn.badge.shell",
+        "fallback": "§3§lSHELL OF SIGHS\n§fYour hit §8→ §7+1.5 reserve\n§fHit taken §8→ §7+0.5 reserve\n§fMax §8→ §78 HP\n§fPress §8→ §7absorption 4 s\n§fPress again §8→ §7heal what is left\n§fCooldown §8→ §712 s"
+      }
+    }
+  ],
+  "key": {
+    "key": "key.origins.secondary_active",
+    "continuous": false
+  },
+  "cooldown": 10,
+  "hud_render": {
+    "should_render": false
+  },
+  "condition": {
+    "type": "apoli:sneaking",
+    "inverted": true
+  },
+  "entity_action": {
+    "type": "apoli:execute_command",
+    "command": "function rvn:shell/press"
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "parent": "rvn:night",
+  "name": {
+    "translate": "rvn.node.k_realm.n",
+    "fallback": "KEYSTONE · Sovereign"
+  },
+  "description": {
+    "translate": "rvn.node.k_realm.d",
+    "fallback": "Every soul you bank at the Altar counts for 1.25."
+  },
+  "icon": {
+    "texture": "rvn:textures/gui/node/key.png",
+    "width": 16,
+    "height": 16
+  },
+  "frame": "challenge",
+  "cost": {
+    "points": 3
+  },
+  "placement": [
+    9,
+    3
+  ],
+  "powers": [
+    "rvn:path/k_realm"
+  ],
+  "excludes": [
+    "rvn:k_iron",
+    "rvn:k_shadow"
+  ]
+}
