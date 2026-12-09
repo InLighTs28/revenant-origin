@@ -15,9 +15,7 @@
   },
   "cooldown": 200,
   "hud_render": {
-    "should_render": true,
-    "sprite_location": "apoli:textures/gui/resource_bar.png",
-    "icon_index": 3
+    "should_render": false
   },
   "condition": {
     "type": "apoli:and",
@@ -39,46 +37,55 @@
     "type": "apoli:and",
     "actions": [
       {
-        "type": "apoli:raycast",
-        "distance": 8.0,
-        "block": true,
-        "entity": true,
-        "shape_type": "collider",
-        "fluid_handling": "none",
-        "pierce_entities": true,
-        "radius": 1.5,
-        "particle": {
-          "type": "minecraft:soul_fire_flame"
-        },
-        "spacing": 0.5,
-        "bientity_condition": {
-          "type": "apoli:target_condition",
-          "condition": {
-            "type": "apoli:living"
-          }
-        },
-        "bientity_action": {
-          "type": "apoli:and",
-          "actions": [
-            {
-              "type": "apoli:damage",
-              "amount": 4.0,
-              "damage_type": "rvn:soul"
-            },
-            {
-              "type": "apoli:add_velocity",
-              "reference": "position",
-              "z": -1.3,
-              "y": 0.35
-            }
-          ]
-        }
+        "type": "apoli:execute_command",
+        "command": "function rvn:hud/cd {s:4,t:200}"
       },
       {
-        "type": "apoli:play_sound",
-        "sound": "minecraft:entity.warden.attack_impact",
-        "volume": 0.8,
-        "pitch": 1.4
+        "type": "apoli:and",
+        "actions": [
+          {
+            "type": "apoli:raycast",
+            "distance": 8.0,
+            "block": true,
+            "entity": true,
+            "shape_type": "collider",
+            "fluid_handling": "none",
+            "pierce_entities": true,
+            "radius": 1.5,
+            "particle": {
+              "type": "minecraft:soul_fire_flame"
+            },
+            "spacing": 0.5,
+            "bientity_condition": {
+              "type": "apoli:target_condition",
+              "condition": {
+                "type": "apoli:living"
+              }
+            },
+            "bientity_action": {
+              "type": "apoli:and",
+              "actions": [
+                {
+                  "type": "apoli:damage",
+                  "amount": 4.0,
+                  "damage_type": "rvn:soul"
+                },
+                {
+                  "type": "apoli:add_velocity",
+                  "reference": "position",
+                  "z": -1.3,
+                  "y": 0.35
+                }
+              ]
+            }
+          },
+          {
+            "type": "apoli:play_sound",
+            "sound": "minecraft:entity.warden.attack_impact",
+            "volume": 0.8,
+            "pitch": 1.4
+          }
+        ]
       }
     ]
   },

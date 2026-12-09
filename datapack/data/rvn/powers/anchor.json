@@ -13,9 +13,7 @@
   "max": 100,
   "start_value": 100,
   "hud_render": {
-    "should_render": true,
-    "sprite_location": "apoli:textures/gui/resource_bar.png",
-    "icon_index": 7
+    "should_render": false
   },
   "badges": [
     {

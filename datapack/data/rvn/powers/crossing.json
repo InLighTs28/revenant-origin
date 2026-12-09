@@ -35,9 +35,7 @@
   },
   "cooldown": 600,
   "hud_render": {
-    "should_render": true,
-    "sprite_location": "apoli:textures/gui/resource_bar.png",
-    "icon_index": 5
+    "should_render": false
   },
   "condition": {
     "type": "apoli:and",
@@ -54,7 +52,16 @@
     ]
   },
   "entity_action": {
-    "type": "apoli:execute_command",
-    "command": "function rvn:veil/cross"
+    "type": "apoli:and",
+    "actions": [
+      {
+        "type": "apoli:execute_command",
+        "command": "function rvn:hud/cd {s:3,t:600}"
+      },
+      {
+        "type": "apoli:execute_command",
+        "command": "function rvn:veil/cross"
+      }
+    ]
   }
 }

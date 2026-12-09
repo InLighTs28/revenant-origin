@@ -13,6 +13,10 @@ The first playable draft of the Revenant. Nothing is balanced yet, nothing has b
 - Grave Smash, Shell of Sighs, Grasp of the Dead, Ashen Judgment, Veil Crossing, Usurpation.
 - English and French texts.
 
+## 0.1.0-alpha.3
+- Custom HUD (apoli:overlay, no mod): spiked Dominion emblem with roman numeral (turns spectral as a Shade), Anchor and Souls bars in a blade frame, Vessel plates, carried-soul counter, Dark Tide charges, four cooldown slots.
+- All default Apoli resource bars hidden.
+
 ## 0.1.0-alpha.2
 - Origin screen reskin (iron frame, ash background, soul-flame impact, illustrated banner).
 - Lore-only descriptions; every rule moved to custom badges.

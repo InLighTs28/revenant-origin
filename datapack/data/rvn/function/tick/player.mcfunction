@@ -25,3 +25,7 @@ execute if entity @s[tag=rvn.c_iron,advancements={rvn:revenant/oath_iron=false}]
 execute if entity @s[tag=rvn.c_shadow,advancements={rvn:revenant/oath_shadow=false}] run advancement grant @s only rvn:revenant/oath_shadow
 execute if entity @s[tag=rvn.c_veil,advancements={rvn:revenant/oath_veil=false}] run advancement grant @s only rvn:revenant/oath_veil
 execute if entity @s[tag=rvn.c_vigil,advancements={rvn:revenant/oath_vigil=false}] run advancement grant @s only rvn:revenant/oath_vigil
+execute if score @s rvn.cd1 matches 1.. run scoreboard players remove @s rvn.cd1 1
+execute if score @s rvn.cd2 matches 1.. run scoreboard players remove @s rvn.cd2 1
+execute if score @s rvn.cd3 matches 1.. run scoreboard players remove @s rvn.cd3 1
+execute if score @s rvn.cd4 matches 1.. run scoreboard players remove @s rvn.cd4 1

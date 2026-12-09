@@ -35,7 +35,7 @@ for name, t in texts.items():
         for i, line in enumerate(t.split("\n"), 1):
             if "$(" in line and not line.startswith(("$", "#")):
                 errors.append(f"{name}:{i}: macro sans $ en début de ligne")
-    for o in set(re.findall(r"\b(rvn\.[a-z_]+)\b", t)):
+    for o in set(re.findall(r"\b(rvn\.[a-z_]+)\b(?!\$\()", t)):
         if o.startswith("rvn.") and o not in objs and re.search(r"(scoreboard players \w+ \S+ |rvn\.\w+ matches|objective\": \")" + re.escape(o), t):
             errors.append(f"{name}: objectif {o} non créé dans load")
 

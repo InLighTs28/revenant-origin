@@ -32,7 +32,16 @@
     "type": "apoli:sneaking"
   },
   "entity_action": {
-    "type": "apoli:execute_command",
-    "command": "function rvn:legion/toggle"
+    "type": "apoli:and",
+    "actions": [
+      {
+        "type": "apoli:execute_command",
+        "command": "function rvn:hud/cd {s:4,t:40}"
+      },
+      {
+        "type": "apoli:execute_command",
+        "command": "function rvn:legion/toggle"
+      }
+    ]
   }
 }

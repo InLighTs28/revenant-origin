@@ -244,4 +244,6 @@ for name, (tone, g) in GLYPHS.items():
         os.makedirs(nd, exist_ok=True)
         im.save(os.path.join(nd, "soul.png"))
 
+# Le HUD (rvn_hudart.py) : emblème, barres, chiffres, cases de recharge.
+exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "rvn_hudart.py"), encoding="utf-8").read())
 print("gui OK :", OUT)

@@ -72,6 +72,19 @@ def power(name, obj):
         obj.setdefault("badges", [])
         for (bk, spr, en, fr) in EXTRA[name]:
             obj["badges"].append(badge(f"rvn.badge.{bk}", en, fr, spr))
+    # HUD maison (rvn_hud.py) : on coupe toutes les barres Apoli par défaut...
+    def no_bars(o):
+        if isinstance(o, dict):
+            if "hud_render" in o:
+                o["hud_render"] = {"should_render": False}
+            for v in o.values():
+                no_bars(v)
+    no_bars(obj)
+    # ... et chaque pouvoir actif note sa recharge pour la case de sa touche.
+    if obj.get("type") == "apoli:active_self" and obj.get("cooldown", 0) > 20:
+        k = obj["key"]["key"]
+        slot = 1 if "primary" in k else 4 if "ternary" in k else (3 if name == "crossing" else 2)
+        obj["entity_action"] = seq(cmd(f"function {NS}:hud/cd {{s:{slot},t:{obj['cooldown']}}}"), obj["entity_action"])
     wjson(f"data/{NS}/powers/{name}.json", obj)
 
 
@@ -142,7 +155,7 @@ wjson("data/origins/origin_layers/origin.json", {"replace": False, "origins": [f
 POWERS = [
     "core", "vessel", "anchor", "souls", "undying", "iron_sinks", "dark_tide",
     "smash", "usurp", "arise", "legion", "legion_spawner", "crossing",
-    "altar", "reach", "skill_points", "oaths", "oath_queue",
+    "altar", "reach", "skill_points", "oaths", "oath_queue", "hud",
 ]
 # Ces pouvoirs ne sont PAS dans l'origine : ce sont les nœuds de l'arbre des Voies qui les donnent
 # (skill_trees/*.json). C'est ce qui rend la progression non linéaire.
@@ -1338,6 +1351,7 @@ wfn("hud/sync", """
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "rvn_v2.py"), encoding="utf-8").read())
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "rvn_oath.py"), encoding="utf-8").read())
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "rvn_extra.py"), encoding="utf-8").read())
+exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "rvn_hud.py"), encoding="utf-8").read())
 
 # ===========================================================================
 # 5. Langues (resource pack)

@@ -15,9 +15,7 @@
   },
   "cooldown": 1200,
   "hud_render": {
-    "should_render": true,
-    "sprite_location": "apoli:textures/gui/resource_bar.png",
-    "icon_index": 6
+    "should_render": false
   },
   "condition": {
     "type": "apoli:and",
@@ -42,43 +40,52 @@
     "type": "apoli:and",
     "actions": [
       {
-        "type": "apoli:raycast",
-        "distance": 6.0,
-        "block": true,
-        "entity": true,
-        "shape_type": "collider",
-        "fluid_handling": "none",
-        "particle": {
-          "type": "minecraft:soul"
-        },
-        "spacing": 0.4,
-        "bientity_condition": {
-          "type": "apoli:target_condition",
-          "condition": {
-            "type": "apoli:and",
-            "conditions": [
-              {
-                "type": "apoli:living"
-              },
-              {
-                "type": "apoli:command",
-                "command": "execute if entity @s[type=!minecraft:player,type=!#rvn:unjudgeable]",
-                "comparison": ">=",
-                "compare_to": 1
-              }
-            ]
-          }
-        },
-        "bientity_action": {
-          "type": "apoli:possess",
-          "duration": 600
-        }
+        "type": "apoli:execute_command",
+        "command": "function rvn:hud/cd {s:1,t:1200}"
       },
       {
-        "type": "apoli:play_sound",
-        "sound": "minecraft:particle.soul_escape",
-        "volume": 1.0,
-        "pitch": 0.5
+        "type": "apoli:and",
+        "actions": [
+          {
+            "type": "apoli:raycast",
+            "distance": 6.0,
+            "block": true,
+            "entity": true,
+            "shape_type": "collider",
+            "fluid_handling": "none",
+            "particle": {
+              "type": "minecraft:soul"
+            },
+            "spacing": 0.4,
+            "bientity_condition": {
+              "type": "apoli:target_condition",
+              "condition": {
+                "type": "apoli:and",
+                "conditions": [
+                  {
+                    "type": "apoli:living"
+                  },
+                  {
+                    "type": "apoli:command",
+                    "command": "execute if entity @s[type=!minecraft:player,type=!#rvn:unjudgeable]",
+                    "comparison": ">=",
+                    "compare_to": 1
+                  }
+                ]
+              }
+            },
+            "bientity_action": {
+              "type": "apoli:possess",
+              "duration": 600
+            }
+          },
+          {
+            "type": "apoli:play_sound",
+            "sound": "minecraft:particle.soul_escape",
+            "volume": 1.0,
+            "pitch": 0.5
+          }
+        ]
       }
     ]
   },

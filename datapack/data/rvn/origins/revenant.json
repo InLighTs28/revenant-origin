@@ -91,7 +91,8 @@
     "rvn:reach",
     "rvn:skill_points",
     "rvn:oaths",
-    "rvn:oath_queue"
+    "rvn:oath_queue",
+    "rvn:hud"
   ],
   "custom_gui": {
     "background": "rvn:textures/gui/origin",

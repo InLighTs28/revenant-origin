@@ -92,6 +92,9 @@ Chaque avancement n'a qu'un critère `minecraft:impossible` : le jeu ne le donne
 ### 2.13 Tester vite : le menu de debug
 `/function rvn:debug` (opérateur) : boutons cliquables pour passer en Ombre, donner une armure, des âmes, monter l'Emprise, remplir l'Ossuaire, faire apparaître un écho, aller au royaume, remettre tout à zéro.
 
+### 2.14 Un HUD sans mod : apoli:overlay
+Le pouvoir `apoli:overlay` dessine des images du resource pack à l'écran. Ses champs (`x`, `width`, `u`...) acceptent des **expressions** qui lisent des ressources : `"width": "94 * min(1, resource(rvn:anchor) / 100)"` fait une barre qui se remplit, `"u": "16 * resource(rvn:hud_emp)"` choisit une case dans une bande d'images (les chiffres romains). Voir `tools/gen/rvn_hud.py` et `rvn_hudart.py`.
+
 ### 2.11 Un « choix de classe » avec l'arbre natif
 Les quatre serments sont quatre nœuds frères avec `excludes` mutuels : en prendre un ferme les autres. Chaque nœud donne sa signature (`powers`) et un pouvoir « drapeau » qui pose des tags (`rvn.c_iron`…) lus par les fonctions. Renier = l'action `apoli:reset_skills` avec `refund: true`, déclenchée depuis une fonction par un score file d'attente (`rvn.respec`).
 

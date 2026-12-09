@@ -48,3 +48,11 @@ scoreboard objectives add rvn.rpcd dummy
 scoreboard players set #2 rvn.tmp 2
 scoreboard players set #20 rvn.tmp 20
 scoreboard players set #40 rvn.tmp 40
+scoreboard objectives add rvn.cd1 dummy
+scoreboard objectives add rvn.cm1 dummy
+scoreboard objectives add rvn.cd2 dummy
+scoreboard objectives add rvn.cm2 dummy
+scoreboard objectives add rvn.cd3 dummy
+scoreboard objectives add rvn.cm3 dummy
+scoreboard objectives add rvn.cd4 dummy
+scoreboard objectives add rvn.cm4 dummy

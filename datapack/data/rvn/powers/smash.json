@@ -35,9 +35,7 @@
   },
   "cooldown": 120,
   "hud_render": {
-    "should_render": true,
-    "sprite_location": "apoli:textures/gui/resource_bar.png",
-    "icon_index": 1
+    "should_render": false
   },
   "condition": {
     "type": "apoli:and",
@@ -59,50 +57,59 @@
     "actions": [
       {
         "type": "apoli:execute_command",
-        "command": "tag @s add rvn.caster"
+        "command": "function rvn:hud/cd {s:1,t:120}"
       },
       {
-        "type": "apoli:raycast",
-        "distance": 5.0,
-        "block": true,
-        "entity": true,
-        "shape_type": "collider",
-        "fluid_handling": "none",
-        "pierce_entities": true,
-        "radius": 1.0,
-        "particle": {
-          "type": "minecraft:sculk_soul"
-        },
-        "spacing": 0.6,
-        "bientity_condition": {
-          "type": "apoli:target_condition",
-          "condition": {
-            "type": "apoli:living"
-          }
-        },
-        "bientity_action": {
-          "type": "apoli:target_action",
-          "action": {
+        "type": "apoli:and",
+        "actions": [
+          {
             "type": "apoli:execute_command",
-            "command": "tag @s add rvn.smash_hit"
+            "command": "tag @s add rvn.caster"
+          },
+          {
+            "type": "apoli:raycast",
+            "distance": 5.0,
+            "block": true,
+            "entity": true,
+            "shape_type": "collider",
+            "fluid_handling": "none",
+            "pierce_entities": true,
+            "radius": 1.0,
+            "particle": {
+              "type": "minecraft:sculk_soul"
+            },
+            "spacing": 0.6,
+            "bientity_condition": {
+              "type": "apoli:target_condition",
+              "condition": {
+                "type": "apoli:living"
+              }
+            },
+            "bientity_action": {
+              "type": "apoli:target_action",
+              "action": {
+                "type": "apoli:execute_command",
+                "command": "tag @s add rvn.smash_hit"
+              }
+            }
+          },
+          {
+            "type": "apoli:execute_command",
+            "command": "function rvn:smash/resolve"
+          },
+          {
+            "type": "apoli:play_sound",
+            "sound": "minecraft:entity.iron_golem.attack",
+            "volume": 1.0,
+            "pitch": 0.6
+          },
+          {
+            "type": "apoli:play_sound",
+            "sound": "minecraft:block.anvil.land",
+            "volume": 0.5,
+            "pitch": 0.5
           }
-        }
-      },
-      {
-        "type": "apoli:execute_command",
-        "command": "function rvn:smash/resolve"
-      },
-      {
-        "type": "apoli:play_sound",
-        "sound": "minecraft:entity.iron_golem.attack",
-        "volume": 1.0,
-        "pitch": 0.6
-      },
-      {
-        "type": "apoli:play_sound",
-        "sound": "minecraft:block.anvil.land",
-        "volume": 0.5,
-        "pitch": 0.5
+        ]
       }
     ]
   }
