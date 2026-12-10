@@ -36,6 +36,16 @@ execute store result score #g rvn.tmp run time query gametime
 scoreboard players set #40 rvn.tmp 40
 scoreboard players operation #g rvn.tmp %= #40 rvn.tmp
 execute if score #g rvn.tmp matches 0 unless dimension rvn:ashen_reach if entity @s[nbt={OnGround:1b}] run function rvn:breach/snap_id
+execute store result score #c rvn.tmp run time query gametime
+scoreboard players set #20 rvn.tmp 20
+scoreboard players operation #c rvn.tmp %= #20 rvn.tmp
+execute if score #c rvn.tmp matches 0 as @e[type=minecraft:item,nbt={Item:{id:"minecraft:paper"}}] at @s if block ~ ~ ~ minecraft:soul_campfire[lit=true] run function rvn:call/item
+execute if score #c rvn.tmp matches 0 as @e[type=minecraft:item,nbt={Item:{id:"minecraft:name_tag"}}] at @s if block ~ ~ ~ minecraft:soul_campfire[lit=true] run function rvn:call/item
+execute if score @s rvn.callt matches 1.. run scoreboard players remove @s rvn.callt 1
+execute if score @s rvn.callt matches 1 run function rvn:call/close
+execute if score @s rvn.forft matches 1.. run scoreboard players remove @s rvn.forft 1
+execute if score @s rvn.forft matches 1 run tag @a remove rvn.forfeit
+tag @s add rvn.is_rvn
 execute if score @s rvn.cd1 matches 1.. run scoreboard players remove @s rvn.cd1 1
 execute if score @s rvn.cd2 matches 1.. run scoreboard players remove @s rvn.cd2 1
 execute if score @s rvn.cd3 matches 1.. run scoreboard players remove @s rvn.cd3 1

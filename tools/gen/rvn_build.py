@@ -1141,8 +1141,12 @@ wfn("altar/menu", f"""
     tellraw @s [{B[31]}]
     execute if score @s rvn.emp matches 2.. unless entity @s[tag=rvn.oathed] run tellraw @s {{"translate":"rvn.menu.threshold","fallback":"The Threshold is open: press K and swear an oath.","color":"gold","italic":true}}
     execute if entity @s[tag=rvn.oathed] run tellraw @s [{B[41]}]
+    tellraw @s [{{"translate":"rvn.menu.whisper","fallback":"[Whisper your name to the living] (20 banked)","color":"dark_aqua","clickEvent":{{"action":"run_command","value":"/trigger rvn.menu set 73"}},"hoverEvent":{{"action":"show_text","contents":{{"translate":"rvn.menu.whisper_h","fallback":"Half of your true name, breathed to every living player. Whoever calls it right is bound by a pact; whoever calls it wrong owes you their soul."}}}}}}]
     function rvn:breach/menu
 """)
+L("rvn.menu.whisper", "[Whisper your name to the living] (20 banked)", "[Murmurer ton nom aux vivants] (20 déposées)")
+L("rvn.menu.whisper_h", "Half of your true name, breathed to every living player. Whoever calls it right is bound by a pact; whoever calls it wrong owes you their soul.",
+  "La moitié de ton vrai nom, soufflée à tous les vivants. Qui l'appelle juste est lié par un pacte ; qui se trompe te doit son âme.")
 L("rvn.menu.threshold", "The Threshold is open: press K and swear an oath.", "Le Seuil est ouvert : touche K, et prête serment.")
 L("rvn.menu.title", "ALTAR OF THE ASHEN REACH", "AUTEL DES CONFINS CENDRÉS")
 L("rvn.menu.state", "Carried: %s · Banked: %s · Dominion: %s/5", "Portées : %s · Déposées : %s · Emprise : %s/5")
@@ -1155,6 +1159,7 @@ wfn("altar/click", """
     # Sécurité : seulement si l'on vient d'ouvrir l'Autel et qu'on est toujours dans les Confins.
     # (Les boutons de la Brèche, 61 à 64, marchent partout dans les Confins : rvn_spirit.py.)
     execute if score @s rvn.menu matches 61..64 if dimension rvn:ashen_reach run return run function rvn:breach/click
+    execute if score @s rvn.menu matches 71..72 run return run function rvn:call/answer
     execute unless entity @s[tag=rvn.at_altar] run tellraw @s {"translate":"rvn.msg.no_altar","fallback":"Only at your Altar, in the Ashen Reach.","color":"dark_gray"}
     execute if entity @s[tag=rvn.at_altar] run function rvn:altar/do
     scoreboard players set @s rvn.menu 0
@@ -1175,6 +1180,7 @@ wfn("altar/do", """
     execute if score @s rvn.menu matches 24 if entity @s[tag=rvn.p_forge] run function rvn:altar/forge {slot:"feet"}
     execute if score @s rvn.menu matches 41 if entity @s[tag=rvn.oathed] run function rvn:oath/renounce
     execute if score @s rvn.menu matches 31 run function rvn:legion/ossuary
+    execute if score @s rvn.menu matches 73 run function rvn:call/whisper
 """)
 wfn("altar/deposit", """
     # rvn:altar/deposit — les âmes portées passent dans la réserve sûre (rvn.bank).
@@ -1356,6 +1362,7 @@ exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "rvn_oath.py"
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "rvn_extra.py"), encoding="utf-8").read())
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "rvn_shroud.py"), encoding="utf-8").read())
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "rvn_spirit.py"), encoding="utf-8").read())
+exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "rvn_calling.py"), encoding="utf-8").read())
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "rvn_hud.py"), encoding="utf-8").read())
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "rvn_ascend.py"), encoding="utf-8").read())
 

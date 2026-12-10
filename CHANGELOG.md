@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.1.0-alpha.11 · Someone Said My Name
+
+- **The Calling.** The living can summon the Revenant, with vanilla items and no operator rights. They light a soul campfire, write a name on paper (or a name tag) at an anvil, and throw it into the fire, which costs them 3 hearts.
+- The Revenant gets the call in chat, with [Answer] / [Refuse] and a 60 s chip on the HUD. Answering crosses the veil to the circle from anywhere, **even while reforming**: being called is the only way back early.
+- **True name → a pact.** The caller gets Strength, Resistance and Regeneration for 5 min, and the Revenant gets 10 souls.
+- **False name → betrayal.** The caller glows, is weakened and slowed, and their soul is owed for one minute. If the Revenant kills them in time, it gains 25 souls and a notch of **Soul Temper**: +1 attack damage, permanent, up to 5.
+- **The Whisper** (Altar, 20 banked souls): every living player hears half of the Revenant's true name, one letter in two, the rest scrambled.
+- Debug: a *Calling* row with a true call, a false call, a paper with your true name, and the Whisper.
+
 ## 0.1.0-alpha.10 · Unbound
 
 - **The Revenant cannot die.** A killing blow undoes it: you are expelled into the Ashen Reach, in front of your Altar. You keep your inventory, lose half of your carried souls and your Legion, and must **reform** for 30 s (a chip on the HUD counts it down) before the Breach opens.

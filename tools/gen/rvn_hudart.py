@@ -651,6 +651,8 @@ TIMER_ICONS = [
     (["...h...", "...h...", "...b...", "...b...", "hbbbbbs", "...b...", "...s..."], GOLD),    # Jugement (recharge)
     (["..h....", ".hb.h..", "..bhb..", ".hbcb..", "hbcccb.", ".bcccs.", "..sss.."], VIOL),    # écho qui s'efface
     (["h.h.h.h", ".hbcb..", "..hcb..", ".hbcbs.", "hbcccbs", ".bbcbs.", "..sss.."], GHOST),   # reformation (forme qui se rassemble)
+    (["..h.h..", ".h.c.b.", "h.ccc.s", "..ccc..", "hbbbbbs", "hbsbsbs", ".sssss."], SOULC),   # un appel (feu des âmes)
+    (["h.....h", ".h...b.", "..hcb..", "...c...", "..bcs..", ".b...s.", "s.....s"], [hx("3a0a12"), hx("6a1020"), hx("b0203a"), hx("e05060"), hx("ffc0c8")]),  # une âme due
 ]
 tic = canvas(9 * len(TIMER_ICONS), 9)
 for i, (rows, r) in enumerate(TIMER_ICONS):

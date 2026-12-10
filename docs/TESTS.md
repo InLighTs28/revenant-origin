@@ -68,3 +68,12 @@ Raccourcis du menu :
 - [ ] Ensuite, Accroupi + Active 2 dans les Confins propose 4 boutons : Là où j'étais, Overworld, Nether, End.
 - [ ] Après une mort dans la lave, « Là où j'étais » te pose à côté, sur le dernier sol sûr, pas dans la lave.
 - [ ] Le Nether et l'End te mènent à ta dernière position là-bas. Si tu n'y es jamais allé : un sol sûr dans le Nether, la plate-forme d'obsidienne dans l'End.
+
+## 7. L'Appel (mieux à deux joueurs)
+
+- [ ] `[Papier à mon vrai nom]` : donne le papier à un ami. Il allume un feu de camp des âmes et le jette dedans (Q) : il perd 3 cœurs.
+- [ ] Le Revenant reçoit l'appel dans le chat, avec [Répondre] / [Refuser], et une pastille de 60 s.
+- [ ] [Répondre] : tu arrives au feu, même depuis les Confins pendant la reformation. Ton ami reçoit Force et Résistance, et toi 10 âmes.
+- [ ] Un papier renommé avec un faux nom : ton ami brille et s'affaiblit. Si tu le tues dans la minute : +25 âmes, et +1 dégât (Trempe d'âme, 5 au plus).
+- [ ] À l'Autel, [Murmurer ton nom] : ton ami voit une lettre sur deux de ton nom.
+- [ ] Seul : `[Appel au vrai nom]` et `[Appel au faux nom]` simulent un cercle à 5 blocs devant toi.

@@ -95,3 +95,13 @@ execute if score #o rvn.tmp matches ..0 run scoreboard players set #o rvn.tmp -1
 scoreboard players add #o rvn.tmp 19
 scoreboard players operation #o rvn.tmp /= #20 rvn.tmp
 apoli:resource operation @s rvn:hud_treform = #o rvn.tmp
+scoreboard players operation #o rvn.tmp = @s rvn.callt
+execute if score #o rvn.tmp matches ..0 run scoreboard players set #o rvn.tmp -19
+scoreboard players add #o rvn.tmp 19
+scoreboard players operation #o rvn.tmp /= #20 rvn.tmp
+apoli:resource operation @s rvn:hud_tcall = #o rvn.tmp
+scoreboard players operation #o rvn.tmp = @s rvn.forft
+execute if score #o rvn.tmp matches ..0 run scoreboard players set #o rvn.tmp -19
+scoreboard players add #o rvn.tmp 19
+scoreboard players operation #o rvn.tmp /= #20 rvn.tmp
+apoli:resource operation @s rvn:hud_tforft = #o rvn.tmp

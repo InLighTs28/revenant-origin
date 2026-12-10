@@ -1,0 +1,13 @@
+# rvn:debug/true_name — un papier qui porte ton vrai nom (à donner à un ami pour qu'il t'appelle).
+execute if score @s rvn.name matches 0 run give @s minecraft:paper[minecraft:custom_name='"Vael-Kor"']
+execute if score @s rvn.name matches 1 run give @s minecraft:paper[minecraft:custom_name='"Ommrath"']
+execute if score @s rvn.name matches 2 run give @s minecraft:paper[minecraft:custom_name='"Sadruun"']
+execute if score @s rvn.name matches 3 run give @s minecraft:paper[minecraft:custom_name='"Kethis-Vahl"']
+execute if score @s rvn.name matches 4 run give @s minecraft:paper[minecraft:custom_name='"Morvane"']
+execute if score @s rvn.name matches 5 run give @s minecraft:paper[minecraft:custom_name='"Ulgrath"']
+execute if score @s rvn.name matches 6 run give @s minecraft:paper[minecraft:custom_name='"Tzerak"']
+execute if score @s rvn.name matches 7 run give @s minecraft:paper[minecraft:custom_name='"Nhal-Dur"']
+execute if score @s rvn.name matches 8 run give @s minecraft:paper[minecraft:custom_name='"Vorrask"']
+execute if score @s rvn.name matches 9 run give @s minecraft:paper[minecraft:custom_name='"Ishkaal"']
+execute if score @s rvn.name matches 10 run give @s minecraft:paper[minecraft:custom_name='"Drevun"']
+execute if score @s rvn.name matches 11 run give @s minecraft:paper[minecraft:custom_name='"Zahrim"']

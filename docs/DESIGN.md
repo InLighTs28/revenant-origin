@@ -241,3 +241,10 @@ Un désert gris et plat, nuit éternelle, brume épaisse, cendres qui flottent, 
 - `tools/gen/rvn_ascend.py` : l'**Ascension**, une croissance sans fin. Le coût est 400 + 100 × rang ; le palier vaut ⌊√rang⌋ ; les bonus passent par des macros (`ascend/hp`, `ascend/shadow`).
 - `tools/gen/rvn_minionart.py` : les **modèles 3D des ombres**. Ce sont des fichiers `.geo.json` (format Bedrock / Blockbench) dans `assets/rvn/geo/`, affichés par le pouvoir `apoli:custom_model_render` que reçoit chaque clone. Les os `head`, `body`, `right_arm`… suivent les membres du joueur.
 - `tools/gen/rvn_hudart.py` : le HUD en pixel art, à 1 pixel de texture pour 1 pixel d'interface.
+
+
+## L'Appel (alpha.11)
+
+Derrière le voile, le Revenant murmure. Il promet la puissance à qui dira son nom. Les vivants dressent un feu des âmes et l'appellent. Avec le vrai nom, un pacte les lie : il vient, et tient parole. Avec un faux nom, rien ne le retient : il vient libre, l'âme de l'invocateur lui est due, et il en trempe son Enveloppe.
+
+Le récit s'inspire de l'idée d'un tyran ramené par des invocateurs qui se trompent sur son nom. Les noms, le rituel et les récompenses sont propres au Revenant. Le code est dans `tools/gen/rvn_calling.py`.

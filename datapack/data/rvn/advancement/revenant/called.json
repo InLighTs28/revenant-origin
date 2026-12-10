@@ -1,0 +1,26 @@
+{
+  "parent": "rvn:revenant/root",
+  "display": {
+    "icon": {
+      "id": "minecraft:soul_campfire"
+    },
+    "title": {
+      "translate": "rvn.adv.called.t",
+      "fallback": "Someone Said My Name"
+    },
+    "description": {
+      "translate": "rvn.adv.called.d",
+      "fallback": "Answer a call from the world of the living.",
+      "color": "#E8E1CF"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "granted": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

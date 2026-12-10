@@ -204,6 +204,11 @@ hook("debug", "\n".join([
          [("[Be undone]", "[Être défait]", "function rvn:spirit/expel", "dark_aqua"),
           ("[Skip reforming]", "[Finir la reformation]", "scoreboard players set @s rvn.reform 1", "aqua"),
           ("[Open the Breach]", "[Ouvrir la Brèche]", "function rvn:breach/menu", "dark_aqua")]),
+    _row("rcall", "Calling", "Appel",
+         [("[Call by true name]", "[Appel au vrai nom]", "function rvn:debug/call {k:1}", "dark_aqua"),
+          ("[Call by false name]", "[Appel au faux nom]", "function rvn:debug/call {k:2}", "dark_red"),
+          ("[Paper with my true name]", "[Papier à mon vrai nom]", "function rvn:debug/true_name", "white"),
+          ("[Whisper]", "[Murmurer]", "function rvn:call/whisper", "gray")]),
     _row("rmax", "Max", "Max",
          [("[EVERYTHING AT MAX]", "[TOUT AU MAX]", "function rvn:debug/max", "gold")]),
 ]))
