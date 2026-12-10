@@ -173,6 +173,54 @@ def text_w(s, glyphs=None):
     return sum(len(g[c][0]) + 1 for c in s) - 1
 
 
+# ------------------------------------------------------------ formes organiques (alpha.6)
+# Rien ne doit être droit : épines qui se recourbent, cornes, coulures d'ectoplasme, bords déchirés.
+# On AJOUTE ces formes autour des cadres (le creux où passe le remplissage ne bouge pas).
+import math as _m
+
+
+def bezier(p0, p1, p2, n=24):
+    return [((1 - t) ** 2 * p0[0] + 2 * (1 - t) * t * p1[0] + t * t * p2[0],
+             (1 - t) ** 2 * p0[1] + 2 * (1 - t) * t * p1[1] + t * t * p2[1]) for t in (i / n for i in range(n + 1))]
+
+
+def tendril(d, p0, p1, p2, w0):
+    """Une corne / un filet qui s'effile : épais à la base, une pointe d'un pixel au bout."""
+    pts = bezier(p0, p1, p2)
+    for i in range(len(pts) - 1):
+        w = max(1, round(w0 * (1 - i / len(pts))))
+        d.line([pts[i], pts[i + 1]], fill=1, width=w)
+
+
+def thorn(d, x, y, h, lean, up=True, w=3):
+    """Une épine (triangle) posée sur un bord, penchée de « lean » pixels."""
+    s = -1 if up else 1
+    d.polygon([(x, y), (x + w, y), (x + w // 2 + lean, y + s * h)], fill=1)
+
+
+def drip(d, x, y, h):
+    """Une coulure d'ectoplasme sous un bord : une goutte qui pend."""
+    d.line([(x, y), (x, y + h - 1)], fill=1, width=1)
+    d.rectangle([x - 1, y, x + 1, y + 1], fill=1)
+    d.rectangle([x - 1, y + h - 1, x, y + h], fill=1)
+
+
+def grow(base_polys, w, h, extra, holes=()):
+    """Masque = polygones de base + formes ajoutées par extra(draw), moins les creux."""
+    m = Image.new("1", (w, h), 0)
+    d = ImageDraw.Draw(m)
+    for p in base_polys:
+        d.polygon(p, fill=1)
+    extra(d)
+    for p in holes:
+        d.polygon(p, fill=0)
+    return m
+
+
+def shift(poly, dx, dy):
+    return [(x + dx, y + dy) for x, y in poly]
+
+
 # ================================================================== 1. le médaillon (losange, 4 recharges)
 MD = 45                       # le losange occupe 45 x 45
 MC = 22                       # centre
@@ -192,33 +240,55 @@ ICONS = {
 }
 
 
+MP = 10                       # marge autour du losange pour les cornes et les épines (rvn_hud.py la connaît)
+MW = MD + 2 * MP
+
+
 def medallion(ramp, glow):
-    im = canvas(MD, MD)
-    inner = poly_mask(MD, MD, diamond(MC, MC, 17))
-    ring = poly_mask(MD, MD, diamond(MC, MC, 21), holes=[diamond(MC, MC, 17)])
-    field(im, inner, PANEL)
-    metal_shape(im, ring, ramp)
-    for (x, y) in ((MC, 2), (MC + 19, MC), (MC, MC + 19), (2, MC)):   # rivets aux quatre pointes
-        im.putpixel((x, y), ramp[4])
-    for k, (cx, cy) in SLOTS.items():   # les quatre cases : sertissage d'argent + creux + icône
+    big = canvas(MW, MW)
+    C = MC + MP
+
+    def flourish(d):
+        # deux cornes qui jaillissent du haut et se recourbent vers l'extérieur
+        tendril(d, (C - 6, C - 13), (C - 16, C - 18), (C - 13, C - 30), 4)
+        tendril(d, (C + 6, C - 13), (C + 16, C - 18), (C + 13, C - 30), 4)
+        # une épine haute au sommet, deux crocs sur les côtés, une queue qui pend en bas
+        d.polygon([(C - 2, C - 20), (C + 2, C - 20), (C, C - 30)], fill=1)
+        d.polygon([(C + 19, C - 2), (C + 19, C + 2), (C + 29, C - 3)], fill=1)
+        d.polygon([(C - 19, C - 2), (C - 19, C + 2), (C - 29, C - 3)], fill=1)
+        tendril(d, (C, C + 19), (C + 5, C + 25), (C - 2, C + 31), 3)
+        # petites épines le long des arêtes basses, penchées comme des griffes
+        for t in (0.35, 0.65):
+            x = C + 21 * (1 - t); y = C + 21 * t
+            d.polygon([(x - 1, y), (x + 2, y - 1), (x + 5, y + 3)], fill=1)
+            d.polygon([(2 * C - x + 1, y), (2 * C - x - 2, y - 1), (2 * C - x - 5, y + 3)], fill=1)
+
+    ring = grow([diamond(C, C, 21)], MW, MW, flourish, holes=[diamond(C, C, 17)])
+    field(big, poly_mask(MW, MW, diamond(C, C, 17)), PANEL)
+    metal_shape(big, ring, ramp)
+    im = big
+    MCo = MC
+    for (x, y) in ((C, MP + 2), (C + 19, C), (C, C + 19), (MP + 2, C)):   # rivets aux quatre pointes
+        im.putpixel((x, y), glow[3])
+    for k, (cx, cy) in {k: (x + MP, y + MP) for k, (x, y) in SLOTS.items()}.items():   # les quatre cases : sertissage d'argent + creux + icône
         sm = poly_mask(MD, MD, diamond(cx, cy, SR), holes=[diamond(cx, cy, SR - 2)])
         metal_shape(im, sm, ramp, spec=False)
         field(im, poly_mask(MD, MD, diamond(cx, cy, SR - 2)), PANEL)
         sprite(im, ICONS[k], {"h": BONE[3], "b": BONE[2], "s": BONE[1], "c": glow[3]}, cx - 3, cy - 3)
     sprite(im, ["..h..", ".hbs.", "hbcbs", ".bbs.", "..s.."],    # la gemme d'âme au centre
-           {"h": glow[4], "b": glow[2], "s": glow[0], "c": glow[3]}, MC - 2, MC - 2)
+           {"h": glow[4], "b": glow[2], "s": glow[0], "c": glow[3]}, C - 2, C - 2)
     if ramp is GHOST:  # sans armure : la pièce devient translucide
-        for y in range(MD):
-            for x in range(MD):
+        for y in range(MW):
+            for x in range(MW):
                 c = im.getpixel((x, y))
                 if c[3] and c != OUT:
                     im.putpixel((x, y), c[:3] + (185,))
     return im
 
 
-med = canvas(MD * 2, MD)
+med = canvas(MW * 2, MW)
 med.alpha_composite(medallion(METAL, SOULC), (0, 0))
-med.alpha_composite(medallion(GHOST, SOULC), (MD, 0))
+med.alpha_composite(medallion(GHOST, SOULC), (MW, 0))
 hsave(med, "medallion.png", glow=True)
 
 # Voile de recharge sur une case : 15 images (0 = rien … 14 = case pleine), qui monte du bas.
@@ -232,12 +302,29 @@ for k in range(CDN):
 hsave(cdm, "cd_mask.png")
 
 # ================================================================== 2. la plaque au nom
-PW, PH = 124, 13
+# Une bannière d'ombre DÉCHIRÉE : bord du bas mangé, deux lambeaux qui flottent derrière, épines dessus.
+PL, PT = 2, 5                                  # marges gauche / haut (rvn_hud.py les connaît)
+PW, PH = 124 + PL + 14, 13 + PT + 7
 plate = canvas(PW, PH)
-metal_shape(plate, poly_mask(PW, PH, [(0, 1), (114, 1), (121, 6), (114, 11), (0, 11)]), METAL)
-field(plate, poly_mask(PW, PH, [(1, 3), (112, 3), (117, 6), (112, 9), (1, 9)]), PANEL)
-sprite(plate, ["h.h.h", "hbhbh", "bbbbb", "sssss"], {"h": GOLD[4], "b": GOLD[3], "s": GOLD[1]}, 18, 4)
-text(plate, "REVENANT", 27, 4, BONE[3], BONE[2])
+
+
+def plate_extra(d):
+    o = lambda x, y: (x + PL, y + PT)
+    # lambeaux qui flottent après la pointe
+    tendril(d, o(116, 3), o(126, 1), o(135, 4), 3)
+    tendril(d, o(116, 9), o(124, 13), o(133, 16), 3)
+    # épines sur le dessus, irrégulières
+    for x, h, lean in ((40, 3, 2), (58, 5, 3), (71, 2, 1), (90, 4, 3), (104, 3, 2)):
+        thorn(d, x + PL, 1 + PT, h, lean)
+
+
+pm = grow([shift([(0, 1), (114, 1), (121, 6), (114, 11), (0, 11)], PL, PT)], PW, PH, plate_extra,
+          holes=[shift(p, PL, PT) for p in ([(20, 12), (23, 9), (26, 12)], [(62, 12), (64, 10), (67, 12)],
+                                             [(84, 12), (87, 10), (89, 12)])])
+metal_shape(plate, pm, METAL)
+field(plate, poly_mask(PW, PH, shift([(1, 3), (112, 3), (117, 6), (112, 9), (1, 9)], PL, PT)), PANEL)
+sprite(plate, ["h.h.h", "hbhbh", "bbbbb", "sssss"], {"h": GOLD[4], "b": GOLD[3], "s": GOLD[1]}, 18 + PL, 4 + PT)
+text(plate, "REVENANT", 27 + PL, 4 + PT, BONE[3], BONE[2])
 hsave(plate, "plate.png", glow=True)
 
 # chiffres romains d'Emprise : 6 cases de 12 x 7 (◆ I II III IV V), en or
@@ -254,8 +341,26 @@ hsave(num, "numerals.png")
 # rangées : contour 0 · métal 1-2 · contour 3 · REMPLISSAGE 4-9 · contour 10 · métal 11-12 · contour 13
 AW, AH = 118, 14
 FA = 108                                    # largeur utile du remplissage
-fr = canvas(AW, AH)
-metal_shape(fr, poly_mask(AW, AH, [(1, 1), (116, 1), (108, 12), (1, 12)], holes=[[(3, 3), (112, 3), (107, 10), (3, 10)]]), METAL)
+AL, AT = 2, 6                                  # marges gauche / haut (rvn_hud.py les connaît)
+AWX, AHX = AW + AL + 16, AH + AT + 7
+fr = canvas(AWX, AHX)
+
+
+def anchor_extra(d):
+    o = lambda x, y: (x + AL, y + AT)
+    # la pointe droite devient une griffe recourbée, et une seconde plus courte dessous
+    tendril(d, o(112, 2), o(124, -1), o(131, 5), 4)
+    tendril(d, o(108, 11), o(119, 14), o(126, 11), 3)
+    # crête d'épines couchées vers l'arrière, de tailles inégales
+    for x, h, lean in ((8, 2, 2), (19, 2, 3), (44, 2, 3), (55, 1, 2), (83, 2, 3), (103, 2, 2)):
+        thorn(d, x + AL, 1 + AT, h, lean)
+    # ectoplasme qui coule dessous
+    for x, h in ((6, 3), (23, 2), (37, 3), (52, 2), (66, 3), (95, 2)):
+        drip(d, x + AL, 12 + AT, h)
+
+
+metal_shape(fr, grow([shift([(1, 1), (116, 1), (108, 12), (1, 12)], AL, AT)], AWX, AHX, anchor_extra,
+                     holes=[shift([(3, 3), (112, 3), (107, 10), (3, 10)], AL, AT)]), METAL)
 hsave(fr, "bar_anchor.png", glow=True)
 
 
@@ -265,9 +370,14 @@ def fill_strip(w, h, ramp, dash):
     for y in range(h):
         for x in range(w):
             im.putpixel((x, y), ramp[rows[y]])
-    for x in range(3, w - 2, 9):  # les tirets lumineux des exemples
-        im.putpixel((x, dash), ramp[4])
-        im.putpixel((x + 1, dash), ramp[4])
+    # un courant d'âme : un reflet qui ondule, des bulles qui remontent (pas de motif régulier)
+    for x in range(w):
+        y = dash + round((h - 2) * 0.5 * (1 + _m.sin(x * 0.21) * _m.sin(x * 0.067 + 1)))
+        if (x * 7) % 11 < 7:
+            im.putpixel((x, min(h - 1, y)), ramp[4] if (x * 5) % 13 < 6 else ramp[3])
+    for x in (5, 17, 26, 43, 51, 68, 79, 88, 101):
+        if x < w and h > 3:
+            im.putpixel((x, h - 2), ramp[3])
     return im
 
 
@@ -287,8 +397,22 @@ hsave(dg, "digits.png")
 # rangées : contour 0 · métal 1 · contour 2 · REMPLISSAGE 3-5 · contour 6 · métal 7 · contour 8
 SW, SH = 104, 9
 FS = 96
-fr2 = canvas(SW, SH)
-metal_shape(fr2, poly_mask(SW, SH, [(1, 1), (102, 1), (97, 7), (1, 7)], holes=[[(2, 2), (99, 2), (96, 6), (2, 6)]]), METAL)
+SL, ST = 2, 3                                  # marges gauche / haut (rvn_hud.py les connaît)
+SWX, SHX = SW + SL + 12, SH + ST + 6
+fr2 = canvas(SWX, SHX)
+
+
+def souls_extra(d):
+    o = lambda x, y: (x + SL, y + ST)
+    tendril(d, o(99, 2), o(108, 1), o(113, 6), 3)              # la queue qui se recourbe
+    for x, h in ((10, 3), (29, 4), (47, 2), (61, 3), (90, 4)):
+        drip(d, x + SL, 7 + ST, h)                              # des gouttes d'âme qui pendent
+    for x, h, lean in ((70, 2, 2), (86, 2, 1)):
+        thorn(d, x + SL, 1 + ST, h, lean, w=2)
+
+
+metal_shape(fr2, grow([shift([(1, 1), (102, 1), (97, 7), (1, 7)], SL, ST)], SWX, SHX, souls_extra,
+                      holes=[shift([(2, 2), (99, 2), (96, 6), (2, 6)], SL, ST)]), METAL)
 hsave(fr2, "bar_souls.png", glow=True)
 hsave(fill_strip(FS, 3, VIOL, 1), "fill_souls.png")
 tr2 = canvas(1, 3)
@@ -316,9 +440,9 @@ import math as _m
 
 
 def wisps(up):
-    W, H = 22, 10
+    W, H = 22, 14
     im = canvas(W, H)
-    for (cx, h, ph, amp) in ((11, 10, 0.0, 1.0), (5, 6, 1.5, 0.8), (17, 7, 3.0, 0.8)):
+    for (cx, h, ph, amp) in ((11, 14, 0.0, 1.6), (4, 8, 1.5, 1.2), (18, 10, 3.0, 1.2), (8, 5, 2.2, 0.6), (15, 6, 4.0, 0.6)):
         for j in range(h):
             t = j / max(1, h - 1)
             x = int(round(cx + amp * _m.sin(j * 0.6 + ph)))

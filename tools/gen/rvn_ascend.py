@@ -112,10 +112,15 @@ hook("ascend/try", "advancement grant @s only rvn:revenant/ascend")
 
 # Debug.
 wfn("debug/ascend", """
-    # rvn:debug/ascend — Emprise V, +5 rangs d'Ascension (gratuits).
+    # rvn:debug/ascend {n} — Emprise V, puis +n rangs d'Ascension (gratuits).
     scoreboard players set @s rvn.emp 5
-    scoreboard players add @s rvn.asc 5
+    $scoreboard players add @s rvn.asc $(n)
     function rvn:ascend/apply
-    tellraw @s [{"text":"Ascension → ","color":"gray"},{"score":{"name":"@s","objective":"rvn.asc"},"color":"aqua"}]
+    function rvn:ascend/titles
+    tellraw @s [{"text":"Ascension → ","color":"gray"},{"score":{"name":"@s","objective":"rvn.asc"},"color":"aqua"},{"text":" · tier ","color":"gray"},{"score":{"name":"@s","objective":"rvn.asct"},"color":"aqua"}]
 """)
-hook("debug", 'tellraw @s ["  ",{"text":"[Ascension +5]","color":"aqua","clickEvent":{"action":"run_command","value":"/function rvn:debug/ascend"}}]')
+wfn("debug/ascend_reset", """
+    # rvn:debug/ascend_reset — Ascension à 0 (et les bonus retirés).
+    scoreboard players set @s rvn.asc 0
+    function rvn:ascend/apply
+""")

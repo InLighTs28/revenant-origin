@@ -14,7 +14,7 @@
 #    [I][II][⟡][III]                        recharges des touches
 
 TEX = f"{NS}:textures/gui/hud/"
-X0, Y0 = 6, 12           # coin haut-gauche du médaillon (pixels de l'interface ; les volutes montent au-dessus)
+X0, Y0 = 14, 22          # coin haut-gauche du médaillon (pixels de l'interface ; les volutes montent au-dessus)
 FA, FS = 108, 96         # largeur utile des barres d'Ancrage et d'âmes
 SLOTS = {1: (22, 12), 2: (32, 22), 3: (22, 32), 4: (12, 22)}   # cases du médaillon (voir rvn_hudart.py)
 
@@ -56,19 +56,19 @@ A2 = f"floor({FS} * min(1, {S} / {CAP}))"
 overlays = [
     # --- la plaque au nom, puis les barres (remplissage entier, le « vide » posé sur la part manquante,
     #     le cadre par-dessus), tout ça passe SOUS le médaillon ---
-    ov("plate.png", X0 + 30, Y0 + 7, 124, 13, 124, 13),
+    ov("plate.png", X0 + 28, Y0 + 2, 140, 25, 140, 25),
     ov("numerals.png", X0 + 112, Y0 + 10, 12, 7, 72, 7, u="12 * resource(rvn:hud_emp)"),
     ov("fill_anchor.png", X0 + 38, Y0 + 23, FA, 6, FA, 6),
     ov("track_anchor.png", f"{X0 + 38} + {A1}", Y0 + 23, f"{FA} - {A1}", 6, 1, 6, rw=1, rh=6),
-    ov("bar_anchor.png", X0 + 34, Y0 + 19, 118, 14, 118, 14),
+    ov("bar_anchor.png", X0 + 32, Y0 + 13, 136, 27, 136, 27),
     ov("fill_souls.png", X0 + 41, Y0 + 35, FS, 3, FS, 3),
     ov("track_souls.png", f"{X0 + 41} + {A2}", Y0 + 35, f"{FS} - {A2}", 3, 1, 3, rw=1, rh=3),
-    ov("bar_souls.png", X0 + 38, Y0 + 32, 104, 9, 104, 9),
+    ov("bar_souls.png", X0 + 36, Y0 + 29, 118, 18, 118, 18),
     # --- les volutes d'âme, puis le médaillon : ombre cerclée de spectre, translucide quand on est une Ombre ---
-    ov("wisps_up.png", X0 + 12, Y0 - 9, 22, 10, 22, 10),
-    ov("wisps_down.png", X0 + 12, Y0 + 44, 22, 10, 22, 10),
-    ov("medallion.png", X0, Y0, 45, 45, 90, 45, cond=res("hud_ves", ">=", 1)),
-    ov("medallion.png", X0, Y0, 45, 45, 90, 45, u=45, cond=res("hud_ves", "==", 0)),
+    ov("wisps_up.png", X0 + 12, Y0 - 22, 22, 14, 22, 14),
+    ov("wisps_down.png", X0 + 12, Y0 + 52, 22, 14, 22, 14),
+    ov("medallion.png", X0 - 10, Y0 - 10, 65, 65, 130, 65, cond=res("hud_ves", ">=", 1)),
+    ov("medallion.png", X0 - 10, Y0 - 10, 65, 65, 130, 65, u=65, cond=res("hud_ves", "==", 0)),
 ]
 # l'Ancrage écrit sur sa barre : « 72/100 »
 overlays += digits(X0 + 80, Y0 + 23, ANC, "anchor")

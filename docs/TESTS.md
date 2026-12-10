@@ -1,0 +1,48 @@
+# Tester le Revenant en jeu
+
+Tout passe par le menu de debug. Tape `/function rvn:debug` dans le chat (il faut être opérateur, donc activer les triches en solo). Les boutons sont cliquables, et les deux lignes cyan en bas du menu montrent l'état actuel.
+
+Coche chaque ligne quand elle marche, et note ce qui ne va pas.
+
+## 1. Le HUD
+
+- [ ] Avec une armure (bouton `[Fer ×4]`), le médaillon est opaque. Sans armure (`[Ombre]`), il devient translucide.
+- [ ] `[Ancrage 100 %]` puis `[Ancrage 5 %]` : la barre cyan et le nombre « xx/100 » suivent.
+- [ ] `[+50 portées]` : la barre violette des âmes avance, et le compteur à la flamme aussi.
+- [ ] `[Emprise +1]` : le chiffre romain de la plaque change (◆, I … V).
+- [ ] Après une capacité, un voile monte sur sa case du losange pendant la recharge.
+- [ ] Le HUD reste lisible avec l'échelle d'interface 2, 3 et 4.
+
+## 2. L'Ascension
+
+- [ ] `[+1]`, `[+5]`, `[+25]` : la vie max monte, mais de moins en moins (palier = racine du rang).
+- [ ] Le rang s'affiche à côté du chiffre romain.
+- [ ] Les titres apparaissent aux rangs 10, 25, 50, 100 et 250.
+- [ ] `[+500 déposées]` puis `[Acheter un rang (vrai coût)]` : ça coûte 400 + 100 × rang, et refuse s'il manque des âmes.
+- [ ] `[Retour à 0]` : la vie max revient à la normale.
+- [ ] Une ombre levée après l'Ascension a plus de vie et frappe plus fort.
+
+## 3. Le Linceul (assassin)
+
+- [ ] `[+20 points de Voie]`, puis K : le Serment du Linceul ferme bien les quatre autres serments.
+- [ ] Active 2, debout : tu deviens invisible 6 s, avec de la fumée.
+- [ ] `[Mannequin]` : le premier coup depuis le Fondu fait 6 de plus qu'un coup normal (lis les PV en bas de l'écran), et tu réapparais.
+- [ ] Lame invisible : accroupi, tes coups font +30 %.
+- [ ] Marque funèbre : le mannequin brille 8 s après un coup, et prend +20 %.
+- [ ] `[Mannequin à 25 %]` avec Sentence : +5 dégâts.
+- [ ] `[Pas fantôme oui/non]` : pendant le Fondu, Vitesse II et pas de dégâts de chute.
+- [ ] `[L'Invisible oui/non]` : le Fondu dure 10 s, et tuer pendant le Fondu le prolonge et soigne.
+
+## 4. Les ombres et leurs modèles 3D
+
+- [ ] `[4 échos, un par modèle]`, puis Relève-toi sur chacun : soldat (heaume à cornes, épée), traqueur (capuche, dagues), colosse (défenses, masse), légende (couronne, grande épée).
+- [ ] Les casques suivent la tête, les armes suivent le bras droit.
+- [ ] Les yeux et les runes brillent dans le noir.
+- [ ] Rien ne flotte à côté du corps et rien n'est à l'envers. Si c'est le cas, envoie une capture.
+- [ ] `[Renvoyer la Légion]` les fait disparaître.
+
+## 5. Multijoueur (avec un deuxième joueur)
+
+- [ ] Le deuxième joueur voit les modèles des ombres.
+- [ ] La Marque funèbre est visible pour lui aussi.
+- [ ] Le HUD n'apparaît que chez le Revenant.

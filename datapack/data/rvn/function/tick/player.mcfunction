@@ -26,6 +26,7 @@ execute if entity @s[tag=rvn.c_shadow,advancements={rvn:revenant/oath_shadow=fal
 execute if entity @s[tag=rvn.c_veil,advancements={rvn:revenant/oath_veil=false}] run advancement grant @s only rvn:revenant/oath_veil
 execute if entity @s[tag=rvn.c_vigil,advancements={rvn:revenant/oath_vigil=false}] run advancement grant @s only rvn:revenant/oath_vigil
 execute if entity @s[tag=rvn.c_shroud,advancements={rvn:revenant/oath_shroud=false}] run advancement grant @s only rvn:revenant/oath_shroud
+execute if entity @e[type=minecraft:husk,tag=rvn.dummy,distance=..12] run function rvn:debug/dummy_hud
 execute if score @s rvn.meld matches 1.. run scoreboard players remove @s rvn.meld 1
 execute if entity @s[tag=rvn.melded] if score @s rvn.meld matches ..0 run function rvn:shroud/unmeld
 execute if entity @s[tag=rvn.melded] if score @s rvn.meld matches 1.. run particle minecraft:smoke ~ ~0.2 ~ 0.2 0.1 0.2 0.0 1 normal @a[distance=0.1..]

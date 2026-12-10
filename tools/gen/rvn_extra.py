@@ -130,12 +130,31 @@ DBG = [
     ("Progress", "Progression", [
         ("[Dominion +1]", "[Emprise +1]", "function rvn:debug/dominion", "gold"),
         ("[+4 Path points]", "[+4 points de Voie]", "scoreboard players add @s rvn.sppend 4", "gold"),
+        ("[+20 Path points]", "[+20 points de Voie]", "scoreboard players add @s rvn.sppend 20", "gold"),
         ("[Reset the tree]", "[Remettre l'arbre à zéro]", "scoreboard players set @s rvn.respec 1", "red")]),
     ("Legion", "Légion", [
         ("[Fill Ossuary]", "[Remplir l'Ossuaire]", "function rvn:debug/ossuary", "dark_purple"),
         ("[4 legendaries]", "[4 légendaires]", "function rvn:debug/legends", "light_purple"),
         ("[Echo: soldier]", "[Écho : soldat]", "function rvn:debug/echo {c:1}", "dark_purple"),
         ("[Echo: colossus]", "[Écho : colosse]", "function rvn:debug/echo {c:3}", "dark_purple")]),
+    ("Shadows", "Ombres", [
+        ("[Echo: tracker]", "[Écho : traqueur]", "function rvn:debug/echo {c:2}", "dark_purple"),
+        ("[Echo: legend]", "[Écho : légende]", "function rvn:debug/echo {c:4}", "light_purple"),
+        ("[4 echoes, one per model]", "[4 échos, un par modèle]", "function rvn:debug/gallery", "light_purple"),
+        ("[Dismiss the Legion]", "[Renvoyer la Légion]", "function rvn:legion/dismiss", "red")]),
+    ("Ascension", "Ascension", [
+        ("[+1]", "[+1]", "function rvn:debug/ascend {n:1}", "aqua"),
+        ("[+5]", "[+5]", "function rvn:debug/ascend {n:5}", "aqua"),
+        ("[+25]", "[+25]", "function rvn:debug/ascend {n:25}", "aqua"),
+        ("[Buy a rank (real cost)]", "[Acheter un rang (vrai coût)]", "function rvn:ascend/try", "gold"),
+        ("[Back to 0]", "[Retour à 0]", "function rvn:debug/ascend_reset", "red")]),
+    ("Shroud", "Linceul", [
+        ("[Shadowmeld now]", "[Fondu maintenant]", "function rvn:shroud/meld", "dark_aqua"),
+        ("[Phantom Step on/off]", "[Pas fantôme oui/non]", "function rvn:debug/toggle {t:\"rvn.p_phantom\"}", "aqua"),
+        ("[The Unseen on/off]", "[L'Invisible oui/non]", "function rvn:debug/toggle {t:\"rvn.p_wraith\"}", "aqua"),
+        ("[Dummy]", "[Mannequin]", "function rvn:debug/dummy {hp:100}", "white"),
+        ("[Dummy at 25 %]", "[Mannequin à 25 %]", "function rvn:debug/dummy {hp:25}", "white"),
+        ("[Clear dummies]", "[Retirer les mannequins]", "kill @e[type=minecraft:husk,tag=rvn.dummy]", "red")]),
     ("Realm", "Royaume", [
         ("[Go to my realm]", "[Aller au royaume]", "function rvn:veil/to_domain", "dark_aqua"),
         ("[Come back]", "[Revenir]", "function rvn:veil/back", "dark_aqua"),
@@ -163,7 +182,42 @@ for ri, (ren, rfr, btns) in enumerate(DBG):
 lines.append('    tellraw @s [{"translate":"rvn.dbg.state","fallback":"Vessel %s · Anchor %s/2000 · Souls %s (bank %s) · Dominion %s","color":"#6FECDE","with":[{"score":{"name":"@s","objective":"rvn.vessel"}},{"score":{"name":"@s","objective":"rvn.anchor"}},{"score":{"name":"@s","objective":"rvn.souls"}},{"score":{"name":"@s","objective":"rvn.bank"}},{"score":{"name":"@s","objective":"rvn.emp"}}]}]')
 L("rvn.dbg.state", "Vessel %s · Anchor %s/2000 · Souls %s (bank %s) · Dominion %s",
   "Enveloppe %s · Ancrage %s/2000 · Âmes %s (dépôt %s) · Emprise %s")
+lines.append('    tellraw @s [{"translate":"rvn.dbg.state2","fallback":"Ascension %s (tier %s) · Shadowmeld %s ticks · Path points %s","color":"#6FECDE","with":[{"score":{"name":"@s","objective":"rvn.asc"}},{"score":{"name":"@s","objective":"rvn.asct"}},{"score":{"name":"@s","objective":"rvn.meld"}},{"score":{"name":"@s","objective":"rvn.sppend"}}]}]')
+L("rvn.dbg.state2", "Ascension %s (tier %s) · Shadowmeld %s ticks · Path points %s",
+  "Ascension %s (palier %s) · Fondu %s ticks · Points de Voie %s")
+lines.append('    tellraw @s {"translate":"rvn.dbg.tip","fallback":"To swear an oath: +20 Path points, then K. Echoes rise with your Rise key.","color":"dark_gray","italic":true}')
+L("rvn.dbg.tip", "To swear an oath: +20 Path points, then K. Echoes rise with your Rise key.",
+  "Pour prêter un serment : +20 points de Voie, puis K. Les échos se relèvent avec Relève-toi (la touche de l'Étreinte).")
 wfn("debug", "\n".join(lines))
+
+wfn("debug/gallery", """
+    # rvn:debug/gallery — quatre échos en arc devant moi : soldat, traqueur, colosse, légende (un par modèle 3D).
+    execute rotated ~-30 0 run function rvn:debug/echo {c:1}
+    execute rotated ~-10 0 run function rvn:debug/echo {c:2}
+    execute rotated ~10 0 run function rvn:debug/echo {c:3}
+    execute rotated ~30 0 run function rvn:debug/echo {c:4}
+""")
+wfn("debug/toggle", """
+    # rvn:debug/toggle {t} — allume ou éteint une étiquette de nœud (pour tester sans passer par l'arbre).
+    $execute store success score #had rvn.tmp if entity @s[tag=$(t)]
+    $execute if score #had rvn.tmp matches 1 run tag @s remove $(t)
+    $execute if score #had rvn.tmp matches 0 run tag @s add $(t)
+    $execute if entity @s[tag=$(t)] run tellraw @s {"text":"$(t) : ON","color":"green"}
+    $execute unless entity @s[tag=$(t)] run tellraw @s {"text":"$(t) : OFF","color":"red"}
+""")
+wfn("debug/dummy", """
+    # rvn:debug/dummy {hp} — un mannequin immobile de 100 PV max, à 3 blocs devant ; ses PV s'affichent en bas.
+    $execute positioned ^ ^ ^3 run summon minecraft:husk ~ ~ ~ {NoAI:1b,PersistenceRequired:1b,Silent:1b,Tags:["rvn.dummy"],attributes:[{id:"minecraft:generic.max_health",base:100d}],Health:$(hp)f,CustomName:'{"text":"Dummy","color":"gray"}',CustomNameVisible:1b}
+""")
+hook("tick/player", "\n".join([
+    "execute if entity @e[type=minecraft:husk,tag=rvn.dummy,distance=..12] run function rvn:debug/dummy_hud",
+]))
+wfn("debug/dummy_hud", """
+    # PV du mannequin le plus proche, dans la barre d'action (pour lire les dégâts).
+    execute store result score #dhp rvn.tmp run data get entity @e[type=minecraft:husk,tag=rvn.dummy,distance=..12,sort=nearest,limit=1] Health 1
+    title @s actionbar [{"translate":"rvn.dbg.dummy","fallback":"Dummy: %s / 100 HP","color":"gray","with":[{"score":{"name":"#dhp","objective":"rvn.tmp"},"color":"white"}]}]
+""")
+L("rvn.dbg.dummy", "Dummy: %s / 100 HP", "Mannequin : %s / 100 PV")
 
 wfn("debug/shade", """
     # Retire l'armure (elle est perdue : c'est un outil de test).

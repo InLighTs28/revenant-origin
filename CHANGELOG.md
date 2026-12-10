@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.0-alpha.6 · Thorns and Ectoplasm
+
+- **The HUD breaks out of its straight lines**: horns and fangs on the medallion, a tattered banner, claw-tipped bars with a crest of thorns and ectoplasm drips, a rippling soul current in the bars, and bigger soul flames.
+- **Debug menu for every new feature** (`/function rvn:debug`): Ascension (+1, +5, +25, buy a rank, reset), Shroud (Shadowmeld now, node toggles, a 100 HP training dummy whose health shows on screen), Shadows (one echo per 3D model, dismiss), +20 Path points, and a second status line.
+- `docs/TESTS.md`: the in-game checklist.
+
 ## 0.1.0-alpha.5 · The Faceless Dark
 
 - **The HUD is redrawn in real pixel art**, one texture pixel per screen pixel, in a spirit, ghost and shadow style: a diamond medallion with your four abilities and their cooldowns, a name plate with the Dominion numeral, an Anchor bar, a Souls bar, counters, and soul wisps.
