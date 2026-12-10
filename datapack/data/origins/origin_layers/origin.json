@@ -1,6 +1,7 @@
 {
   "replace": false,
   "origins": [
+    "rvn:mortal",
     "rvn:revenant"
   ]
 }

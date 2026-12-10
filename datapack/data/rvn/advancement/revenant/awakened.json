@@ -1,0 +1,26 @@
+{
+  "parent": "rvn:revenant/root",
+  "display": {
+    "icon": {
+      "id": "minecraft:soul_lantern"
+    },
+    "title": {
+      "translate": "rvn.adv.awakened.t",
+      "fallback": "Refused"
+    },
+    "description": {
+      "translate": "rvn.adv.awakened.d",
+      "fallback": "Die, and find that death will not have you.",
+      "color": "#E8E1CF"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": true
+  },
+  "criteria": {
+    "granted": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

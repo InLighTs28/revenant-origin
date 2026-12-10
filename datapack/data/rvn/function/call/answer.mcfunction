@@ -21,3 +21,5 @@ scoreboard players set @s rvn.call 0
 scoreboard players set @s rvn.callt 0
 kill @e[type=minecraft:marker,tag=rvn.circle]
 execute at @s run function rvn:bound/here
+scoreboard players set @s rvn.cinek 3
+scoreboard players set @s rvn.cine 0

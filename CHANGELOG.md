@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.1.0-alpha.15 · Refused
+
+- **You start mortal.** The origin screen offers *Mortal*: an ordinary life, with no powers. The Revenant can no longer be chosen there. The first killing blow does not kill: a short cinematic plays (*Your heart stops… but something will not let you go*), then you become the Revenant and wake up in the Ashen Reach. There is only one per world: if the place is taken, the mortal really dies.
+- **Cinematics.** Every arrival in the Reach (awakening, being undone, the Breach) is now a respawn animation. You appear high above the forecourt, blinded, while it is built. Then you are set down on the plaza as the camera turns slowly toward the spire, with souls and a title. Answering a call plays a short *Summoned* burst. You are frozen and protected while a cinematic plays.
+- **Safe arrival.** No more spawning inside the ground. Anywhere in the Reach, someone stuck in rock is pushed back to the surface.
+- **The Tide aura** now deals soul damage (`rvn:soul_tide`, 2 per second) that ignores armour and invulnerability frames.
+- **Whispers.** The first time something matters (the Reach, the Shade, fading, the first souls, the sun, the dark, Dominion 2), one italic line points the way, once, and never again.
+- **The Soul Shore** search now runs two passes (from far, then from close) with a 128-block baseline.
+- `tools/test/verify.py` checks JSON, function calls, macros, objectives, references, powers, resources and text fallbacks, and simulates the triangulation and the possession table.
+
 ## 0.1.0-alpha.14 · The Forecourt
 
 - **The Reach unmakes the living.** Any creature that is not undead loses 3 HP per second there, crumbling into ash and soul.

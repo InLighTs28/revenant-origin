@@ -1,0 +1,33 @@
+{
+  "type": "apoli:multiple",
+  "name": {
+    "translate": "rvn.power.mortal.name",
+    "fallback": "§fOnly Human"
+  },
+  "description": {
+    "translate": "rvn.power.mortal.desc",
+    "fallback": "You live, you bleed, you will die. Most souls go quietly when they do.",
+    "color": "#B8B2A6"
+  },
+  "fate": {
+    "type": "apoli:prevent_death",
+    "condition": {
+      "type": "apoli:scoreboard",
+      "objective": "rvn.fate",
+      "comparison": "<",
+      "compare_to": 1
+    },
+    "entity_action": {
+      "type": "apoli:execute_command",
+      "command": "function rvn:awaken/start"
+    }
+  },
+  "tick": {
+    "type": "apoli:action_over_time",
+    "interval": 1,
+    "entity_action": {
+      "type": "apoli:execute_command",
+      "command": "function rvn:awaken/mortal_tick"
+    }
+  }
+}

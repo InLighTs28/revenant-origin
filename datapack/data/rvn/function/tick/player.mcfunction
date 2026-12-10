@@ -64,6 +64,13 @@ execute if score #nt rvn.tmp matches 0 if dimension minecraft:the_nether run fun
 execute unless dimension minecraft:overworld unless dimension minecraft:the_end store result storage rvn:tmp nt.id int 1 run scoreboard players get @s rvn.id
 execute unless dimension minecraft:overworld unless dimension minecraft:the_end run function rvn:npc/if_nether with storage rvn:tmp nt
 execute if score @s rvn.npcf matches 1.. run scoreboard players remove @s rvn.npcf 1
+execute if score @s rvn.cinek matches 1.. run function rvn:cine/tick
+execute if score @s rvn.cinek matches 0 if entity @s[tag=rvn.frozen] run function rvn:cine/unfreeze
+execute store result score #h rvn.tmp run time query gametime
+scoreboard players set #h20 rvn.tmp 20
+scoreboard players operation #h rvn.tmp %= #h20 rvn.tmp
+execute if score #h rvn.tmp matches 0 if score @s rvn.cinek matches 0 run function rvn:hint/tick
+execute if score #h rvn.tmp matches 0 if score @s rvn.cinek matches 0 if dimension rvn:ashen_reach unless block ~ ~ ~ #rvn:passable unless block ~ ~1 ~ #rvn:passable run function rvn:reach/unstuck
 execute if score @s rvn.cd1 matches 1.. run scoreboard players remove @s rvn.cd1 1
 execute if score @s rvn.cd2 matches 1.. run scoreboard players remove @s rvn.cd2 1
 execute if score @s rvn.cd3 matches 1.. run scoreboard players remove @s rvn.cd3 1

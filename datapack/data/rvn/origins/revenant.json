@@ -102,5 +102,6 @@
       "translate": "rvn.gui.impact",
       "fallback": "Dominion"
     }
-  }
+  },
+  "unchoosable": true
 }

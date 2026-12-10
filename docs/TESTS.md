@@ -107,3 +107,11 @@ Raccourcis du menu :
 - [ ] La nuit, passe devant une torche : le filtre ne clignote plus. Il s'éteint 3 s après être revenu en pleine lumière.
 - [ ] Possession d'un zombie, puis d'un golem de fer : l'actionbar affiche chances et durée, plus faibles pour le golem. Plus de chute lente en possédant.
 - [ ] Figura : ton skin se lit nettement, teinté de bleu pâle.
+
+## 11. Éveil, cinématiques, arrivée sûre, Marée
+
+- [ ] `[Become Mortal]` (debug), puis meurs (lave, chute, zombie) : le cœur s'arrête, l'écran s'éteint, puis tu te réveilles dans les Confins avec le titre « REVENANT », et ton nom d'esprit s'affiche après.
+- [ ] `[Replay arrival]` : tu apparais aveuglé, puis tu es posé sur le parvis pendant que la caméra tourne vers la flèche. Tu n'arrives jamais dans le sol.
+- [ ] Dans un nouveau monde, l'écran des origines propose « Mortel » et plus « Revenant ».
+- [ ] Marée (3 charges) au milieu de plusieurs zombies : ils prennent des dégâts toutes les secondes, même juste après un coup d'épée.
+- [ ] Les murmures (« ✦ ») apparaissent une seule fois chacun.

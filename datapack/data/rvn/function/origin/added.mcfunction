@@ -8,5 +8,6 @@ execute unless score @s rvn.anchor matches 0.. run scoreboard players set @s rvn
 advancement grant @s only rvn:revenant/root
 function rvn:call/forge_apply
 function rvn:bound/id
+scoreboard players add @s rvn.cinek 0
 scoreboard players add @s rvn.asc 0
 function rvn:ascend/apply

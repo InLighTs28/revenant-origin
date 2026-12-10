@@ -1,17 +1,3 @@
-# rvn:origin/welcome — message d'accueil et nom d'esprit.
-tellraw @s ["",{"text":"\n☠ ","color":"dark_gray"},{"translate":"rvn.msg.welcome1","fallback":"The grey had no feast hall. You refused to fade.","color":"gray","italic":true}]
-tellraw @s [{"translate":"rvn.msg.welcome2","fallback":"Your living name is ash. The dead will call you:","color":"gray"}]
-execute if score @s rvn.name matches 0 run tellraw @s [{"text":"  Vael-Kor","color":"dark_aqua","bold":true}]
-execute if score @s rvn.name matches 1 run tellraw @s [{"text":"  Ommrath","color":"dark_aqua","bold":true}]
-execute if score @s rvn.name matches 2 run tellraw @s [{"text":"  Sadruun","color":"dark_aqua","bold":true}]
-execute if score @s rvn.name matches 3 run tellraw @s [{"text":"  Kethis-Vahl","color":"dark_aqua","bold":true}]
-execute if score @s rvn.name matches 4 run tellraw @s [{"text":"  Morvane","color":"dark_aqua","bold":true}]
-execute if score @s rvn.name matches 5 run tellraw @s [{"text":"  Ulgrath","color":"dark_aqua","bold":true}]
-execute if score @s rvn.name matches 6 run tellraw @s [{"text":"  Tzerak","color":"dark_aqua","bold":true}]
-execute if score @s rvn.name matches 7 run tellraw @s [{"text":"  Nhal-Dur","color":"dark_aqua","bold":true}]
-execute if score @s rvn.name matches 8 run tellraw @s [{"text":"  Vorrask","color":"dark_aqua","bold":true}]
-execute if score @s rvn.name matches 9 run tellraw @s [{"text":"  Ishkaal","color":"dark_aqua","bold":true}]
-execute if score @s rvn.name matches 10 run tellraw @s [{"text":"  Drevun","color":"dark_aqua","bold":true}]
-execute if score @s rvn.name matches 11 run tellraw @s [{"text":"  Zahrim","color":"dark_aqua","bold":true}]
-tellraw @s [{"translate":"rvn.msg.welcome3","fallback":"Put on the husk of iron, or fade. Sneak + secondary power: cross the veil.","color":"dark_gray"}]
-playsound minecraft:ambient.soul_sand_valley.mood player @s ~ ~ ~ 1 0.6
+# rvn:origin/welcome — pendant l'éveil, l'accueil est dit à la fin de la cinématique (rvn:awaken/done).
+execute if entity @s[tag=rvn.awakening] run return 0
+function rvn:origin/welcome_now

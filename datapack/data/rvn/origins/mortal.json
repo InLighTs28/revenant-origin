@@ -1,0 +1,20 @@
+{
+  "name": {
+    "translate": "rvn.origin.mortal",
+    "fallback": "Mortal",
+    "color": "#D8D2C4"
+  },
+  "description": {
+    "translate": "rvn.origin.mortal.d",
+    "fallback": "An ordinary life, in an ordinary body. Nothing special about you.\n\nNot yet.",
+    "color": "#B8B2A6"
+  },
+  "icon": {
+    "id": "minecraft:candle"
+  },
+  "order": 199,
+  "impact": 0,
+  "powers": [
+    "rvn:mortal_fate"
+  ]
+}

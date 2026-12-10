@@ -9,7 +9,7 @@ execute store result score #t rvn.tmp run time query gametime
 scoreboard players operation #t rvn.tmp %= #20 rvn.tmp
 execute unless score #t rvn.tmp matches 0 run return 0
 tag @s add rvn.caster
-execute if score @s rvn.emp matches 5.. as @e[type=#rvn:hostile,distance=..6] run damage @s 1 rvn:soul by @p[tag=rvn.caster]
-execute unless score @s rvn.emp matches 5.. as @e[type=#rvn:hostile,distance=..4] run damage @s 1 rvn:soul by @p[tag=rvn.caster]
+execute if score @s rvn.emp matches 5.. as @e[type=#rvn:hostile,distance=..6] run damage @s 2 rvn:soul_tide by @p[tag=rvn.caster]
+execute unless score @s rvn.emp matches 5.. as @e[type=#rvn:hostile,distance=..4] run damage @s 2 rvn:soul_tide by @p[tag=rvn.caster]
 tag @s remove rvn.caster
 particle minecraft:sculk_soul ~ ~0.2 ~ 2 0.1 2 0.01 12

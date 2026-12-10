@@ -15,3 +15,5 @@ scoreboard players set @s rvn.npcf 1200
 scoreboard players set @s rvn.call 0
 scoreboard players set @s rvn.callt 0
 advancement grant @s only rvn:revenant/called
+scoreboard players set @s rvn.cinek 3
+scoreboard players set @s rvn.cine 0

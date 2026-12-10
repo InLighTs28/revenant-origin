@@ -59,6 +59,9 @@ scoreboard objectives add rvn.dimc dummy
 scoreboard objectives add rvn.npct dummy
 scoreboard objectives add rvn.npck dummy
 scoreboard objectives add rvn.npcf dummy
+scoreboard objectives add rvn.cine dummy
+scoreboard objectives add rvn.cinek dummy
+scoreboard objectives add rvn.fate dummy
 scoreboard objectives add rvn.cd1 dummy
 scoreboard objectives add rvn.cm1 dummy
 scoreboard objectives add rvn.cd2 dummy

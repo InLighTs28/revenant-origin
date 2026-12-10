@@ -1,20 +1,17 @@
 {
   "values": [
-    "#minecraft:air",
-    "minecraft:short_grass",
-    "minecraft:tall_grass",
-    "minecraft:fern",
-    "minecraft:large_fern",
-    "minecraft:dead_bush",
-    "minecraft:snow",
-    "minecraft:vine",
-    "minecraft:glow_lichen",
+    "#minecraft:replaceable",
+    "#minecraft:wall_post_override",
+    "minecraft:soul_lantern",
+    "minecraft:lantern",
+    "minecraft:soul_campfire",
     "minecraft:light",
-    "minecraft:hanging_roots",
-    "minecraft:crimson_roots",
-    "minecraft:warped_roots",
-    "minecraft:nether_sprouts",
-    "minecraft:water",
-    "#minecraft:small_flowers"
+    "#minecraft:slabs",
+    "#minecraft:stairs",
+    "#minecraft:walls",
+    "#minecraft:fences",
+    "minecraft:chain",
+    "#minecraft:trapdoors",
+    "#minecraft:doors"
   ]
 }
