@@ -13,6 +13,10 @@ The first playable draft of the Revenant. Nothing is balanced yet, nothing has b
 - Grave Smash, Shell of Sighs, Grasp of the Dead, Ashen Judgment, Veil Crossing, Usurpation.
 - English and French texts.
 
+## 0.1.0-alpha.4
+- HUD repainted in high definition (4 texture pixels per interface pixel), much closer to the reference: chrome-silver emblem with horns and claws, double blade with slanted ends, glossy blue and violet bars with a light streak, serif numerals.
+- Fix: bars no longer use an expression in region_width (Apoli only accepts a fixed integer there, which would have broken the whole HUD). The full bar is drawn, then an empty strip covers the missing part.
+
 ## 0.1.0-alpha.3
 - Custom HUD (apoli:overlay, no mod): spiked Dominion emblem with roman numeral (turns spectral as a Shade), Anchor and Souls bars in a blade frame, Vessel plates, carried-soul counter, Dark Tide charges, four cooldown slots.
 - All default Apoli resource bars hidden.
