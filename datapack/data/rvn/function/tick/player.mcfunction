@@ -32,10 +32,11 @@ execute if entity @s[tag=rvn.melded] if score @s rvn.meld matches ..0 run functi
 execute if entity @s[tag=rvn.melded] if score @s rvn.meld matches 1.. run particle minecraft:smoke ~ ~0.2 ~ 0.2 0.1 0.2 0.0 1 normal @a[distance=0.1..]
 execute if score @s rvn.reform matches 1.. run scoreboard players remove @s rvn.reform 1
 execute if score @s rvn.reform matches 1 run title @s actionbar {"translate":"rvn.msg.reformed","fallback":"Your form holds again. The Breach will open.","color":"dark_aqua"}
+function rvn:bound/check
 execute store result score #g rvn.tmp run time query gametime
 scoreboard players set #40 rvn.tmp 40
 scoreboard players operation #g rvn.tmp %= #40 rvn.tmp
-execute if score #g rvn.tmp matches 0 unless dimension rvn:ashen_reach if entity @s[nbt={OnGround:1b}] run function rvn:breach/snap_id
+execute if score #g rvn.tmp matches 0 unless dimension rvn:ashen_reach unless block ~ ~ ~ #minecraft:portals if entity @s[nbt={OnGround:1b}] run function rvn:breach/snap_id
 execute if score #g rvn.tmp matches 0 run attribute @s minecraft:generic.scale modifier add rvn:revenant 0 add_value
 execute store result score #c rvn.tmp run time query gametime
 scoreboard players set #20 rvn.tmp 20
@@ -47,6 +48,17 @@ execute if score @s rvn.callt matches 1 run function rvn:call/close
 execute if score @s rvn.forft matches 1.. run scoreboard players remove @s rvn.forft 1
 execute if score @s rvn.forft matches 1 run tag @a remove rvn.forfeit
 tag @s add rvn.is_rvn
+execute store result score #nt rvn.tmp run time query gametime
+scoreboard players set #n20 rvn.tmp 20
+scoreboard players operation #nt rvn.tmp %= #n20 rvn.tmp
+execute if score #nt rvn.tmp matches 0 if dimension minecraft:the_nether run function rvn:nether/tick
+execute store result score #nt rvn.tmp run time query gametime
+scoreboard players set #n20 rvn.tmp 200
+scoreboard players operation #nt rvn.tmp %= #n20 rvn.tmp
+execute if score #nt rvn.tmp matches 0 if dimension minecraft:the_nether run function rvn:nether/slow_tick
+execute unless dimension minecraft:overworld unless dimension minecraft:the_end store result storage rvn:tmp nt.id int 1 run scoreboard players get @s rvn.id
+execute unless dimension minecraft:overworld unless dimension minecraft:the_end run function rvn:npc/if_nether with storage rvn:tmp nt
+execute if score @s rvn.npcf matches 1.. run scoreboard players remove @s rvn.npcf 1
 execute if score @s rvn.cd1 matches 1.. run scoreboard players remove @s rvn.cd1 1
 execute if score @s rvn.cd2 matches 1.. run scoreboard players remove @s rvn.cd2 1
 execute if score @s rvn.cd3 matches 1.. run scoreboard players remove @s rvn.cd3 1

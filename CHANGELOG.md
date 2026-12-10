@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.1.0-alpha.12 · Bound
+
+- **Bound to one world.** A Revenant is bound to one world (the Overworld at first). No portal will take it: one that tries is thrown back to its last safe ground. The Breach only returns it to the world it is bound to. Answering a call binds it to the caller's world.
+- **The Soul Shore.** From the Ashen Reach, the Breach can also descend alone into the Nether, always into a Soul Sand Valley (found with `locate biome` and triangulation). It is then bound to the Nether.
+- **In the Nether** it gains Strength and Resistance on soul sand and soul soil. Outside the Valleys it suffers Weakness and loses one carried soul every 10 s. Its shadows lose 2 HP every 10 s there.
+- **Lesser calls.** While bound to the Nether, every 3 to 6 minutes a hedge witch or a piglin shaman calls it by a false name. Answering drops it in the Overworld, facing the caller, whose life is owed for one minute (10 souls).
+- **Scrolls of the Calling.** The rite is written on five scrolls hidden in structure chests, mostly in the Nether: fortress, bastions, ruined portals, stronghold library, End city, ancient city, mansion, desert pyramid. They are added through NeoForge global loot modifiers, so no vanilla table is overwritten. The soul fire only answers someone who has gathered scrolls I to III. A new advancement tab, *The Calling*, tracks the scrolls.
+- Debug: a *Worlds* row with Bind Overworld/Nether/End, Soul Shore, Witch call and the 5 scrolls.
+
 ## 0.1.0-alpha.11 · Someone Said My Name
 
 - **The Calling.** The living can summon the Revenant, with vanilla items and no operator rights. They light a soul campfire, write a name on paper (or a name tag) at an anvil, and throw it into the fire, which costs them 3 hearts.

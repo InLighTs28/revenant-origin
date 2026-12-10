@@ -29,6 +29,7 @@ def _named(n):
 
 
 scan = ["    # rvn:call/item — en tant qu'un objet posé dans un feu de camp des âmes. Quel nom porte-t-il ?",
+        "    execute if data entity @s Item.components.\"minecraft:custom_data\".rvn_scroll run return 0",
         "    scoreboard players set #cn rvn.tmp -2",
         "    execute if data entity @s Item.components.\"minecraft:custom_name\" run scoreboard players set #cn rvn.tmp -1"]
 scan += [f"    execute if entity @s[nbt={_named(n)}] run scoreboard players set #cn rvn.tmp {i}" for i, n in enumerate(NAMES)]
@@ -38,6 +39,8 @@ scan += ["    # pas de nom du tout : ce n'est qu'un papier qui brûle",
          "    tag @a remove rvn.caller_new",
          "    tag @p[distance=..8,tag=!rvn.is_rvn] add rvn.caller_new",
          "    execute unless entity @a[tag=rvn.caller_new] run return 0",
+         "    execute unless entity @p[tag=rvn.caller_new,advancements={rvn:calling/s1=true,rvn:calling/s2=true,rvn:calling/s3=true}] run tellraw @p[tag=rvn.caller_new] {\"translate\":\"rvn.call.unread\",\"color\":\"dark_gray\",\"italic\":true}",
+         "    execute unless entity @p[tag=rvn.caller_new,advancements={rvn:calling/s1=true,rvn:calling/s2=true,rvn:calling/s3=true}] run return run tag @a remove rvn.caller_new",
          "    function rvn:call/open",
          "    kill @s"]
 wfn("call/item", "\n".join(scan))
@@ -87,6 +90,7 @@ wfn("call/answer", """
     execute if score @s rvn.menu matches 72 run return run scoreboard players set @s rvn.menu 0
     scoreboard players set @s rvn.menu 0
     execute unless score @s rvn.call matches 1.. run return run tellraw @s {"translate":"rvn.call.gone","fallback":"The call has faded.","color":"dark_gray"}
+    execute if score @s rvn.call matches 3 run return run function rvn:npc/answer
     execute unless entity @e[type=minecraft:marker,tag=rvn.circle] run return run function rvn:call/close
     # on garde « là où j'étais » si l'on part du monde
     execute unless dimension rvn:ashen_reach store result storage rvn:tmp id.id int 1 run scoreboard players get @s rvn.id
@@ -181,13 +185,13 @@ for i, n in enumerate(NAMES):
     shown = "".join(c if (j % 2 == 0 or c == "-") else "§k" + c + "§r§3" for j, c in enumerate(n))
     mur.append(f'    execute if score @s rvn.name matches {i} run tellraw @a[tag=!rvn.is_rvn] '
                f'[{{"translate":"rvn.call.whisper","fallback":"A voice beyond the veil promises power to whoever calls its name: %s","color":"dark_gray","italic":true,"with":[{{"text":"§3{shown}","italic":false}}]}}]')
-    mur.append(f'    execute if score @s rvn.name matches {i} run tellraw @a[tag=!rvn.is_rvn] {{"translate":"rvn.call.how","fallback":"(Write it on paper at an anvil, and give it to a soul campfire.)","color":"dark_gray"}}')
+    mur.append(f'    execute if score @s rvn.name matches {i} run tellraw @a[tag=!rvn.is_rvn] {{"translate":"rvn.call.how","fallback":"(The Scrolls of the Calling tell how.)","color":"dark_gray"}}')
 mur.append('    tellraw @s {"translate":"rvn.call.whispered","fallback":"Your whisper slips into the world of the living.","color":"#6FECDE","italic":true}')
 wfn("call/whisper", "\n".join(mur))
 L("rvn.call.whisper", "A voice beyond the veil promises power to whoever calls its name: %s",
   "Une voix d'au-delà du voile promet la puissance à qui prononcera son nom : %s")
-L("rvn.call.how", "(Write it on paper at an anvil, and give it to a soul campfire.)",
-  "(Écris-le sur du papier à l'enclume, et donne-le à un feu de camp des âmes.)")
+L("rvn.call.how", "(The Scrolls of the Calling tell how.)",
+  "(Les parchemins de l'Appel disent comment.)")
 L("rvn.call.whispered", "Your whisper slips into the world of the living.", "Ton murmure se glisse dans le monde des vivants.")
 
 hook("load", "\n".join(["scoreboard objectives add rvn.call dummy", "scoreboard objectives add rvn.callt dummy",

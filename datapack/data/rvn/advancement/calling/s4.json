@@ -1,0 +1,36 @@
+{
+  "parent": "rvn:calling/s3",
+  "display": {
+    "icon": {
+      "id": "minecraft:paper"
+    },
+    "title": {
+      "translate": "rvn.adv.scroll4.t",
+      "fallback": "IV · Of the True and the False"
+    },
+    "description": {
+      "translate": "rvn.adv.scroll4.d",
+      "fallback": "Speak it rightly, and it must keep its word. Speak it wrongly, and nothing binds it to you.",
+      "color": "#E8E1CF"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "s": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:paper",
+            "predicates": {
+              "minecraft:custom_data": "{rvn_scroll:4}"
+            }
+          }
+        ]
+      }
+    }
+  }
+}

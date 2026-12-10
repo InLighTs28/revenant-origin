@@ -1,0 +1,97 @@
+{
+  "display": {
+    "icon": {
+      "id": "minecraft:paper"
+    },
+    "title": {
+      "translate": "rvn.adv.calling.t",
+      "fallback": "The Calling"
+    },
+    "description": {
+      "translate": "rvn.adv.calling.d",
+      "fallback": "Find the scrolls that teach how to call a Revenant.",
+      "color": "#E8E1CF"
+    },
+    "background": "minecraft:textures/block/soul_soil.png",
+    "frame": "task",
+    "show_toast": false,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "s1": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:paper",
+            "predicates": {
+              "minecraft:custom_data": "{rvn_scroll:1}"
+            }
+          }
+        ]
+      }
+    },
+    "s2": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:paper",
+            "predicates": {
+              "minecraft:custom_data": "{rvn_scroll:2}"
+            }
+          }
+        ]
+      }
+    },
+    "s3": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:paper",
+            "predicates": {
+              "minecraft:custom_data": "{rvn_scroll:3}"
+            }
+          }
+        ]
+      }
+    },
+    "s4": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:paper",
+            "predicates": {
+              "minecraft:custom_data": "{rvn_scroll:4}"
+            }
+          }
+        ]
+      }
+    },
+    "s5": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:paper",
+            "predicates": {
+              "minecraft:custom_data": "{rvn_scroll:5}"
+            }
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "s1",
+      "s2",
+      "s3",
+      "s4",
+      "s5"
+    ]
+  ]
+}

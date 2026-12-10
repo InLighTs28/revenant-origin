@@ -1,0 +1,36 @@
+{
+  "parent": "rvn:calling/s2",
+  "display": {
+    "icon": {
+      "id": "minecraft:paper"
+    },
+    "title": {
+      "translate": "rvn.adv.scroll3.t",
+      "fallback": "III · Of the Price"
+    },
+    "description": {
+      "translate": "rvn.adv.scroll3.d",
+      "fallback": "Give the written name to the blue fire. The fire drinks from the one who calls.",
+      "color": "#E8E1CF"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "s": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:paper",
+            "predicates": {
+              "minecraft:custom_data": "{rvn_scroll:3}"
+            }
+          }
+        ]
+      }
+    }
+  }
+}

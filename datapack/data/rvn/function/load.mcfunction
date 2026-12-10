@@ -54,6 +54,10 @@ scoreboard objectives add rvn.call dummy
 scoreboard objectives add rvn.callt dummy
 scoreboard objectives add rvn.forft dummy
 scoreboard objectives add rvn.forge dummy
+scoreboard objectives add rvn.dimc dummy
+scoreboard objectives add rvn.npct dummy
+scoreboard objectives add rvn.npck dummy
+scoreboard objectives add rvn.npcf dummy
 scoreboard objectives add rvn.cd1 dummy
 scoreboard objectives add rvn.cm1 dummy
 scoreboard objectives add rvn.cd2 dummy

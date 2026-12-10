@@ -1,0 +1,36 @@
+{
+  "parent": "rvn:calling/s4",
+  "display": {
+    "icon": {
+      "id": "minecraft:paper"
+    },
+    "title": {
+      "translate": "rvn.adv.scroll5.t",
+      "fallback": "V · Of the Whisper"
+    },
+    "description": {
+      "translate": "rvn.adv.scroll5.d",
+      "fallback": "It whispers its own name to the living, but only ever by halves. Listen.",
+      "color": "#E8E1CF"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "s": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:paper",
+            "predicates": {
+              "minecraft:custom_data": "{rvn_scroll:5}"
+            }
+          }
+        ]
+      }
+    }
+  }
+}

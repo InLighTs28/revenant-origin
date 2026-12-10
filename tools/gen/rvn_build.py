@@ -1363,6 +1363,7 @@ exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "rvn_extra.py
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "rvn_shroud.py"), encoding="utf-8").read())
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "rvn_spirit.py"), encoding="utf-8").read())
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "rvn_calling.py"), encoding="utf-8").read())
+exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "rvn_bound.py"), encoding="utf-8").read())
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "rvn_hud.py"), encoding="utf-8").read())
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "rvn_ascend.py"), encoding="utf-8").read())
 

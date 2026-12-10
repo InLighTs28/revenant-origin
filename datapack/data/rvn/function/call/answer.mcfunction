@@ -3,6 +3,7 @@ execute if score @s rvn.menu matches 72 run function rvn:call/close
 execute if score @s rvn.menu matches 72 run return run scoreboard players set @s rvn.menu 0
 scoreboard players set @s rvn.menu 0
 execute unless score @s rvn.call matches 1.. run return run tellraw @s {"translate":"rvn.call.gone","fallback":"The call has faded.","color":"dark_gray"}
+execute if score @s rvn.call matches 3 run return run function rvn:npc/answer
 execute unless entity @e[type=minecraft:marker,tag=rvn.circle] run return run function rvn:call/close
 # on garde « là où j'étais » si l'on part du monde
 execute unless dimension rvn:ashen_reach store result storage rvn:tmp id.id int 1 run scoreboard players get @s rvn.id
@@ -19,3 +20,4 @@ advancement grant @s only rvn:revenant/called
 scoreboard players set @s rvn.call 0
 scoreboard players set @s rvn.callt 0
 kill @e[type=minecraft:marker,tag=rvn.circle]
+execute at @s run function rvn:bound/here

@@ -209,6 +209,13 @@ hook("debug", "\n".join([
           ("[Call by false name]", "[Appel au faux nom]", "function rvn:debug/call {k:2}", "dark_red"),
           ("[Paper with my true name]", "[Papier à mon vrai nom]", "function rvn:debug/true_name", "white"),
           ("[Whisper]", "[Murmurer]", "function rvn:call/whisper", "gray")]),
+    _row("rbound", "Worlds", "Mondes",
+         [("[Bind Overworld]", "[Lier à l'Overworld]", "function rvn:bound/set_o", "green"),
+          ("[Bind Nether]", "[Lier au Nether]", "function rvn:bound/set_n", "red"),
+          ("[Bind End]", "[Lier à l'End]", "function rvn:bound/set_e", "light_purple"),
+          ("[Soul Shore]", "[Rivage des âmes]", "function rvn:nether/descend", "red"),
+          ("[Witch call]", "[Appel de sorcière]", "function rvn:npc/ring", "dark_red"),
+          ("[5 scrolls]", "[5 parchemins]", "function rvn:debug/scrolls", "white")]),
     _row("rmax", "Max", "Max",
          [("[EVERYTHING AT MAX]", "[TOUT AU MAX]", "function rvn:debug/max", "gold")]),
 ]))

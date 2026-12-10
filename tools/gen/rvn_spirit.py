@@ -69,10 +69,11 @@ hook("tick/player", "\n".join([
     "execute if score @s rvn.reform matches 1.. run scoreboard players remove @s rvn.reform 1",
     "execute if score @s rvn.reform matches 1 run title @s actionbar {\"translate\":\"rvn.msg.reformed\",\"fallback\":\"Your form holds again. The Breach will open.\",\"color\":\"dark_aqua\"}",
     # instantané du dernier sol sûr, toutes les 2 s, hors des Confins
+    "function rvn:bound/check",
     "execute store result score #g rvn.tmp run time query gametime",
     "scoreboard players set #40 rvn.tmp 40",
     "scoreboard players operation #g rvn.tmp %= #40 rvn.tmp",
-    "execute if score #g rvn.tmp matches 0 unless dimension rvn:ashen_reach if entity @s[nbt={OnGround:1b}] run function rvn:breach/snap_id",
+    "execute if score #g rvn.tmp matches 0 unless dimension rvn:ashen_reach unless block ~ ~ ~ #minecraft:portals if entity @s[nbt={OnGround:1b}] run function rvn:breach/snap_id",
     # marque neutre (échelle +0) que le client voit : l'avatar Figura ne s'allume que sur un Revenant
     "execute if score #g rvn.tmp matches 0 run attribute @s minecraft:generic.scale modifier add rvn:revenant 0 add_value",
 ]))

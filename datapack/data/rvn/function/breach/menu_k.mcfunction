@@ -1,0 +1,4 @@
+tellraw @s ["\n",{"translate":"rvn.breach.title","fallback":"THE BREACH · where do you return?","color":"#6FECDE","bold":true}]
+$tellraw @s {"translate":"rvn.breach.bound","fallback":"You are bound to %s. Only a call can carry you elsewhere.","color":"gray","with":[{"translate":"rvn.world.$(k)","color":"white"}]}
+$tellraw @s [{"translate":"rvn.breach.ret_$(k)","color":"dark_aqua","clickEvent":{"action":"run_command","value":"/trigger rvn.menu set 61"},"hoverEvent":{"action":"show_text","contents":{"translate":"rvn.breach.ret_h"}}},"   ",{"translate":"rvn.breach.shore","fallback":"[Descend to the Soul Shore]","color":"red","clickEvent":{"action":"run_command","value":"/trigger rvn.menu set 63"},"hoverEvent":{"action":"show_text","contents":{"translate":"rvn.breach.shore_h"}}}]
+playsound minecraft:block.respawn_anchor.ambient player @s ~ ~ ~ 1 0.6

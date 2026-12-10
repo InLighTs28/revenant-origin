@@ -1,0 +1,19 @@
+{
+  "replace": false,
+  "entries": [
+    "rvn:scroll_1_nether_bridge",
+    "rvn:scroll_1_bastion_other",
+    "rvn:scroll_1_ruined_portal",
+    "rvn:scroll_2_bastion_treasure",
+    "rvn:scroll_2_bastion_bridge",
+    "rvn:scroll_2_stronghold_library",
+    "rvn:scroll_3_nether_bridge",
+    "rvn:scroll_3_bastion_hoglin_stable",
+    "rvn:scroll_3_desert_pyramid",
+    "rvn:scroll_4_end_city_treasure",
+    "rvn:scroll_4_bastion_treasure",
+    "rvn:scroll_5_ancient_city",
+    "rvn:scroll_5_bastion_other",
+    "rvn:scroll_5_woodland_mansion"
+  ]
+}

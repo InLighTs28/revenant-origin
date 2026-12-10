@@ -77,3 +77,15 @@ Raccourcis du menu :
 - [ ] Un papier renommé avec un faux nom : ton ami brille et s'affaiblit. Si tu le tues dans la minute : +25 âmes, et +1 dégât (Trempe d'âme, 5 au plus).
 - [ ] À l'Autel, [Murmurer ton nom] : ton ami voit une lettre sur deux de ton nom.
 - [ ] Seul : `[Appel au vrai nom]` et `[Appel au faux nom]` simulent un cercle à 5 blocs devant toi.
+
+## 8. Prison des mondes, rivage des âmes, parchemins
+
+- [ ] Entre dans un portail du Nether : tu es recraché à ton dernier sol sûr, avec le message « Le portail ne veut pas de toi ».
+- [ ] La Brèche, dans les Confins, propose [Revenir dans l'Overworld] et [Descendre au rivage des âmes].
+- [ ] [Rivage des âmes] : tu arrives dans une Vallée des âmes. Vérifie avec F3 que le biome est soul_sand_valley.
+- [ ] Ensuite, la Brèche propose [Revenir dans le Nether].
+- [ ] Sur le sable des âmes : Force et Résistance. Hors des Vallées : Faiblesse, et une âme portée en moins toutes les 10 s.
+- [ ] `[Appel de sorcière]` puis [Répondre] : tu arrives dans l'Overworld, face à une sorcière qui brille. La tuer dans la minute rapporte 10 âmes.
+- [ ] `[5 parchemins]` : l'onglet de progrès « L'Appel » se remplit.
+- [ ] Un ami sans les parchemins I à III : son papier dans le feu ne fait que « Le feu bleu ne te connaît pas ».
+- [ ] Ouvre un coffre de forteresse du Nether ou de bastion (une nouvelle partie de la structure) : un parchemin peut y être.

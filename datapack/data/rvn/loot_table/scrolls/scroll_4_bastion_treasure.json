@@ -1,0 +1,37 @@
+{
+  "type": "minecraft:chest",
+  "pools": [
+    {
+      "rolls": 1,
+      "conditions": [
+        {
+          "condition": "minecraft:random_chance",
+          "chance": 0.15
+        }
+      ],
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:paper",
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:custom_name": "{\"translate\": \"rvn.scroll.4\", \"fallback\": \"IV · Of the True and the False\", \"color\": \"#6FECDE\", \"italic\": false}",
+                "minecraft:lore": [
+                  "{\"translate\": \"rvn.scroll.4.0\", \"fallback\": \"Speak it rightly, and it must keep its word.\", \"color\": \"gray\", \"italic\": true}",
+                  "{\"translate\": \"rvn.scroll.4.1\", \"fallback\": \"Speak it wrongly, and nothing binds it to you.\", \"color\": \"gray\", \"italic\": true}",
+                  "{\"translate\": \"rvn.scroll.foot\", \"fallback\": \"A Scroll of the Calling\", \"color\": \"dark_aqua\", \"italic\": false}"
+                ],
+                "minecraft:custom_data": "{rvn_scroll:4}",
+                "minecraft:rarity": "uncommon",
+                "minecraft:enchantment_glint_override": true,
+                "minecraft:max_stack_size": 1
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
