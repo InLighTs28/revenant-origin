@@ -6,5 +6,6 @@ function rvn:legion/dismiss
 scoreboard players set @s rvn.jt 0
 scoreboard players set @s rvn.tide 0
 advancement revoke @s from rvn:revenant/root
+attribute @s minecraft:generic.scale modifier remove rvn:revenant
 tag @s remove rvn.is_rvn
 attribute @s minecraft:generic.max_health modifier remove rvn:ascension
