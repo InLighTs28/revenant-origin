@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.0-alpha.8 · Candles of the Dead
+
+- The soul flames now burn **on** the medallion: they rise from the tip of the central spike, from both horns and from the side fangs. Their base is hidden behind the tip, and only their upper part sways. The flames breathe slowly on a 3-second loop, and embers rise from them.
+- An ectoplasm drop swells at the tip of the medallion's tail, then falls.
+
 ## 0.1.0-alpha.7 · The Living Seal
 
 - **The HUD is animated** (no mod: Apoli overlays read the world clock). The frames' halo breathes, a soul current flows through both bars, the soul flames above and below flicker, and the heart at the centre of the medallion beats.

@@ -57,6 +57,11 @@ def frame8(speed=3, off=0):
     return f"(floor(({WT} + {off}) / {speed}) - 8 * floor(({WT} + {off}) / {8 * speed}))"
 
 
+def frameN(n, speed, off=0):
+    """Numéro d'image 0..n-1 qui avance d'une image tous les « speed » ticks."""
+    return f"(floor(({WT} + {off}) / {speed}) - {n} * floor(({WT} + {off}) / {n * speed}))"
+
+
 BREATH = f"(0.55 + 0.45 * sin({WT} * 0.07))"           # le halo des cadres respire (~4,5 s)
 FP = 36                                                 # période du courant d'âme (rvn_hudart.py)
 FLOW = f"(floor({WT} / 2) - {FP} * floor({WT} / {2 * FP}))"
@@ -94,8 +99,8 @@ overlays = [
     aura_of("bar_souls.png", X0 + 36, Y0 + 29, 118, 18, 118, 18),
     ov("bar_souls.png", X0 + 36, Y0 + 29, 118, 18, 118, 18),
     # --- les volutes d'âme, puis le médaillon : ombre cerclée de spectre, translucide quand on est une Ombre ---
-    ov("wisps_up.png", X0 + 12, Y0 - 22, 22, 14, 176, 14, u=f"22 * {frame8(3)}"),
-    ov("wisps_down.png", X0 + 12, Y0 + 52, 22, 14, 176, 14, u=f"22 * {frame8(4, 5)}"),
+    # les flammes d'âme : leur pied est caché sous les pointes du médaillon (calque posé AVANT lui)
+    ov("flames.png", X0 - 10, Y0 - 26, 65, 89, 65 * 12, 89, u=f"65 * {frameN(12, 5)}"),
     aura_of("medallion.png", X0 - 10, Y0 - 10, 65, 65, 130, 65, cond=res("hud_ves", ">=", 1)),
     aura_of("medallion.png", X0 - 10, Y0 - 10, 65, 65, 130, 65, u=65, cond=res("hud_ves", "==", 0)),
     ov("medallion.png", X0 - 10, Y0 - 10, 65, 65, 130, 65, cond=res("hud_ves", ">=", 1)),

@@ -556,3 +556,84 @@ for f, r in enumerate((2, 3, 4, 3, 3, 2, 2, 2)):
             elif dd == r + 1:
                 core.putpixel((f * 9 + x, y), OUT)
 hsave(core, "core.png")
+
+# ================================================================== 8. flammes d'âme attachées au médaillon (alpha.8)
+# Les flammes naissent SUR les pointes : leur pied est caché derrière la pointe (le calque passe sous le
+# médaillon), seul le haut ondule, et l'ondulation grandit avec la hauteur. 12 images, lentes (rvn_hud.py).
+# Sous la queue, une goutte d'ectoplasme se forme, se détache et tombe.
+FLN = 12                                   # images
+FLW, FLH, FLY = MW, MW + 24, 16            # calque : 65 x 89 ; le médaillon commence à y = 16
+_C = MC + MP
+FLAMES = [  # (x, y du bout de la pointe, hauteur, largeur, décalage de phase, penché)
+    (_C, 2, 13, 3, 0.0, 0.0),
+    (_C - 13, 2, 9, 2, 2.1, -0.6),
+    (_C + 13, 2, 9, 2, 4.2, 0.6),
+    (3, _C - 3, 6, 1, 1.0, -0.4),
+    (MW - 4, _C - 3, 6, 1, 3.3, 0.4),
+]
+
+
+def flame(im, bx, by, h, w, ph, lean, f):
+    t = 2 * _m.pi * f / FLN
+    hh = h + 1.3 * _m.sin(t + ph) + 0.7 * _m.sin(2 * t + ph * 1.7)   # la flamme respire, sans à-coups
+    hh = max(3, int(round(hh)))
+    base = by + 2                                  # 2 px sous le bout : le pied se cache dans la pointe
+    for j in range(hh + 2):
+        k = j / hh                                 # 0 au pied, 1 au sommet
+        sway = (1.6 * _m.sin(t * 1.0 + ph - j * 0.45) * k ** 1.3) + lean * j * 0.35
+        half = w * (1 - k) ** 0.7 + (0.6 if k < 0.5 else 0)
+        y = base - j
+        for i in range(-3, 4):
+            x = bx + i
+            dxv = abs(i - sway)
+            if j > hh:
+                continue
+            if dxv <= half:
+                core = dxv <= half * 0.4
+                if k < 0.35:
+                    c = SOULC[4] if core else SOULC[3]
+                elif k < 0.7:
+                    c = SOULC[3] if core else SOULC[2]
+                else:
+                    c = SOULC[2] if core else SOULC[1]
+                a = int(255 * (1 - max(0, k - 0.55) * 1.6)) if k > 0.55 else 255
+                if 0 <= x < FLW and 0 <= y < FLH and a > 30:
+                    im.putpixel((x, y), c[:3] + (a,))
+            elif dxv <= half + 1 and k < 0.8:     # un liseré translucide autour
+                if 0 <= x < FLW and 0 <= y < FLH and not im.getpixel((x, y))[3]:
+                    im.putpixel((x, y), AURA + (70,))
+    # une braise qui se détache du sommet et monte lentement en s'éteignant
+    rise = (f + int(ph * 2)) % FLN
+    ey = base - hh - 1 - rise // 2
+    ex = bx + int(round(1.5 * _m.sin(t + ph + rise * 0.5) + lean * 3))
+    a = int(220 * (1 - rise / FLN))
+    if 0 <= ex < FLW and 0 <= ey < FLH and a > 20:
+        im.putpixel((ex, ey), SOULC[4][:3] + (a,))
+
+
+def drip_frame(im, bx, by, f):
+    """Une goutte qui gonfle au bout de la queue (images 0-6), se détache et tombe en pâlissant (7-11)."""
+    if f < 7:
+        r = f / 6
+        for j in range(1 + int(r * 2)):
+            im.putpixel((bx, by + 1 + j), SOULC[2][:3] + (230,))
+        if f >= 4:
+            im.putpixel((bx - 1, by + 2 + int(r * 2)), SOULC[1][:3] + (200,))
+            im.putpixel((bx, by + 2 + int(r * 2)), SOULC[3][:3] + (240,))
+    else:
+        k = f - 7
+        y = by + 4 + k * k                        # elle accélère en tombant
+        a = 230 - k * 40
+        if y + 1 < FLH:
+            im.putpixel((bx, y), SOULC[3][:3] + (a,))
+            im.putpixel((bx, y + 1), SOULC[2][:3] + (a // 2,))
+
+
+fl = canvas(FLW * FLN, FLH)
+for f in range(FLN):
+    fr_ = canvas(FLW, FLH)
+    for (bx, by, h, w, ph, lean) in FLAMES:
+        flame(fr_, bx, by + FLY, h, w, ph, lean, f)
+    drip_frame(fr_, _C - 2, _C + 31 + FLY, f)
+    fl.alpha_composite(fr_, (FLW * f, 0))
+hsave(fl, "flames.png")
