@@ -1,24 +1,70 @@
 {
   "type": "rvn:ashen",
   "generator": {
-    "type": "minecraft:flat",
-    "settings": {
-      "biome": "rvn:ashen_reach",
-      "lakes": false,
-      "features": false,
-      "structure_overrides": [],
-      "layers": [
+    "type": "minecraft:noise",
+    "settings": "rvn:ashen",
+    "biome_source": {
+      "type": "minecraft:multi_noise",
+      "biomes": [
         {
-          "block": "minecraft:bedrock",
-          "height": 1
+          "biome": "rvn:ashen_reach",
+          "parameters": {
+            "temperature": 0.0,
+            "humidity": 0.0,
+            "continentalness": 0,
+            "erosion": 0,
+            "weirdness": 0,
+            "depth": 0,
+            "offset": 0
+          }
         },
         {
-          "block": "minecraft:deepslate",
-          "height": 28
+          "biome": "rvn:bone_dunes",
+          "parameters": {
+            "temperature": -0.6,
+            "humidity": -0.5,
+            "continentalness": 0,
+            "erosion": 0,
+            "weirdness": 0,
+            "depth": 0,
+            "offset": 0
+          }
         },
         {
-          "block": "minecraft:tuff",
-          "height": 6
+          "biome": "rvn:sculk_hollows",
+          "parameters": {
+            "temperature": -0.6,
+            "humidity": 0.5,
+            "continentalness": 0,
+            "erosion": 0,
+            "weirdness": 0,
+            "depth": 0,
+            "offset": 0
+          }
+        },
+        {
+          "biome": "rvn:basalt_spires",
+          "parameters": {
+            "temperature": 0.6,
+            "humidity": -0.5,
+            "continentalness": 0,
+            "erosion": 0,
+            "weirdness": 0,
+            "depth": 0,
+            "offset": 0
+          }
+        },
+        {
+          "biome": "rvn:soul_marsh",
+          "parameters": {
+            "temperature": 0.6,
+            "humidity": 0.5,
+            "continentalness": 0,
+            "erosion": 0,
+            "weirdness": 0,
+            "depth": 0,
+            "offset": 0
+          }
         }
       ]
     }

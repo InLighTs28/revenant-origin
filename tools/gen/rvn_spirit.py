@@ -175,3 +175,33 @@ wfn("breach/fallback_e", """
     execute in minecraft:the_end run fill 98 49 -2 102 51 2 minecraft:air
     execute in minecraft:the_end run tp @s 100.5 49 0.5 90 0
 """)
+
+# --------------------------------------------------------------------- 4. l'état visible (pour l'avatar compagnon)
+# Des marques neutres (échelle +0) que le client voit : rvn:st_<état>. Posées et retirées seulement
+# quand l'état change (tags rvn.f_<état>), pour ne rien renvoyer au client le reste du temps.
+FIG = [("fade1", "score @s rvn.anchor matches ..999"), ("fade2", "score @s rvn.anchor matches ..399"),
+       ("undone", "score @s rvn.undone matches 1.."), ("reform", "score @s rvn.reform matches 1.."),
+       ("call", "score @s rvn.call matches 1.."), ("sun", "entity @s[tag=rvn.sun]"), ("meld", "entity @s[tag=rvn.melded]")]
+lines = ["    # rvn:fig/state — toutes les 10 ticks : les marques d'état suivent l'état réel."]
+for k, cond in FIG:
+    lines.append(f"    execute if {cond} unless entity @s[tag=rvn.f_{k}] run function rvn:fig/on_{k}")
+    lines.append(f"    execute unless {cond} if entity @s[tag=rvn.f_{k}] run function rvn:fig/off_{k}")
+    wfn(f"fig/on_{k}", f"""
+    tag @s add rvn.f_{k}
+    attribute @s minecraft:generic.scale modifier add rvn:st_{k} 0 add_value
+""")
+    wfn(f"fig/off_{k}", f"""
+    tag @s remove rvn.f_{k}
+    attribute @s minecraft:generic.scale modifier remove rvn:st_{k}
+""")
+wfn("fig/state", "\n".join(lines))
+hook("load", "scoreboard objectives add rvn.undone dummy")
+hook("spirit/expel", "scoreboard players set @s rvn.undone 40")
+hook("tick/player", "\n".join([
+    "execute if score @s rvn.undone matches 1.. run scoreboard players remove @s rvn.undone 1",
+    "execute store result score #fg rvn.tmp run time query gametime",
+    "scoreboard players set #f10 rvn.tmp 10",
+    "scoreboard players operation #fg rvn.tmp %= #f10 rvn.tmp",
+    "execute if score #fg rvn.tmp matches 0 run function rvn:fig/state",
+]))
+hook("origin/lost", "\n".join([f"function rvn:fig/off_{k}" for k, _ in FIG]))

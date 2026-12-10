@@ -16,3 +16,4 @@ title @s subtitle {"translate":"rvn.msg.expel_s","fallback":"Your form unravels 
 playsound minecraft:entity.allay.death player @s ~ ~ ~ 1 0.5
 particle minecraft:sculk_soul ~ ~1 ~ 0.4 0.8 0.4 0.05 40
 advancement grant @s only rvn:revenant/expelled
+scoreboard players set @s rvn.undone 40

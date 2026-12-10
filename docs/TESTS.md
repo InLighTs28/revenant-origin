@@ -89,3 +89,12 @@ Raccourcis du menu :
 - [ ] `[5 parchemins]` : l'onglet de progrès « L'Appel » se remplit.
 - [ ] Un ami sans les parchemins I à III : son papier dans le feu ne fait que « Le feu bleu ne te connaît pas ».
 - [ ] Ouvre un coffre de forteresse du Nether ou de bastion (une nouvelle partie de la structure) : un parchemin peut y être.
+
+## 9. Vue des âmes, relief des Confins, avatar vivant
+
+- [ ] La nuit ou dans une grotte, l'écran vire au gris-bleu froid, avec des bords sombres. F4 coupe et rallume le filtre.
+- [ ] Les créatures à moins de 20 blocs sont cernées de bleu, même derrière un mur. Un ami ne voit pas ce contour.
+- [ ] En pleine lumière, pas de filtre.
+- [ ] Les Confins dans un **nouveau monde** : collines, et des biomes différents (F3 montre rvn:bone_dunes, rvn:soul_marsh...). L'Autel est posé sur une clairière plate.
+- [ ] Figura : ton skin se reconnaît, teinté de bleu et translucide. Sans armure, laisse l'Ancrage baisser : sous 50 %, le corps pâlit et perd des âmes ; sous 20 %, il tremble et part en cendres.
+- [ ] Figura : `[Être défait]` fait s'effondrer le corps en éclats d'âme. La reformation fait converger des flammes bleues vers toi, et un appel en attente fait tourner un cercle de feu bleu à tes pieds.

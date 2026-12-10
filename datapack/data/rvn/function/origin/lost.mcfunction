@@ -7,5 +7,12 @@ scoreboard players set @s rvn.jt 0
 scoreboard players set @s rvn.tide 0
 advancement revoke @s from rvn:revenant/root
 attribute @s minecraft:generic.scale modifier remove rvn:revenant
+function rvn:fig/off_fade1
+function rvn:fig/off_fade2
+function rvn:fig/off_undone
+function rvn:fig/off_reform
+function rvn:fig/off_call
+function rvn:fig/off_sun
+function rvn:fig/off_meld
 tag @s remove rvn.is_rvn
 attribute @s minecraft:generic.max_health modifier remove rvn:ascension

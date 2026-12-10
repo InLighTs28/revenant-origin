@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.0-alpha.13 · Soul Sight
+
+- **Soul Sight.** In the dark, the Revenant sees through its own screen filter (a custom post shader): shadows lifted into cold grey-blue, a little colour kept, darker edges. Living beings within 20 blocks are outlined in soul blue, through walls, and only it sees them. This uses no Night Vision and no Glowing effect, and F4 turns the filter off and on.
+- **The Ashen Reach has relief.** The flat generator is replaced by a very light noise generator: hills around y 34, wide undulations and a few overhangs, with no caves, ores, water or features. There are five biomes: Ash Plains, Bone Dunes, Sculk Hollows, Basalt Spires and Soul Marsh. A clearing is flattened around each Altar before it is built. In an existing world, chunks that were already generated stay flat.
+- **State marks for the companion avatar.** Neutral client-visible marks (scale +0, `rvn:st_*`) report fading, undone, reforming, called, burning and melded. They change only when the state changes.
+
 ## 0.1.0-alpha.12 · Bound
 
 - **Bound to one world.** A Revenant is bound to one world (the Overworld at first). No portal will take it: one that tries is thrown back to its last safe ground. The Breach only returns it to the world it is bound to. Answering a call binds it to the caller's world.

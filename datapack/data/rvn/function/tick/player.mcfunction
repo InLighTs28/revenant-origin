@@ -38,6 +38,11 @@ scoreboard players set #40 rvn.tmp 40
 scoreboard players operation #g rvn.tmp %= #40 rvn.tmp
 execute if score #g rvn.tmp matches 0 unless dimension rvn:ashen_reach unless block ~ ~ ~ #minecraft:portals if entity @s[nbt={OnGround:1b}] run function rvn:breach/snap_id
 execute if score #g rvn.tmp matches 0 run attribute @s minecraft:generic.scale modifier add rvn:revenant 0 add_value
+execute if score @s rvn.undone matches 1.. run scoreboard players remove @s rvn.undone 1
+execute store result score #fg rvn.tmp run time query gametime
+scoreboard players set #f10 rvn.tmp 10
+scoreboard players operation #fg rvn.tmp %= #f10 rvn.tmp
+execute if score #fg rvn.tmp matches 0 run function rvn:fig/state
 execute store result score #c rvn.tmp run time query gametime
 scoreboard players set #20 rvn.tmp 20
 scoreboard players operation #c rvn.tmp %= #20 rvn.tmp

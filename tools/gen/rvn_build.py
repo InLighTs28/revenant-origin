@@ -155,7 +155,7 @@ wjson("data/origins/origin_layers/origin.json", {"replace": False, "origins": [f
 POWERS = [
     "core", "vessel", "anchor", "souls", "undying", "iron_sinks", "dark_tide",
     "smash", "usurp", "arise", "legion", "legion_spawner", "crossing",
-    "altar", "reach", "skill_points", "oaths", "oath_queue", "hud", "spirit",
+    "altar", "reach", "skill_points", "oaths", "oath_queue", "hud", "spirit", "sight",
 ]
 # Ces pouvoirs ne sont PAS dans l'origine : ce sont les nœuds de l'arbre des Voies qui les donnent
 # (skill_trees/*.json). C'est ce qui rend la progression non linéaire.
@@ -1364,6 +1364,8 @@ exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "rvn_shroud.p
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "rvn_spirit.py"), encoding="utf-8").read())
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "rvn_calling.py"), encoding="utf-8").read())
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "rvn_bound.py"), encoding="utf-8").read())
+exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "rvn_sight.py"), encoding="utf-8").read())
+exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "rvn_realm.py"), encoding="utf-8").read())
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "rvn_hud.py"), encoding="utf-8").read())
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "rvn_ascend.py"), encoding="utf-8").read())
 

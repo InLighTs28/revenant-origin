@@ -1,0 +1,57 @@
+{
+  "type": "apoli:multiple",
+  "name": {
+    "translate": "rvn.power.sight.name",
+    "fallback": "§3Soul Sight"
+  },
+  "description": {
+    "translate": "rvn.power.sight.desc",
+    "fallback": "In the dark, the world turns to cold grey, and every living soul burns blue through the walls around you.",
+    "color": "#E8E1CF"
+  },
+  "badges": [
+    {
+      "type": "origins:tooltip",
+      "sprite": "rvn:textures/gui/badge/info.png",
+      "fallback": "origins:textures/gui/badge/isaacfanta/info.png",
+      "text": {
+        "translate": "rvn.badge.sight",
+        "fallback": "§3§lSOUL SIGHT\n§bIn the dark §3→ §fyour own vision, cold and clear\n§bSouls §3→ §fliving beings within 20 blocks, through walls\n§bOnly you §3→ §fsee it\n§bF4 §3→ §fturns the filter off and on"
+      }
+    }
+  ],
+  "filter": {
+    "type": "apoli:shader",
+    "shader": "rvn:shaders/post/soul_sight.json",
+    "toggleable": true,
+    "condition": {
+      "type": "apoli:brightness",
+      "comparison": "<",
+      "compare_to": 0.3
+    }
+  },
+  "lift": {
+    "type": "apoli:night_vision",
+    "strength": 0.55,
+    "condition": {
+      "type": "apoli:brightness",
+      "comparison": "<",
+      "compare_to": 0.3
+    }
+  },
+  "souls": {
+    "type": "apoli:entity_glow",
+    "use_teams": false,
+    "red": 0.35,
+    "green": 0.95,
+    "blue": 0.9,
+    "entity_condition": {
+      "type": "apoli:living"
+    },
+    "bientity_condition": {
+      "type": "apoli:distance",
+      "comparison": "<=",
+      "compare_to": 20
+    }
+  }
+}

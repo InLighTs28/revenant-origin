@@ -93,7 +93,8 @@
     "rvn:oaths",
     "rvn:oath_queue",
     "rvn:hud",
-    "rvn:spirit"
+    "rvn:spirit",
+    "rvn:sight"
   ],
   "custom_gui": {
     "background": "rvn:textures/gui/origin",
