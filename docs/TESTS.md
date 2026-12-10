@@ -59,3 +59,12 @@ Raccourcis du menu :
 - [ ] Le deuxième joueur voit les modèles des ombres.
 - [ ] La Marque funèbre est visible pour lui aussi.
 - [ ] Le HUD n'apparaît que chez le Revenant.
+
+## 6. Esprit, mort et Brèche
+
+- [ ] Ton corps est un esprit translucide et des étoiles d'âme défilent lentement dedans (vue à la 3e personne, F5).
+- [ ] `[Être défait]` (ou une vraie mort, par exemple dans la lave) : pas d'écran de mort. Tu arrives devant l'Autel, avec ton inventaire.
+- [ ] La pastille « reformation » compte 30 s. Pendant ce temps, Accroupi + Active 2 répond que la Brèche est scellée.
+- [ ] Ensuite, Accroupi + Active 2 dans les Confins propose 4 boutons : Là où j'étais, Overworld, Nether, End.
+- [ ] Après une mort dans la lave, « Là où j'étais » te pose à côté, sur le dernier sol sûr, pas dans la lave.
+- [ ] Le Nether et l'End te mènent à ta dernière position là-bas. Si tu n'y es jamais allé : un sol sûr dans le Nether, la plate-forme d'obsidienne dans l'End.

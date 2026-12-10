@@ -650,6 +650,7 @@ TIMER_ICONS = [
     (["...h...", "..hb...", ".hbcb..", "hbcccbs", ".bbcbs.", "..bss..", "...s..."], SOULC),   # Marée
     (["...h...", "...h...", "...b...", "...b...", "hbbbbbs", "...b...", "...s..."], GOLD),    # Jugement (recharge)
     (["..h....", ".hb.h..", "..bhb..", ".hbcb..", "hbcccb.", ".bcccs.", "..sss.."], VIOL),    # écho qui s'efface
+    (["h.h.h.h", ".hbcb..", "..hcb..", ".hbcbs.", "hbcccbs", ".bbcbs.", "..sss.."], GHOST),   # reformation (forme qui se rassemble)
 ]
 tic = canvas(9 * len(TIMER_ICONS), 9)
 for i, (rows, r) in enumerate(TIMER_ICONS):

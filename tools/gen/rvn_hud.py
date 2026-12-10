@@ -171,7 +171,7 @@ for k, (cx, cy) in SLOTS.items():
 
 # --- la rangée des minuteurs : une pastille par effet en cours, elles se serrent à gauche ---
 # (Fondu, Coquille des soupirs, fenêtre de la Marée, recharge du Jugement, écho qui va s'effacer)
-TIMERS = ["meld", "shell", "tide", "judg", "echo"]
+TIMERS = ["meld", "shell", "tide", "judg", "echo", "reform"]
 TY = Y0 + 54
 for i, t in enumerate(TIMERS):
     before = " + ".join(f"min(1, resource(rvn:hud_t{u}))" for u in TIMERS[:i]) or "0"
@@ -179,7 +179,7 @@ for i, t in enumerate(TIMERS):
     on = res(f"hud_t{t}", ">=", 1)
     overlays.append(aura_of("chip.png", x, TY, 24, 11, 24, 11, cond=on))
     overlays.append(ov("chip.png", x, TY, 24, 11, 24, 11, cond=on))
-    overlays.append(ov("timers.png", f"{x} + 2", TY + 1, 9, 9, 45, 9, u=9 * i, cond=on))
+    overlays.append(ov("timers.png", f"{x} + 2", TY + 1, 9, 9, 54, 9, u=9 * i, cond=on))
     for j in range(3):
         p = 10 ** (2 - j)
         d = f"floor(resource(rvn:hud_t{t}) / {p}) - 10 * floor(resource(rvn:hud_t{t}) / {p * 10})"
@@ -188,7 +188,7 @@ for i, t in enumerate(TIMERS):
 
 hud = {"type": "apoli:multiple", "hidden": True, "draw": {"type": "apoli:overlay", "overlays": overlays}}
 for k, mx in (("cap", 1000), ("emp", 5), ("ves", 4), ("asc", 999), ("oath", 5), ("echo", 1), ("leg", 4), ("s1", 99), ("s2", 99), ("s3", 99), ("s4", 99),
-              ("tmeld", 999), ("tshell", 999), ("ttide", 999), ("tjudg", 999), ("techo", 999), ("c1", 100), ("c2", 100), ("c3", 100), ("c4", 100)):
+              ("tmeld", 999), ("tshell", 999), ("ttide", 999), ("tjudg", 999), ("techo", 999), ("treform", 999), ("c1", 100), ("c2", 100), ("c3", 100), ("c4", 100)):
     hud[k] = {"type": "apoli:resource", "min": 0, "max": mx, "start_value": 0, "hud_render": {"should_render": False}}
 power("hud", hud)
 
@@ -243,5 +243,6 @@ sync += secs("#t rvn.tmp", "hud_ttide")
 sync += ["scoreboard players set #t rvn.tmp 0",
          "execute store result score #t rvn.tmp run scoreboard players get @e[type=minecraft:marker,tag=rvn.echo,distance=..6,sort=nearest,limit=1] rvn.et"]
 sync += secs("#t rvn.tmp", "hud_techo")
+sync += secs("@s rvn.reform", "hud_treform")
 hook("hud/sync", "\n".join(sync))
 hook("load", "\n".join(f"scoreboard objectives add rvn.cd{i} dummy\nscoreboard objectives add rvn.cm{i} dummy" for i in range(1, 5)))

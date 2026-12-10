@@ -49,6 +49,7 @@ scoreboard players set #2 rvn.tmp 2
 scoreboard players set #20 rvn.tmp 20
 scoreboard players set #40 rvn.tmp 40
 scoreboard objectives add rvn.meld dummy
+scoreboard objectives add rvn.reform dummy
 scoreboard objectives add rvn.cd1 dummy
 scoreboard objectives add rvn.cm1 dummy
 scoreboard objectives add rvn.cd2 dummy

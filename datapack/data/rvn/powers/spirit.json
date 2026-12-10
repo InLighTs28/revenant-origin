@@ -1,0 +1,49 @@
+{
+  "type": "apoli:multiple",
+  "name": {
+    "translate": "rvn.power.spirit.name",
+    "fallback": "§3Unbound Spirit"
+  },
+  "description": {
+    "translate": "rvn.power.spirit.desc",
+    "fallback": "You cannot die. You can only be undone, and the dark always gives you back.",
+    "color": "#E8E1CF"
+  },
+  "badges": [
+    {
+      "type": "origins:tooltip",
+      "sprite": "rvn:textures/gui/badge/info.png",
+      "fallback": "origins:textures/gui/badge/isaacfanta/info.png",
+      "text": {
+        "translate": "rvn.badge.spirit",
+        "fallback": "§3§lUNBOUND SPIRIT\n§bA killing blow §3→ §fyou are expelled into the Ashen Reach\n§bYou lose §3→ §fhalf of your carried souls, your Legion\n§bYou keep §3→ §fyour inventory\n§bReforming §3→ §f30 s before the Breach opens again\n§bThe Breach §3→ §fsneak + secondary, in the Reach"
+      }
+    }
+  ],
+  "expel": {
+    "type": "apoli:prevent_death",
+    "entity_action": {
+      "type": "apoli:execute_command",
+      "command": "function rvn:spirit/expel"
+    }
+  },
+  "body": {
+    "type": "apoli:custom_model_render",
+    "mode": "texture",
+    "wide_texture_location": "rvn:textures/entity/revenant/spirit_wide.png",
+    "slim_texture_location": "rvn:textures/entity/revenant/spirit_slim.png",
+    "render_type": "translucent",
+    "render_as_overlay": false,
+    "alpha": 0.85
+  },
+  "stars": {
+    "type": "apoli:custom_model_render",
+    "mode": "texture",
+    "wide_texture_location": "rvn:textures/entity/revenant/spirit_stars.png",
+    "slim_texture_location": "rvn:textures/entity/revenant/spirit_stars.png",
+    "render_type": "emissive",
+    "render_as_overlay": true,
+    "alpha": 0.9,
+    "scroll_speed": 0.004
+  }
+}

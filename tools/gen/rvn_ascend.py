@@ -200,6 +200,10 @@ hook("debug", "\n".join([
           ("[Vigil]", "[Veille]", "function rvn:debug/oath_vigil", "aqua"),
           ("[Shroud]", "[Linceul]", "function rvn:debug/oath_shroud", "dark_gray"),
           ("[Empty the tree]", "[Vider l'arbre]", "function rvn:debug/tree_clear", "red")]),
+    _row("rspirit", "Spirit", "Esprit",
+         [("[Be undone]", "[Être défait]", "function rvn:spirit/expel", "dark_aqua"),
+          ("[Skip reforming]", "[Finir la reformation]", "scoreboard players set @s rvn.reform 1", "aqua"),
+          ("[Open the Breach]", "[Ouvrir la Brèche]", "function rvn:breach/menu", "dark_aqua")]),
     _row("rmax", "Max", "Max",
          [("[EVERYTHING AT MAX]", "[TOUT AU MAX]", "function rvn:debug/max", "gold")]),
 ]))

@@ -315,3 +315,87 @@ for k, seed, vein in (("soldier", 1, GLOW[0]), ("tracker", 2, CLOTH[4]), ("colos
                       ("crowned", 4, GLOW[1]), ("deafened", 5, GLOW[1]), ("tide", 6, GLOW[1]), ("wings", 7, GLOW[1])):
     shadow_skin(seed, vein).save(os.path.join(SKIN, f"{k}.png"))
 print("ombres : 4 modèles 3D, 7 peaux")
+
+
+# ================================================================== la peau spectrale du Revenant (alpha.10)
+# Un esprit : corps d'indigo profond qui s'éclaircit en cyan vers le cœur, membres qui se défont en
+# fumée (plus transparents vers les mains et les pieds), veines de lumière, deux yeux, un cœur d'âme.
+# Un second calque (lumineux) porte une nuée d'étoiles d'âme qui défile lentement à travers le corps.
+SPIRIT = os.path.join(RP, "assets", "rvn", "textures", "entity", "revenant")
+os.makedirs(SPIRIT, exist_ok=True)
+DEEP = [_h("0b0a24"), _h("15164a"), _h("1d2a66"), _h("234a80"), _h("2b7690"), _h("49b7b0")]
+
+# (x, y, w, h, membre) — couche principale ; « limb » = la transparence descend vers le bas
+BASE = [(0, 0, 32, 16, "head"), (16, 16, 24, 16, "body"), (40, 16, 16, 16, "limb"),
+        (32, 48, 16, 16, "limb"), (0, 16, 16, 16, "limb"), (16, 48, 16, 16, "limb")]
+OVER = [(32, 0, 32, 16), (16, 32, 24, 16), (40, 32, 16, 16), (48, 48, 16, 16), (0, 32, 16, 16), (0, 48, 16, 16)]
+
+
+def spirit_skin(slim):
+    r = _rnd.Random(77)
+    im = Image.new("RGBA", (64, 64), (0, 0, 0, 0))
+    for (x0, y0, w, h, kind) in BASE:
+        for y in range(y0, y0 + h):
+            for x in range(x0, x0 + w):
+                t = (y - y0) / max(1, h - 1)
+                if kind == "body":      # plus clair vers le cœur (le haut du torse)
+                    k = 3 - int(t * 3) + (1 if r.random() < 0.15 else 0)
+                    a = 225
+                elif kind == "head":
+                    k = 2 + (1 if r.random() < 0.2 else 0)
+                    a = 230
+                else:                   # les membres s'effilochent en fumée
+                    k = max(0, 2 - int(t * 2.5)) + (1 if r.random() < 0.15 else 0)
+                    a = int(225 - 150 * max(0, t - 0.45) / 0.55)
+                    if t > 0.7 and r.random() < (t - 0.7) * 1.6:
+                        a = 0
+                c = DEEP[min(5, k)]
+                im.putpixel((x, y), c[:3] + (a,))
+    # visage (face avant de la tête : 8..15, 8..15) : un vide, deux yeux, une larme de lumière
+    for y in range(9, 15):
+        for x in range(9, 15):
+            im.putpixel((x, y), DEEP[0][:3] + (235,))
+    for (x, y) in ((9, 11), (10, 11), (13, 11), (14, 11)):
+        im.putpixel((x, y), GLOW[2])
+    for y in (12, 13, 14):
+        im.putpixel((10, y), GLOW[1][:3] + (200 - (y - 12) * 50,))
+    # le cœur d'âme, au milieu du torse (face avant du corps : 20..27, 20..31)
+    for (dx, dy, c) in ((0, 0, GLOW[2]), (1, 0, GLOW[2]), (0, 1, GLOW[2]), (1, 1, GLOW[2]),
+                        (-1, 0, GLOW[1]), (2, 1, GLOW[1]), (0, -1, GLOW[1]), (1, 2, GLOW[1]),
+                        (-1, 2, GLOW[0]), (2, -1, GLOW[0])):
+        im.putpixel((23 + dx, 23 + dy), c)
+    # veines de lumière : du cœur vers les épaules et le long des membres (faces avant)
+    for (x, y0, y1) in ((45, 20, 29), (37, 52, 61), (5, 20, 29), (21, 52, 61)):
+        for y in range(y0, y1):
+            if (y * 3) % 5:
+                a = int(230 - (y - y0) * 16)
+                im.putpixel((x if not slim or x not in (45, 37) else x, y), GLOW[0][:3] + (max(40, a),))
+    for (x, y) in ((22, 21), (21, 20), (25, 21), (26, 20), (23, 26), (24, 28), (23, 30)):
+        im.putpixel((x, y), GLOW[0][:3] + (180,))
+    # seconde couche : un halo ténu, plus présent en haut (comme une flamme froide autour de la tête)
+    for (x0, y0, w, h) in OVER:
+        for y in range(y0, y0 + h):
+            for x in range(x0, x0 + w):
+                if r.random() < 0.22:
+                    im.putpixel((x, y), GLOW[0][:3] + (r.randint(25, 70),))
+    if slim:   # bras fins (3 px) : on efface la 4e colonne du devant/dos qui n'existe pas
+        pass
+    return im
+
+
+spirit_skin(False).save(os.path.join(SPIRIT, "spirit_wide.png"))
+spirit_skin(True).save(os.path.join(SPIRIT, "spirit_slim.png"))
+
+# les étoiles d'âme (calque lumineux, il défile) : surtout des points, quelques croix, trois teintes
+st = Image.new("RGBA", (64, 64), (0, 0, 0, 0))
+rs = _rnd.Random(5)
+for _ in range(70):
+    x, y = rs.randrange(64), rs.randrange(64)
+    c = rs.choice([GLOW[2], GLOW[1], _h("cbb6ff"), _h("ffffff")])
+    a = rs.randint(110, 255)
+    st.putpixel((x, y), c[:3] + (a,))
+    if rs.random() < 0.15:     # une étoile plus grosse, en croix
+        for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+            st.putpixel(((x + dx) % 64, (y + dy) % 64), c[:3] + (a // 2,))
+st.save(os.path.join(SPIRIT, "spirit_stars.png"))
+print("peau spectrale : 2 peaux + étoiles")

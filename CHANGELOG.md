@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.1.0-alpha.10 · Unbound
+
+- **The Revenant cannot die.** A killing blow undoes it: you are expelled into the Ashen Reach, in front of your Altar. You keep your inventory, lose half of your carried souls and your Legion, and must **reform** for 30 s (a chip on the HUD counts it down) before the Breach opens.
+- **The Breach.** In the Reach, sneak + secondary (or the Altar menu) asks where to go: *Where I was*, *Overworld*, *Nether* or *End*. Each choice takes you to your last safe ground in that dimension, which is remembered every 2 s. If you never went there, you land near the world spawn, on safe ground near 0 0 in the Nether, or on the End's obsidian platform. After a death, *Where I was* means your last safe ground, never the lava that undid you.
+- **Spectral skin**: the Revenant's body is now a translucent spirit of deep indigo with light veins, a soul core and smoky limbs. A glowing layer of soul stars drifts slowly through it. A Figura avatar, if present, still takes over.
+- Fix: the shadows' 3D models used the wrong field names (`model_location`, `texture_location`), so they would not have shown up.
+- Debug: a *Spirit* row with Be undone, Skip reforming and Open the Breach.
+
 ## 0.1.0-alpha.9 · Every Second Counted
 
 - **Cooldowns in seconds**: a diamond on cooldown shows the seconds left on a small dark plate, on top of its rising veil.

@@ -1,0 +1,26 @@
+{
+  "parent": "rvn:revenant/root",
+  "display": {
+    "icon": {
+      "id": "minecraft:soul_lantern"
+    },
+    "title": {
+      "translate": "rvn.adv.expelled.t",
+      "fallback": "Not Even Death"
+    },
+    "description": {
+      "translate": "rvn.adv.expelled.d",
+      "fallback": "Be undone, and come back from the Ashen Reach.",
+      "color": "#E8E1CF"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "granted": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

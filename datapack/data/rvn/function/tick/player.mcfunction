@@ -30,6 +30,12 @@ execute if entity @e[type=minecraft:husk,tag=rvn.dummy,distance=..12] run functi
 execute if score @s rvn.meld matches 1.. run scoreboard players remove @s rvn.meld 1
 execute if entity @s[tag=rvn.melded] if score @s rvn.meld matches ..0 run function rvn:shroud/unmeld
 execute if entity @s[tag=rvn.melded] if score @s rvn.meld matches 1.. run particle minecraft:smoke ~ ~0.2 ~ 0.2 0.1 0.2 0.0 1 normal @a[distance=0.1..]
+execute if score @s rvn.reform matches 1.. run scoreboard players remove @s rvn.reform 1
+execute if score @s rvn.reform matches 1 run title @s actionbar {"translate":"rvn.msg.reformed","fallback":"Your form holds again. The Breach will open.","color":"dark_aqua"}
+execute store result score #g rvn.tmp run time query gametime
+scoreboard players set #40 rvn.tmp 40
+scoreboard players operation #g rvn.tmp %= #40 rvn.tmp
+execute if score #g rvn.tmp matches 0 unless dimension rvn:ashen_reach if entity @s[nbt={OnGround:1b}] run function rvn:breach/snap_id
 execute if score @s rvn.cd1 matches 1.. run scoreboard players remove @s rvn.cd1 1
 execute if score @s rvn.cd2 matches 1.. run scoreboard players remove @s rvn.cd2 1
 execute if score @s rvn.cd3 matches 1.. run scoreboard players remove @s rvn.cd3 1

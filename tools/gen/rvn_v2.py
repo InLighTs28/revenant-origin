@@ -304,11 +304,11 @@ L("rvn.menu.oss_title", "OSSUARY · %s / %s · active at once: %s", "OSSUAIRE ·
 # donné au clone au moment où il apparaît. Deux couches : l'armure, puis ce qui brille (yeux, runes, fils).
 for m in ("soldier", "tracker", "colossus", "legend"):
     power(f"shadow/model_{m}", {"type": "apoli:multiple", "hidden": True,
-        "armor": {"type": "apoli:custom_model_render", "mode": "geometry", "model": f"{NS}:shadow_{m}",
-                  "texture": f"{NS}:textures/entity/shadow/geo/{m}.png", "render_type": "cutout_no_cull",
+        "armor": {"type": "apoli:custom_model_render", "mode": "geometry", "model_location": f"{NS}:shadow_{m}",
+                  "texture_location": f"{NS}:textures/entity/shadow/geo/{m}.png", "render_type": "cutout_no_cull",
                   "bind_body_parts": True, "visible_while_invisible": False},
-        "glow": {"type": "apoli:custom_model_render", "mode": "geometry", "model": f"{NS}:shadow_{m}",
-                 "texture": f"{NS}:textures/entity/shadow/geo/{m}_glow.png", "render_type": "emissive",
+        "glow": {"type": "apoli:custom_model_render", "mode": "geometry", "model_location": f"{NS}:shadow_{m}",
+                 "texture_location": f"{NS}:textures/entity/shadow/geo/{m}_glow.png", "render_type": "emissive",
                  "bind_body_parts": True, "visible_while_invisible": False}})
 
 # Le corps des ombres : un pouvoir donné aux CLONES (champ "powers" de summon_clone).

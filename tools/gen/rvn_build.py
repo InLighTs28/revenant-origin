@@ -155,7 +155,7 @@ wjson("data/origins/origin_layers/origin.json", {"replace": False, "origins": [f
 POWERS = [
     "core", "vessel", "anchor", "souls", "undying", "iron_sinks", "dark_tide",
     "smash", "usurp", "arise", "legion", "legion_spawner", "crossing",
-    "altar", "reach", "skill_points", "oaths", "oath_queue", "hud",
+    "altar", "reach", "skill_points", "oaths", "oath_queue", "hud", "spirit",
 ]
 # Ces pouvoirs ne sont PAS dans l'origine : ce sont les nœuds de l'arbre des Voies qui les donnent
 # (skill_trees/*.json). C'est ce qui rend la progression non linéaire.
@@ -959,7 +959,7 @@ power("shell_fill", {
 wfn("veil/cross", """
     # rvn:veil/cross — Accroupi + Active 2. Dans les Confins : on rentre. Ailleurs : on part (5 âmes).
     # Gratuit dans une vallée des âmes (le voile y est mince) ou avec le nœud « Voile mince ».
-    execute if dimension rvn:ashen_reach run return run function rvn:veil/back
+    execute if dimension rvn:ashen_reach run return run function rvn:breach/menu
     execute if predicate rvn:soul_valley run return run function rvn:veil/enter
     execute if entity @s[tag=rvn.p_veil] run return run function rvn:veil/enter
     execute if score @s rvn.souls matches ..4 run return run title @s actionbar {"translate":"rvn.msg.cross_cost","fallback":"Crossing the veil costs 5 carried souls.","color":"dark_gray"}
@@ -1141,6 +1141,7 @@ wfn("altar/menu", f"""
     tellraw @s [{B[31]}]
     execute if score @s rvn.emp matches 2.. unless entity @s[tag=rvn.oathed] run tellraw @s {{"translate":"rvn.menu.threshold","fallback":"The Threshold is open: press K and swear an oath.","color":"gold","italic":true}}
     execute if entity @s[tag=rvn.oathed] run tellraw @s [{B[41]}]
+    function rvn:breach/menu
 """)
 L("rvn.menu.threshold", "The Threshold is open: press K and swear an oath.", "Le Seuil est ouvert : touche K, et prête serment.")
 L("rvn.menu.title", "ALTAR OF THE ASHEN REACH", "AUTEL DES CONFINS CENDRÉS")
@@ -1152,6 +1153,8 @@ L("rvn.menu.forge", "Forge of the Vessel: ", "Forge de l'enveloppe : ")
 wfn("altar/click", """
     # rvn:altar/click — un bouton du menu a été cliqué (score rvn.menu = numéro du bouton).
     # Sécurité : seulement si l'on vient d'ouvrir l'Autel et qu'on est toujours dans les Confins.
+    # (Les boutons de la Brèche, 61 à 64, marchent partout dans les Confins : rvn_spirit.py.)
+    execute if score @s rvn.menu matches 61..64 if dimension rvn:ashen_reach run return run function rvn:breach/click
     execute unless entity @s[tag=rvn.at_altar] run tellraw @s {"translate":"rvn.msg.no_altar","fallback":"Only at your Altar, in the Ashen Reach.","color":"dark_gray"}
     execute if entity @s[tag=rvn.at_altar] run function rvn:altar/do
     scoreboard players set @s rvn.menu 0
@@ -1352,6 +1355,7 @@ exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "rvn_v2.py"),
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "rvn_oath.py"), encoding="utf-8").read())
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "rvn_extra.py"), encoding="utf-8").read())
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "rvn_shroud.py"), encoding="utf-8").read())
+exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "rvn_spirit.py"), encoding="utf-8").read())
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "rvn_hud.py"), encoding="utf-8").read())
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "rvn_ascend.py"), encoding="utf-8").read())
 

@@ -4,8 +4,8 @@
   "armor": {
     "type": "apoli:custom_model_render",
     "mode": "geometry",
-    "model": "rvn:shadow_colossus",
-    "texture": "rvn:textures/entity/shadow/geo/colossus.png",
+    "model_location": "rvn:shadow_colossus",
+    "texture_location": "rvn:textures/entity/shadow/geo/colossus.png",
     "render_type": "cutout_no_cull",
     "bind_body_parts": true,
     "visible_while_invisible": false
@@ -13,8 +13,8 @@
   "glow": {
     "type": "apoli:custom_model_render",
     "mode": "geometry",
-    "model": "rvn:shadow_colossus",
-    "texture": "rvn:textures/entity/shadow/geo/colossus_glow.png",
+    "model_location": "rvn:shadow_colossus",
+    "texture_location": "rvn:textures/entity/shadow/geo/colossus_glow.png",
     "render_type": "emissive",
     "bind_body_parts": true,
     "visible_while_invisible": false
