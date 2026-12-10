@@ -26,3 +26,17 @@ scoreboard players operation #p rvn.tmp = @s rvn.cd4
 scoreboard players operation #p rvn.tmp *= #100 rvn.tmp
 execute if score @s rvn.cm4 matches 1.. run scoreboard players operation #p rvn.tmp /= @s rvn.cm4
 apoli:resource operation @s rvn:hud_c4 = #p rvn.tmp
+scoreboard players set #o rvn.tmp 0
+execute if entity @s[tag=rvn.c_iron] run scoreboard players set #o rvn.tmp 1
+execute if entity @s[tag=rvn.c_shadow] run scoreboard players set #o rvn.tmp 2
+execute if entity @s[tag=rvn.c_veil] run scoreboard players set #o rvn.tmp 3
+execute if entity @s[tag=rvn.c_vigil] run scoreboard players set #o rvn.tmp 4
+execute if entity @s[tag=rvn.c_shroud] run scoreboard players set #o rvn.tmp 5
+apoli:resource operation @s rvn:hud_oath = #o rvn.tmp
+execute store success score #o rvn.tmp if entity @e[type=minecraft:marker,tag=rvn.echo,distance=..6]
+apoli:resource operation @s rvn:hud_echo = #o rvn.tmp
+scoreboard players set #o rvn.tmp 0
+scoreboard players operation #me rvn.tmp = @s rvn.id
+execute as @e[tag=rvn.shadow] if score @s rvn.eown = #me rvn.tmp run scoreboard players add #o rvn.tmp 1
+execute if score #o rvn.tmp matches 5.. run scoreboard players set #o rvn.tmp 4
+apoli:resource operation @s rvn:hud_leg = #o rvn.tmp

@@ -12,6 +12,11 @@ Coche chaque ligne quand elle marche, et note ce qui ne va pas.
 - [ ] `[Emprise +1]` : le chiffre romain de la plaque change (◆, I … V).
 - [ ] Après une capacité, un voile monte sur sa case du losange pendant la recharge.
 - [ ] Le HUD reste lisible avec l'échelle d'interface 2, 3 et 4.
+- [ ] Le HUD bouge : le halo respire, le courant défile dans les barres, les flammes vacillent, le cœur bat.
+- [ ] Losange du haut (Frappe) : il s'éteint après un Écrasement, puis se rallume avec ses étincelles.
+- [ ] Losange de droite (Serment) : sceau fermé sans serment, puis l'icône de ton serment.
+- [ ] Losange du bas (Voile) : œil terne sous 5 âmes portées, porte dans les Confins.
+- [ ] Losange de gauche (Légion) : il appelle en violet près d'un écho (bouton `[Écho : soldat]`), et ses pointes s'allument une par ombre levée.
 
 ## 2. L'Ascension
 

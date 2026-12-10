@@ -46,14 +46,23 @@ def aura(im):
             n8 = sum(1 for dx, dy in ((1, 1), (-1, 1), (1, -1), (-1, -1))
                      if 0 <= x + dx < W and 0 <= y + dy < H and src.getpixel((x + dx, y + dy))[3] > 200)
             if n4:
-                im.putpixel((x, y), AURA + (78,))
+                im.putpixel((x, y), AURA + (120,))
             elif n8:
-                im.putpixel((x, y), AURA + (34,))
+                im.putpixel((x, y), AURA + (55,))
     return im
 
 
 def hsave(im, name, glow=False):
-    (aura(im) if glow else im).save(os.path.join(HD, name))
+    """glow=True : le halo va dans un fichier à part, <nom>_aura.png, qui « respire » en jeu (rvn_hud.py)."""
+    im.save(os.path.join(HD, name))
+    if glow:
+        a = aura(im.copy())
+        only = canvas(*im.size)
+        for y in range(im.height):
+            for x in range(im.width):
+                if not im.getpixel((x, y))[3]:
+                    only.putpixel((x, y), a.getpixel((x, y)))
+        only.save(os.path.join(HD, name.replace(".png", "_aura.png")))
 
 
 def canvas(w, h):
@@ -274,9 +283,7 @@ def medallion(ramp, glow):
         sm = poly_mask(MD, MD, diamond(cx, cy, SR), holes=[diamond(cx, cy, SR - 2)])
         metal_shape(im, sm, ramp, spec=False)
         field(im, poly_mask(MD, MD, diamond(cx, cy, SR - 2)), PANEL)
-        sprite(im, ICONS[k], {"h": BONE[3], "b": BONE[2], "s": BONE[1], "c": glow[3]}, cx - 3, cy - 3)
-    sprite(im, ["..h..", ".hbs.", "hbcbs", ".bbs.", "..s.."],    # la gemme d'âme au centre
-           {"h": glow[4], "b": glow[2], "s": glow[0], "c": glow[3]}, C - 2, C - 2)
+    # les icônes, la gemme du centre et les lueurs des cases sont des calques animés (voir plus bas)
     if ramp is GHOST:  # sans armure : la pièce devient translucide
         for y in range(MW):
             for x in range(MW):
@@ -364,19 +371,24 @@ metal_shape(fr, grow([shift([(1, 1), (116, 1), (108, 12), (1, 12)], AL, AT)], AW
 hsave(fr, "bar_anchor.png", glow=True)
 
 
+FP = 36                                   # période du courant : la texture fait w + FP, le jeu la fait défiler
+
+
 def fill_strip(w, h, ramp, dash):
+    w += FP
     im = canvas(w, h)
     rows = {6: [4, 3, 2, 2, 1, 0], 3: [4, 3, 1]}[h]
     for y in range(h):
         for x in range(w):
             im.putpixel((x, y), ramp[rows[y]])
     # un courant d'âme : un reflet qui ondule, des bulles qui remontent (pas de motif régulier)
+    T2 = 2 * _m.pi / FP
     for x in range(w):
-        y = dash + round((h - 2) * 0.5 * (1 + _m.sin(x * 0.21) * _m.sin(x * 0.067 + 1)))
-        if (x * 7) % 11 < 7:
-            im.putpixel((x, min(h - 1, y)), ramp[4] if (x * 5) % 13 < 6 else ramp[3])
-    for x in (5, 17, 26, 43, 51, 68, 79, 88, 101):
-        if x < w and h > 3:
+        y = dash + round((h - 2) * 0.5 * (1 + _m.sin(x * T2) * _m.sin(x * 3 * T2 + 1)))
+        if (x % FP) % 6 < 4:
+            im.putpixel((x, min(h - 1, y)), ramp[4] if (x % FP) % 12 < 5 else ramp[3])
+    for x in range(w):
+        if (x % FP) in (5, 17, 26) and h > 3:
             im.putpixel((x, h - 2), ramp[3])
     return im
 
@@ -439,10 +451,12 @@ hsave(icons, "counters.png")
 import math as _m
 
 
-def wisps(up):
+def wisps(up, f=0):
     W, H = 22, 14
     im = canvas(W, H)
-    for (cx, h, ph, amp) in ((11, 14, 0.0, 1.6), (4, 8, 1.5, 1.2), (18, 10, 3.0, 1.2), (8, 5, 2.2, 0.6), (15, 6, 4.0, 0.6)):
+    for (cx, h, ph0, amp) in ((11, 14, 0.0, 1.6), (4, 8, 1.5, 1.2), (18, 10, 3.0, 1.2), (8, 5, 2.2, 0.6), (15, 6, 4.0, 0.6)):
+        ph = ph0 + f * 2 * _m.pi / 8
+        h = h - (f * 3 + cx) % 3                     # la flamme vacille
         for j in range(h):
             t = j / max(1, h - 1)
             x = int(round(cx + amp * _m.sin(j * 0.6 + ph)))
@@ -452,10 +466,93 @@ def wisps(up):
             im.putpixel((x, y), c[:3] + (a,))
             if t < 0.3:  # plus épais près de la source
                 im.putpixel((min(W - 1, x + 1), y), c[:3] + (a // 2,))
-    for (x, y) in ((4, 2), (18, 1), (9, 0), (13, 3)):  # étincelles détachées
-        im.putpixel((x, y if up else H - 1 - y), SOULC[4][:3] + (120,))
+    for (x, y) in ((4, 2), (18, 1), (9, 0), (13, 3)):  # étincelles détachées, qui montent
+        yy = (y + 7 - f) % 8
+        im.putpixel((x, yy if up else H - 1 - yy), SOULC[4][:3] + (120,))
     return im
 
 
-hsave(wisps(True), "wisps_up.png")
-hsave(wisps(False), "wisps_down.png")
+for _up, _n in ((True, "wisps_up.png"), (False, "wisps_down.png")):
+    sheet = canvas(22 * 8, 14)
+    for f in range(8):
+        sheet.alpha_composite(wisps(_up, f), (22 * f, 0))
+    hsave(sheet, _n)
+
+# ================================================================== 7. calques animés du médaillon (alpha.7)
+# Les quatre losanges ont chacun un rôle, une touche, et des états :
+#   haut   · FRAPPE   (active 1)            : Écrasement. Marteau.
+#   droite · SERMENT  (active 2, debout)    : la signature de ton serment ; sceau fermé si tu n'en as pas.
+#   bas    · VOILE    (accroupi + active 2) : la Traversée ; œil dans le monde, porte dans les Confins.
+#                                             Terne s'il te manque les 5 âmes du passage.
+#   gauche · LÉGION   (active 3)            : Étreinte / Relève-toi ; crâne. Ses 4 pointes s'allument
+#                                             une par ombre levée ; il appelle (violet) quand un écho est proche.
+# Prête = l'icône est vive et une étincelle fait le tour de la case. En recharge = voile + icône terne.
+IC = {
+    "hammer": ICONS[1], "shield": ICONS[2], "eye": ICONS[3], "skull": ICONS[4],
+    "sealed": ["..hhh..", ".h...b.", ".h...b.", "hbbbbbs", "hbbkbbs", "hbbkbbs", ".sssss."],
+    "crown": ["h..h..h", "hb.b.bs", "hbbbbbs", "hbcbcbs", "hbbbbbs", "sssssss", "......."],
+    "moon": ["..hhh..", ".hb..s.", "hb.....", "hb.....", "hb.....", ".bs..s.", "..sss.."],
+    "lantern": ["..hhh..", "..b.s..", ".hbbbs.", ".bcccs.", ".bcccs.", ".hbbbs.", "..sss.."],
+    "dagger": ["......h", ".....hb", "....hb.", "s..hb..", ".shb...", "..ss...", ".s..s.."],
+    "door": [".hhhhh.", "hb...bs", "hb.c.bs", "hb.c.bs", "hb...bs", "hb...bs", "sssssss"],
+    "skull_call": [".hhhhh.", "hbbbbbb", "bc.b.cb", "bbbbbbs", ".bs.sb.", ".bbbbs.", ".s.s.s."],
+}
+ICON_ORDER = ["hammer", "sealed", "shield", "crown", "moon", "lantern", "dagger", "eye", "door", "skull", "skull_call"]
+ics = canvas(9 * len(ICON_ORDER), 9)
+for i, k in enumerate(ICON_ORDER):
+    pal = {"h": BONE[3], "b": BONE[2], "s": BONE[1], "c": (VIOL if k == "skull_call" else SOULC)[3]}
+    sprite(ics, IC[k], pal, i * 9 + 1, 1)
+hsave(ics, "icons.png")
+
+# étincelle qui fait le tour d'une case (17 x 17, 8 images) — cyan quand prête, violet pour l'appel de la Légion
+_per = sorted([(x, y) for y in range(17) for x in range(17) if abs(x - 8) + abs(y - 8) == 7],
+              key=lambda p: _m.atan2(p[1] - 8, p[0] - 8))
+
+
+def ring(ramp, f):
+    """La case prête : son sertissage s'allume, et deux étincelles blanches en font le tour."""
+    im = canvas(17, 17)
+    for y in range(17):                          # le creux s'éclaire un peu
+        for x in range(17):
+            if abs(x - 8) + abs(y - 8) < 6:
+                im.putpixel((x, y), ramp[2][:3] + (70,))
+    for (x, y) in _per:
+        im.putpixel((x, y), ramp[4][:3] + (190,))
+    n = len(_per)
+    for h0 in (0, n // 2):                     # deux étincelles opposées qui tournent
+        head = (f * n) // 8 + h0
+        for k in range(4):
+            x, y = _per[(head - k) % n]
+            im.putpixel((x, y), (255, 255, 255, 255 - k * 30))
+            for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):   # l'étincelle déborde d'un pixel
+                if k == 0 and 0 <= x + dx < 17 and 0 <= y + dy < 17 and not im.getpixel((x + dx, y + dy))[3] > 200:
+                    im.putpixel((x + dx, y + dy), ramp[4][:3] + (160,))
+    return im
+
+
+for _ramp, _n in ((SOULC, "slot_ring.png"), (VIOL, "call_ring.png")):
+    sheet = canvas(17 * 8, 17)
+    for f in range(8):
+        sheet.alpha_composite(ring(_ramp, f), (17 * f, 0))
+    hsave(sheet, _n)
+
+# les pointes de la case Légion : 0 à 4 ombres levées
+pips = canvas(17 * 5, 17)
+for n in range(5):
+    for i, (x, y) in enumerate(((8, 1), (15, 8), (8, 15), (1, 8))):
+        if i < n:
+            sprite(pips, [".h.", "hcs", ".s."], {"h": VIOL[4], "c": VIOL[3], "s": VIOL[2]}, n * 17 + x - 1, y - 1, outline=False)
+hsave(pips, "pips.png")
+
+# la gemme du centre : un cœur d'âme qui bat (9 x 9, 8 images)
+core = canvas(9 * 8, 9)
+for f, r in enumerate((2, 3, 4, 3, 3, 2, 2, 2)):
+    for y in range(9):
+        for x in range(9):
+            dd = abs(x - 4) + abs(y - 4)
+            if dd <= r:
+                c = SOULC[4] if dd == 0 else SOULC[3] if dd < r - 1 else SOULC[2] if dd < r else SOULC[1]
+                core.putpixel((f * 9 + x, y), c)
+            elif dd == r + 1:
+                core.putpixel((f * 9 + x, y), OUT)
+hsave(core, "core.png")

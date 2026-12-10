@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.1.0-alpha.7 · The Living Seal
+
+- **The HUD is animated** (no mod: Apoli overlays read the world clock). The frames' halo breathes, a soul current flows through both bars, the soul flames above and below flicker, and the heart at the centre of the medallion beats.
+- **The four diamonds each have a role**, one per key:
+  - top · **Strike** (primary): Grave Smash.
+  - right · **Oath** (secondary, standing): your oath's signature, shown with its own icon (shield, crown, moon, lantern, dagger), or a closed seal while you have none.
+  - bottom · **Veil** (sneak + secondary): Veil Crossing. It shows an eye in the world and a door in the Ashen Reach, and it dims when you lack the 5 carried souls.
+  - left · **Legion** (ternary): Grasp and Rise. Its four tips light up one per raised shadow, and it calls in violet when an echo is close enough to raise.
+  - A ready diamond lights its setting and two white sparks circle it. On cooldown, a veil rises and the icon dims.
+
 ## 0.1.0-alpha.6 · Thorns and Ectoplasm
 
 - **The HUD breaks out of its straight lines**: horns and fangs on the medallion, a tattered banner, claw-tipped bars with a crest of thorns and ectoplasm drips, a rippling soul current in the bars, and bigger soul flames.

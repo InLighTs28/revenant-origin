@@ -19,14 +19,14 @@ FA, FS = 108, 96         # largeur utile des barres d'Ancrage et d'âmes
 SLOTS = {1: (22, 12), 2: (32, 22), 3: (22, 32), 4: (12, 22)}   # cases du médaillon (voir rvn_hudart.py)
 
 
-def ov(tex, x, y, w, h, tw, th, u=0, v=0, rw=None, rh=None, cond=None):
+def ov(tex, x, y, w, h, tw, th, u=0, v=0, rw=None, rh=None, cond=None, a=1.0):
     """Une image à l'écran, en pixel art 1:1. ATTENTION : region_width / region_height sont des ENTIERS
     fixes dans Apoli (pas d'expression) ; x, y, width, height, u, v acceptent des expressions."""
     e = {"texture": TEX + tex, "draw_mode": "texture", "draw_phase": "below_hud",
          "hide_with_hud": True, "visible_in_third_person": True, "anchor": "top_left",
          "x": x, "y": y, "width": w, "height": h, "u": u, "v": v,
          "region_width": rw if rw is not None else w, "region_height": rh if rh is not None else h,
-         "texture_width": tw, "texture_height": th, "strength": 1.0,
+         "texture_width": tw, "texture_height": th, "strength": a,
          "red": 1.0, "green": 1.0, "blue": 1.0}
     if cond:
         e["condition"] = cond
@@ -48,6 +48,32 @@ def digits(x, y, val, res_id, n=3, hide_zero=False):
     return out
 
 
+# --- l'animation : world_time compte les ticks du monde (20 par seconde), même en pause du cycle jour/nuit.
+WT = "world_time"
+
+
+def frame8(speed=3, off=0):
+    """Numéro d'image 0..7 qui avance d'une image tous les « speed » ticks."""
+    return f"(floor(({WT} + {off}) / {speed}) - 8 * floor(({WT} + {off}) / {8 * speed}))"
+
+
+BREATH = f"(0.55 + 0.45 * sin({WT} * 0.07))"           # le halo des cadres respire (~4,5 s)
+FP = 36                                                 # période du courant d'âme (rvn_hudart.py)
+FLOW = f"(floor({WT} / 2) - {FP} * floor({WT} / {2 * FP}))"
+
+
+def aura_of(tex, x, y, w, h, tw, th, **k):
+    return ov(tex.replace(".png", "_aura.png"), x, y, w, h, tw, th, a=BREATH, **k)
+
+
+def ready(k):
+    """1 quand la case k est prête, 0 en recharge."""
+    return f"(1 - min(1, resource(rvn:hud_c{k})))"
+
+
+IN_REACH = {"type": "apoli:dimension", "dimension": f"{NS}:ashen_reach"}
+NOT_REACH = dict(IN_REACH, inverted=True)
+
 S = "resource(rvn:souls_bar)"
 CAP = "max(1, resource(rvn:hud_cap))"
 ANC = "resource(rvn:anchor)"
@@ -56,19 +82,57 @@ A2 = f"floor({FS} * min(1, {S} / {CAP}))"
 overlays = [
     # --- la plaque au nom, puis les barres (remplissage entier, le « vide » posé sur la part manquante,
     #     le cadre par-dessus), tout ça passe SOUS le médaillon ---
+    aura_of("plate.png", X0 + 28, Y0 + 2, 140, 25, 140, 25),
     ov("plate.png", X0 + 28, Y0 + 2, 140, 25, 140, 25),
     ov("numerals.png", X0 + 112, Y0 + 10, 12, 7, 72, 7, u="12 * resource(rvn:hud_emp)"),
-    ov("fill_anchor.png", X0 + 38, Y0 + 23, FA, 6, FA, 6),
+    ov("fill_anchor.png", X0 + 38, Y0 + 23, FA, 6, FA + FP, 6, u=FLOW),
     ov("track_anchor.png", f"{X0 + 38} + {A1}", Y0 + 23, f"{FA} - {A1}", 6, 1, 6, rw=1, rh=6),
+    aura_of("bar_anchor.png", X0 + 32, Y0 + 13, 136, 27, 136, 27),
     ov("bar_anchor.png", X0 + 32, Y0 + 13, 136, 27, 136, 27),
-    ov("fill_souls.png", X0 + 41, Y0 + 35, FS, 3, FS, 3),
+    ov("fill_souls.png", X0 + 41, Y0 + 35, FS, 3, FS + FP, 3, u=f"{FP} - {FLOW}"),
     ov("track_souls.png", f"{X0 + 41} + {A2}", Y0 + 35, f"{FS} - {A2}", 3, 1, 3, rw=1, rh=3),
+    aura_of("bar_souls.png", X0 + 36, Y0 + 29, 118, 18, 118, 18),
     ov("bar_souls.png", X0 + 36, Y0 + 29, 118, 18, 118, 18),
     # --- les volutes d'âme, puis le médaillon : ombre cerclée de spectre, translucide quand on est une Ombre ---
-    ov("wisps_up.png", X0 + 12, Y0 - 22, 22, 14, 22, 14),
-    ov("wisps_down.png", X0 + 12, Y0 + 52, 22, 14, 22, 14),
+    ov("wisps_up.png", X0 + 12, Y0 - 22, 22, 14, 176, 14, u=f"22 * {frame8(3)}"),
+    ov("wisps_down.png", X0 + 12, Y0 + 52, 22, 14, 176, 14, u=f"22 * {frame8(4, 5)}"),
+    aura_of("medallion.png", X0 - 10, Y0 - 10, 65, 65, 130, 65, cond=res("hud_ves", ">=", 1)),
+    aura_of("medallion.png", X0 - 10, Y0 - 10, 65, 65, 130, 65, u=65, cond=res("hud_ves", "==", 0)),
     ov("medallion.png", X0 - 10, Y0 - 10, 65, 65, 130, 65, cond=res("hud_ves", ">=", 1)),
     ov("medallion.png", X0 - 10, Y0 - 10, 65, 65, 130, 65, u=65, cond=res("hud_ves", "==", 0)),
+    # le cœur d'âme bat au centre
+    ov("core.png", X0 + 18, Y0 + 18, 9, 9, 72, 9, u=f"9 * {frame8(3)}"),
+]
+
+
+# --- les quatre losanges : chacun une touche, un rôle, des états (voir rvn_hudart.py, section 7) ---
+def icon(k, u, cond=None, a=None):
+    cx, cy = SLOTS[k]
+    return ov("icons.png", X0 + cx - 4, Y0 + cy - 4, 9, 9, 99, 9, u=u, cond=cond,
+              a=a if a is not None else f"(0.4 + 0.6 * {ready(k)})")
+
+
+for k, (cx, cy) in SLOTS.items():
+    c = res(f"hud_c{k}", "==", 0)
+    if k == 2:
+        c = {"type": "apoli:and", "conditions": [c, res("hud_oath", ">=", 1)]}
+    overlays.append(ov("slot_ring.png", X0 + cx - 8, Y0 + cy - 8, 17, 17, 136, 17, u=f"17 * {frame8(3, 7 * k)}",
+                       cond=c, a=f"(0.75 + 0.25 * sin({WT} * 0.15 + {k}))"))
+overlays += [
+    icon(1, 0),                                                                    # FRAPPE : marteau
+    icon(2, "9 * (1 + resource(rvn:hud_oath))",                                    # (le sceau reste terne)
+         a=f"(0.4 + 0.6 * {ready(2)}) * (0.5 + 0.5 * min(1, resource(rvn:hud_oath)))"),                                   # SERMENT : sceau, ou l'icône du serment
+    icon(3, 63, cond=NOT_REACH,                                                    # VOILE : œil (terne sans 5 âmes)
+         a=f"(0.4 + 0.6 * {ready(3)}) * (0.45 + 0.55 * min(1, floor({'resource(rvn:souls_bar)'} / 5)))"),
+    icon(3, 72, cond=IN_REACH),                                                    #         porte, dans les Confins
+    icon(4, 81, cond=res("hud_echo", "==", 0)),                                    # LÉGION : crâne...
+    icon(4, 90, cond=res("hud_echo", ">=", 1), a=f"(0.75 + 0.25 * sin({WT} * 0.5))"),  # ... qui appelle
+]
+cx, cy = SLOTS[4]
+overlays += [
+    ov("pips.png", X0 + cx - 8, Y0 + cy - 8, 17, 17, 85, 17, u="17 * resource(rvn:hud_leg)", cond=res("hud_leg", ">=", 1)),
+    ov("call_ring.png", X0 + cx - 8, Y0 + cy - 8, 17, 17, 136, 17, u=f"17 * {frame8(2)}",
+       cond=res("hud_echo", ">=", 1), a=f"(0.6 + 0.4 * sin({WT} * 0.5))"),
 ]
 # l'Ancrage écrit sur sa barre : « 72/100 »
 overlays += digits(X0 + 80, Y0 + 23, ANC, "anchor")
@@ -91,7 +155,7 @@ overlays.append(ov("counters.png", X0 + 82, CY, 9, 9, 27, 9, u=18))
 overlays += digits(X0 + 92, CY + 2, "resource(rvn:hud_ves)", "hud_ves", n=1)
 
 hud = {"type": "apoli:multiple", "hidden": True, "draw": {"type": "apoli:overlay", "overlays": overlays}}
-for k, mx in (("cap", 1000), ("emp", 5), ("ves", 4), ("asc", 999), ("c1", 100), ("c2", 100), ("c3", 100), ("c4", 100)):
+for k, mx in (("cap", 1000), ("emp", 5), ("ves", 4), ("asc", 999), ("oath", 5), ("echo", 1), ("leg", 4), ("c1", 100), ("c2", 100), ("c3", 100), ("c4", 100)):
     hud[k] = {"type": "apoli:resource", "min": 0, "max": mx, "start_value": 0, "hud_render": {"should_render": False}}
 power("hud", hud)
 
@@ -113,5 +177,17 @@ for i in range(1, 5):
              "scoreboard players operation #p rvn.tmp *= #100 rvn.tmp",
              f"execute if score @s rvn.cm{i} matches 1.. run scoreboard players operation #p rvn.tmp /= @s rvn.cm{i}",
              f"apoli:resource operation @s {NS}:hud_c{i} = #p rvn.tmp"]
+# les losanges : quel serment, un écho à relever tout près, combien d'ombres levées
+sync += ["scoreboard players set #o rvn.tmp 0"]
+sync += [f"execute if entity @s[tag=rvn.c_{t}] run scoreboard players set #o rvn.tmp {i}"
+         for i, t in enumerate(("iron", "shadow", "veil", "vigil", "shroud"), 1)]
+sync += [f"apoli:resource operation @s {NS}:hud_oath = #o rvn.tmp",
+         "execute store success score #o rvn.tmp if entity @e[type=minecraft:marker,tag=rvn.echo,distance=..6]",
+         f"apoli:resource operation @s {NS}:hud_echo = #o rvn.tmp",
+         "scoreboard players set #o rvn.tmp 0",
+         "scoreboard players operation #me rvn.tmp = @s rvn.id",
+         "execute as @e[tag=rvn.shadow] if score @s rvn.eown = #me rvn.tmp run scoreboard players add #o rvn.tmp 1",
+         "execute if score #o rvn.tmp matches 5.. run scoreboard players set #o rvn.tmp 4",
+         f"apoli:resource operation @s {NS}:hud_leg = #o rvn.tmp"]
 hook("hud/sync", "\n".join(sync))
 hook("load", "\n".join(f"scoreboard objectives add rvn.cd{i} dummy\nscoreboard objectives add rvn.cm{i} dummy" for i in range(1, 5)))
