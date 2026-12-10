@@ -4,6 +4,12 @@ Tout passe par le menu de debug. Tape `/function rvn:debug` dans le chat (il fau
 
 Coche chaque ligne quand elle marche, et note ce qui ne va pas.
 
+Raccourcis du menu :
+- **Palier** : rangée « Emprise », de [0] à [V].
+- **Une voie entière** : rangée « Serment ». Chaque bouton vide l'arbre puis achète toute la branche, clé comprise (touche K pour vérifier).
+- **Niveau max** : [TOUT AU MAX] donne Emprise V, Ascension 250, netherite, Ossuaire plein et les légendes. Choisis ensuite un serment.
+- **Repartir de zéro** : [Vider l'arbre], puis [Réinitialiser].
+
 ## 1. Le HUD
 
 - [ ] Avec une armure (bouton `[Fer ×4]`), le médaillon est opaque. Sans armure (`[Ombre]`), il devient translucide.
@@ -16,6 +22,8 @@ Coche chaque ligne quand elle marche, et note ce qui ne va pas.
 - [ ] Losange du haut (Frappe) : il s'éteint après un Écrasement, puis se rallume avec ses étincelles.
 - [ ] Losange de droite (Serment) : sceau fermé sans serment, puis l'icône de ton serment.
 - [ ] Losange du bas (Voile) : œil terne sous 5 âmes portées, porte dans les Confins.
+- [ ] Une case en recharge affiche ses secondes restantes.
+- [ ] Les pastilles sous les compteurs apparaissent avec leur minuteur : Fondu, Coquille, Marée, Jugement, écho.
 - [ ] Losange de gauche (Légion) : il appelle en violet près d'un écho (bouton `[Écho : soldat]`), et ses pointes s'allument une par ombre levée.
 
 ## 2. L'Ascension

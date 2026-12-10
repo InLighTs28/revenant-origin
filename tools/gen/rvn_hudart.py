@@ -637,3 +637,25 @@ for f in range(FLN):
     drip_frame(fr_, _C - 2, _C + 31 + FLY, f)
     fl.alpha_composite(fr_, (FLW * f, 0))
 hsave(fl, "flames.png")
+
+# ================================================================== 9. minuteurs (alpha.9)
+# Une pastille sombre sous les secondes restantes d'une case en recharge (11 x 8).
+cdp = canvas(11, 8)
+metal_shape(cdp, poly_mask(11, 8, [(1, 0), (9, 0), (10, 1), (10, 6), (9, 7), (1, 7), (0, 6), (0, 1)]), PANEL, spec=False)
+hsave(cdp, "cd_plate.png")
+# Icônes des effets en cours (9 x 9) : Fondu, Coquille, Marée, Jugement, écho qui s'efface
+TIMER_ICONS = [
+    ([".hhhhh.", "hb...bs", "b.c.c.s", "b.....s", "hb...bs", ".bbbbs.", "..sss.."], SOULC),   # Fondu (capuche vide)
+    ([".hhhhh.", "hb...bs", "h.....s", "h..c..s", "b.....s", ".b...s.", "..sss.."], METAL),   # Coquille
+    (["...h...", "..hb...", ".hbcb..", "hbcccbs", ".bbcbs.", "..bss..", "...s..."], SOULC),   # Marée
+    (["...h...", "...h...", "...b...", "...b...", "hbbbbbs", "...b...", "...s..."], GOLD),    # Jugement (recharge)
+    (["..h....", ".hb.h..", "..bhb..", ".hbcb..", "hbcccb.", ".bcccs.", "..sss.."], VIOL),    # écho qui s'efface
+]
+tic = canvas(9 * len(TIMER_ICONS), 9)
+for i, (rows, r) in enumerate(TIMER_ICONS):
+    sprite(tic, rows, {"h": r[4], "b": r[3], "c": r[2], "s": r[1]}, i * 9 + 1, 1)
+hsave(tic, "timers.png")
+# Le fond d'une pastille de minuteur (24 x 11)
+chip = canvas(24, 11)
+metal_shape(chip, poly_mask(24, 11, [(4, 0), (22, 0), (23, 1), (23, 9), (22, 10), (4, 10), (0, 5)]), PANEL, spec=False)
+hsave(chip, "chip.png", glow=True)

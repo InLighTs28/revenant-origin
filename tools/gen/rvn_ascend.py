@@ -124,3 +124,82 @@ wfn("debug/ascend_reset", """
     scoreboard players set @s rvn.asc 0
     function rvn:ascend/apply
 """)
+
+# ===========================================================================
+# Debug : paliers, serments complets, niveau max (alpha.9)
+# ===========================================================================
+# La commande d'Apoli « apoli:skill_tree buy <joueur> <nœud> force » achète un nœud sans payer ;
+# « unbuy » le retire. On s'en sert pour poser une branche entière d'un coup.
+_kids = {}
+for _n in NODES:
+    _kids.setdefault(_n[1], []).append(_n[0])
+
+
+def _branch(root):
+    out, todo = [], [root]
+    while todo:
+        n = todo.pop(0)
+        out.append(n)
+        todo += _kids.get(n, [])
+    return out
+
+
+_ALL = [n for o in OATHS for n in _branch(o)]
+wfn("debug/tree_clear", "\n".join(
+    ["    # rvn:debug/tree_clear — retire tous les nœuds (les enfants d'abord)."] +
+    [f"    apoli:skill_tree unbuy @s {NS}:{n}" for n in reversed(_ALL)]))
+for o in OATHS:
+    k = o.split("_")[1]
+    wfn(f"debug/oath_{k}", "\n".join(
+        [f"    # rvn:debug/oath_{k} — change de serment : vide l'arbre, puis pose toute la branche {k}, clé comprise.",
+         "    function rvn:debug/tree_clear"] +
+        [f"    apoli:skill_tree buy @s {NS}:{n} force" for n in _branch(o)] +
+        [f'    tellraw @s {{"translate":"rvn.dbg.oath_ok","fallback":"Whole branch sworn: %s","color":"green","with":["{k}"]}}']))
+L("rvn.dbg.oath_ok", "Whole branch sworn: %s", "Branche entière prêtée : %s")
+wfn("debug/dom", """
+    # rvn:debug/dom {n} — fixe l'Emprise (0 à 5) sans passer par l'Autel. Les points de Voie ne sont pas donnés.
+    $scoreboard players set @s rvn.emp $(n)
+    tellraw @s [{"text":"Dominion → ","color":"gray"},{"score":{"name":"@s","objective":"rvn.emp"},"color":"gold"}]
+""")
+wfn("debug/max", """
+    # rvn:debug/max — tout au maximum : Emprise V, Ascension 250, armure de netherite, Ossuaire plein,
+    # les quatre légendes, la Marée chargée. Le serment, lui, se choisit avec les boutons « Serment ».
+    scoreboard players set @s rvn.emp 5
+    scoreboard players set @s rvn.asc 250
+    function rvn:ascend/apply
+    function rvn:debug/kit {m:"netherite"}
+    scoreboard players set @s rvn.anchor 2000
+    scoreboard players add @s rvn.bank 5000
+    function rvn:debug/ossuary
+    function rvn:debug/legends
+    tellraw @s {"translate":"rvn.dbg.max_ok","fallback":"Everything at maximum. Now pick an oath.","color":"gold"}
+""")
+L("rvn.dbg.max_ok", "Everything at maximum. Now pick an oath.", "Tout est au maximum. Choisis maintenant un serment.")
+
+
+def _row(key, en, fr, btns):
+    L(f"rvn.dbg.{key}", en, fr)
+    parts = [f'{{"translate":"rvn.dbg.{key}","fallback":"{en}","color":"#E8E1CF"}}']
+    for i, (ben, bfr, c, col) in enumerate(btns):
+        L(f"rvn.dbg.{key}{i}", ben, bfr)
+        cj = c.replace('"', '\\"')
+        parts.append(f'" ",{{"translate":"rvn.dbg.{key}{i}","fallback":"{ben}","color":"{col}",'
+                     f'"clickEvent":{{"action":"run_command","value":"/{cj}"}},'
+                     f'"hoverEvent":{{"action":"show_text","contents":"/{cj}"}}}}')
+    return "tellraw @s [" + ",".join(parts) + "]"
+
+
+hook("debug", "\n".join([
+    _row("rdom", "Dominion", "Emprise",
+         [(f"[{r}]", f"[{r}]", f"function rvn:debug/dom {{n:{n}}}", "gold")
+          for n, r in enumerate(["0", "I", "II", "III", "IV", "V"])]),
+    _row("roath", "Oath (whole branch)", "Serment (branche entière)",
+         [("[Iron]", "[Fer]", "function rvn:debug/oath_iron", "white"),
+          ("[Shadows]", "[Ombres]", "function rvn:debug/oath_shadow", "dark_purple"),
+          ("[Veil]", "[Voile]", "function rvn:debug/oath_veil", "dark_aqua"),
+          ("[Vigil]", "[Veille]", "function rvn:debug/oath_vigil", "aqua"),
+          ("[Shroud]", "[Linceul]", "function rvn:debug/oath_shroud", "dark_gray"),
+          ("[Empty the tree]", "[Vider l'arbre]", "function rvn:debug/tree_clear", "red")]),
+    _row("rmax", "Max", "Max",
+         [("[EVERYTHING AT MAX]", "[TOUT AU MAX]", "function rvn:debug/max", "gold")]),
+]))

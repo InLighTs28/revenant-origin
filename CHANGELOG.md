@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.0-alpha.9 · Every Second Counted
+
+- **Cooldowns in seconds**: a diamond on cooldown shows the seconds left on a small dark plate, on top of its rising veil.
+- **Active timers**: a row of chips under the counters, one per running effect with its seconds left. The chips cover Shadowmeld, Shell of Sighs, the Dark Tide window, Judgment's cooldown, and the time before the nearest echo fades. Chips appear and disappear on their own and close ranks to the left.
+- **Debug**: set Dominion directly (0 to V), swap to any oath with its whole branch already bought, empty the tree, and **EVERYTHING AT MAX** (Dominion V, Ascension 250, netherite, full Ossuary, the four legends).
+
 ## 0.1.0-alpha.8 · Candles of the Dead
 
 - The soul flames now burn **on** the medallion: they rise from the tip of the central spike, from both horns and from the side fangs. Their base is hidden behind the tip, and only their upper part sways. The flames breathe slowly on a 3-second loop, and embers rise from them.

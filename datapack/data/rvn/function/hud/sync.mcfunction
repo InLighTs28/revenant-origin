@@ -40,3 +40,53 @@ scoreboard players operation #me rvn.tmp = @s rvn.id
 execute as @e[tag=rvn.shadow] if score @s rvn.eown = #me rvn.tmp run scoreboard players add #o rvn.tmp 1
 execute if score #o rvn.tmp matches 5.. run scoreboard players set #o rvn.tmp 4
 apoli:resource operation @s rvn:hud_leg = #o rvn.tmp
+scoreboard players set #20 rvn.tmp 20
+scoreboard players operation #o rvn.tmp = @s rvn.cd1
+execute if score #o rvn.tmp matches ..0 run scoreboard players set #o rvn.tmp -19
+scoreboard players add #o rvn.tmp 19
+scoreboard players operation #o rvn.tmp /= #20 rvn.tmp
+apoli:resource operation @s rvn:hud_s1 = #o rvn.tmp
+scoreboard players operation #o rvn.tmp = @s rvn.cd2
+execute if score #o rvn.tmp matches ..0 run scoreboard players set #o rvn.tmp -19
+scoreboard players add #o rvn.tmp 19
+scoreboard players operation #o rvn.tmp /= #20 rvn.tmp
+apoli:resource operation @s rvn:hud_s2 = #o rvn.tmp
+scoreboard players operation #o rvn.tmp = @s rvn.cd3
+execute if score #o rvn.tmp matches ..0 run scoreboard players set #o rvn.tmp -19
+scoreboard players add #o rvn.tmp 19
+scoreboard players operation #o rvn.tmp /= #20 rvn.tmp
+apoli:resource operation @s rvn:hud_s3 = #o rvn.tmp
+scoreboard players operation #o rvn.tmp = @s rvn.cd4
+execute if score #o rvn.tmp matches ..0 run scoreboard players set #o rvn.tmp -19
+scoreboard players add #o rvn.tmp 19
+scoreboard players operation #o rvn.tmp /= #20 rvn.tmp
+apoli:resource operation @s rvn:hud_s4 = #o rvn.tmp
+scoreboard players operation #o rvn.tmp = @s rvn.meld
+execute if score #o rvn.tmp matches ..0 run scoreboard players set #o rvn.tmp -19
+scoreboard players add #o rvn.tmp 19
+scoreboard players operation #o rvn.tmp /= #20 rvn.tmp
+apoli:resource operation @s rvn:hud_tmeld = #o rvn.tmp
+scoreboard players operation #o rvn.tmp = @s rvn.shellt
+execute if score #o rvn.tmp matches ..0 run scoreboard players set #o rvn.tmp -19
+scoreboard players add #o rvn.tmp 19
+scoreboard players operation #o rvn.tmp /= #20 rvn.tmp
+apoli:resource operation @s rvn:hud_tshell = #o rvn.tmp
+scoreboard players operation #o rvn.tmp = @s rvn.jcd
+execute if score #o rvn.tmp matches ..0 run scoreboard players set #o rvn.tmp -19
+scoreboard players add #o rvn.tmp 19
+scoreboard players operation #o rvn.tmp /= #20 rvn.tmp
+apoli:resource operation @s rvn:hud_tjudg = #o rvn.tmp
+scoreboard players set #t rvn.tmp 0
+execute if score @s rvn.tide matches 1.. run scoreboard players operation #t rvn.tmp = @s rvn.tidet
+scoreboard players operation #o rvn.tmp = #t rvn.tmp
+execute if score #o rvn.tmp matches ..0 run scoreboard players set #o rvn.tmp -19
+scoreboard players add #o rvn.tmp 19
+scoreboard players operation #o rvn.tmp /= #20 rvn.tmp
+apoli:resource operation @s rvn:hud_ttide = #o rvn.tmp
+scoreboard players set #t rvn.tmp 0
+execute store result score #t rvn.tmp run scoreboard players get @e[type=minecraft:marker,tag=rvn.echo,distance=..6,sort=nearest,limit=1] rvn.et
+scoreboard players operation #o rvn.tmp = #t rvn.tmp
+execute if score #o rvn.tmp matches ..0 run scoreboard players set #o rvn.tmp -19
+scoreboard players add #o rvn.tmp 19
+scoreboard players operation #o rvn.tmp /= #20 rvn.tmp
+apoli:resource operation @s rvn:hud_techo = #o rvn.tmp
