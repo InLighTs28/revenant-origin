@@ -98,3 +98,12 @@ Raccourcis du menu :
 - [ ] Les Confins dans un **nouveau monde** : collines, et des biomes différents (F3 montre rvn:bone_dunes, rvn:soul_marsh...). L'Autel est posé sur une clairière plate.
 - [ ] Figura : ton skin se reconnaît, teinté de bleu et translucide. Sans armure, laisse l'Ancrage baisser : sous 50 %, le corps pâlit et perd des âmes ; sous 20 %, il tremble et part en cendres.
 - [ ] Figura : `[Être défait]` fait s'effondrer le corps en éclats d'âme. La reformation fait converger des flammes bleues vers toi, et un appel en attente fait tourner un cercle de feu bleu à tes pieds.
+
+## 10. Parvis, vivants défaits, vision stable, possession
+
+- [ ] `[Rebuild my lobby]` (debug) : place ronde, allées, lanternes, flèche avec feu de signal au nord, colonne d'âmes visible de loin.
+- [ ] Menu de l'Autel : cadre, sections, aucune clé brute (« rvn.… »). [Boussole de l'Autel] te donne une boussole qui pointe vers l'Autel.
+- [ ] Un cochon ou un villageois amené dans les Confins se défait. Un zombie ou un squelette, non.
+- [ ] La nuit, passe devant une torche : le filtre ne clignote plus. Il s'éteint 3 s après être revenu en pleine lumière.
+- [ ] Possession d'un zombie, puis d'un golem de fer : l'actionbar affiche chances et durée, plus faibles pour le golem. Plus de chute lente en possédant.
+- [ ] Figura : ton skin se lit nettement, teinté de bleu pâle.

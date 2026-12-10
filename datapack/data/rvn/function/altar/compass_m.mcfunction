@@ -1,0 +1,1 @@
+$give @s minecraft:compass[minecraft:lodestone_tracker={target:{dimension:"rvn:ashen_reach",pos:[I;$(x),35,0]},tracked:false},minecraft:custom_name='{"translate":"rvn.item.compass","fallback":"Compass of the Altar","color":"#6FECDE","italic":false}']

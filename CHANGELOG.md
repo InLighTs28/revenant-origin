@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.1.0-alpha.14 · The Forecourt
+
+- **The Reach unmakes the living.** Any creature that is not undead loses 3 HP per second there, crumbling into ash and soul.
+- **Soul Sight no longer flickers.** The server decides whether it is dark, with a margin: the sight turns on at light 5 or less and only turns off after 3 s at light 10 or more. The client follows a synced resource, so passing a torch does nothing.
+- **The Forecourt.** The Altar now stands on a round plaza with four paths and eight lanterns. To the north rises a black spire crowned with a signal soul fire, and a column of soul fire above it is visible from far away. The Altar menu adds a *Compass of the Altar* that points to it from anywhere in the Reach. Debug: *Rebuild my lobby*.
+- **Menus.** The Altar menu now has a frame, sections (Souls, Realm, Vessel, Legion, Oath, Voice, Breach, Ascension) and indents. Every translated text now carries an English fallback, so without the resource pack you read English, never a raw key.
+- **Possession depends on the target.** Chance = 100 − 1.2 × max HP − 3 × armour (15 to 95 %). Hold = 30 s − 0.2 s × max HP − 0.5 s × armour (at least 5 s). The actionbar shows both. The Shade's slow falling is gone while possessing.
+
 ## 0.1.0-alpha.13 · Soul Sight
 
 - **Soul Sight.** In the dark, the Revenant sees through its own screen filter (a custom post shader): shadows lifted into cold grey-blue, a little colour kept, darker edges. Living beings within 20 blocks are outlined in soul blue, through walls, and only it sees them. This uses no Night Vision and no Glowing effect, and F4 turns the filter off and on.

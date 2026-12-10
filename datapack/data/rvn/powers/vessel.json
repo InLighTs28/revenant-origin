@@ -173,10 +173,19 @@
     "type": "apoli:action_over_time",
     "interval": 10,
     "condition": {
-      "type": "apoli:scoreboard",
-      "objective": "rvn.vessel",
-      "comparison": "==",
-      "compare_to": 0
+      "type": "apoli:and",
+      "conditions": [
+        {
+          "type": "apoli:scoreboard",
+          "objective": "rvn.vessel",
+          "comparison": "==",
+          "compare_to": 0
+        },
+        {
+          "type": "apoli:possessing",
+          "inverted": true
+        }
+      ]
     },
     "entity_action": {
       "type": "apoli:apply_effect",

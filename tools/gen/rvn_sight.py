@@ -8,7 +8,7 @@
 #  - les âmes : chaque être vivant à 20 blocs ou moins est cerné d'un contour bleu d'âme, à travers les murs,
 #    pour lui seul (apoli:entity_glow, côté client) ;
 #  - F4 (le bouton « shader » de Minecraft) coupe et rallume le filtre.
-DARK = {"type": "apoli:brightness", "comparison": "<", "compare_to": 0.3}
+DARK = {"type": "apoli:resource", "resource": f"{NS}:sight_on", "comparison": ">=", "compare_to": 1}
 power("sight", {
     "type": "apoli:multiple",
     "name": T("rvn.power.sight.name", "§3Soul Sight", "§3Vue des âmes"),
@@ -18,6 +18,7 @@ power("sight", {
     "badges": [badge("rvn.badge.sight",
         "§3§lSOUL SIGHT\n§fIn the dark §8→ §7your own vision, cold and clear\n§fSouls §8→ §7living beings within 20 blocks, through walls\n§fOnly you §8→ §7see it\n§fF4 §8→ §7turns the filter off and on",
         "§3§lVUE DES ÂMES\n§fDans le noir §8→ §7ta propre vision, froide et nette\n§fLes âmes §8→ §7les êtres vivants à 20 blocs, à travers les murs\n§fToi seul §8→ §7les vois\n§fF4 §8→ §7coupe et rallume le filtre", "info")],
+    "on": {"type": "apoli:resource", "min": 0, "max": 1, "start_value": 0, "hud_render": {"should_render": False}},
     "filter": {"type": "apoli:shader", "shader": f"{NS}:shaders/post/soul_sight.json", "toggleable": True, "condition": DARK},
     "lift": {"type": "apoli:night_vision", "strength": 0.55, "condition": DARK},
     "souls": {"type": "apoli:entity_glow", "use_teams": False, "red": 0.35, "green": 0.95, "blue": 0.9,

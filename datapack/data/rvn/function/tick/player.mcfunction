@@ -69,3 +69,13 @@ execute if score @s rvn.cd2 matches 1.. run scoreboard players remove @s rvn.cd2
 execute if score @s rvn.cd3 matches 1.. run scoreboard players remove @s rvn.cd3 1
 execute if score @s rvn.cd4 matches 1.. run scoreboard players remove @s rvn.cd4 1
 scoreboard players add @s rvn.asc 0
+execute store result score #u rvn.tmp run time query gametime
+scoreboard players set #u20 rvn.tmp 20
+scoreboard players operation #u rvn.tmp %= #u20 rvn.tmp
+execute if score #u rvn.tmp matches 0 if dimension rvn:ashen_reach run function rvn:reach/unmake
+execute store result score #v rvn.tmp run time query gametime
+scoreboard players set #v5 rvn.tmp 5
+scoreboard players operation #v rvn.tmp %= #v5 rvn.tmp
+execute if score #v rvn.tmp matches 0 run function rvn:sight/tick
+execute if score #u rvn.tmp matches 0 if dimension rvn:ashen_reach run function rvn:reach/beacon
+execute if entity @s[tag=rvn.possessing] if score @s rvn.ust matches 1.. run scoreboard players remove @s rvn.ust 1

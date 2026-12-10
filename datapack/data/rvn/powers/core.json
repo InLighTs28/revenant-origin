@@ -91,5 +91,26 @@
       "type": "apoli:execute_command",
       "command": "tag @s add rvn.possessing"
     }
+  },
+  "possess_end": {
+    "type": "apoli:action_over_time",
+    "interval": 1,
+    "condition": {
+      "type": "apoli:and",
+      "conditions": [
+        {
+          "type": "apoli:possessing"
+        },
+        {
+          "type": "apoli:scoreboard",
+          "objective": "rvn.ust",
+          "comparison": "<=",
+          "compare_to": 0
+        }
+      ]
+    },
+    "entity_action": {
+      "type": "apoli:end_possession"
+    }
   }
 }

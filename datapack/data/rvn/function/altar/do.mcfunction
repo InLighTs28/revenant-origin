@@ -13,3 +13,4 @@ execute if score @s rvn.menu matches 41 if entity @s[tag=rvn.oathed] run functio
 execute if score @s rvn.menu matches 31 run function rvn:legion/ossuary
 execute if score @s rvn.menu matches 73 run function rvn:call/whisper
 execute if score @s rvn.menu matches 51 run function rvn:ascend/try
+execute if score @s rvn.menu matches 74 run function rvn:altar/compass

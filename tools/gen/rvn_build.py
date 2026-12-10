@@ -308,6 +308,9 @@ power("core", {
     "possess_flag": {"type": "apoli:action_over_time", "interval": 1,
                      "condition": {"type": "apoli:possessing"},
                      "entity_action": cmd("tag @s add rvn.possessing")},
+    "possess_end": {"type": "apoli:action_over_time", "interval": 1,
+                    "condition": AND({"type": "apoli:possessing"}, {"type": "apoli:scoreboard", "objective": "rvn.ust", "comparison": "<=", "compare_to": 0}),
+                    "entity_action": {"type": "apoli:end_possession"}},
 })
 
 # --- vessel : l'Enveloppe -----------------------------------------------------
@@ -340,7 +343,8 @@ power("vessel", {
                    "modifier": {"operation": "multiply_total_multiplicative", "amount": -0.75}},
     "shade_fall": {"type": "apoli:invulnerability", "condition": SHADE,
                    "damage_condition": {"type": "apoli:in_tag", "tag": "minecraft:is_fall"}},
-    "shade_float": {"type": "apoli:action_over_time", "interval": 10, "condition": SHADE,
+    "shade_float": {"type": "apoli:action_over_time", "interval": 10,
+                    "condition": AND(SHADE, {"type": "apoli:possessing", "inverted": True}),
                     "entity_action": {"type": "apoli:apply_effect", "effect": {
                         "effect": "minecraft:slow_falling", "duration": 15, "amplifier": 0,
                         "is_ambient": True, "show_particles": False, "show_icon": False}}},
@@ -476,8 +480,8 @@ power("usurp", {
     "type": "apoli:active_self",
     "name": T("rvn.power.usurp.name", "§bUsurpation", "§bUsurpation"),
     "description": T("rvn.power.usurp.desc",
-        "§7§f[Primary, as a Shade]§7 Slip into the creature you look at and §bpossess§7 it for 30 s. Your Anchor stops fading meanwhile. Bosses resist. Cooldown 60 s. §8(experimental)",
-        "§7§f[Active 1, en Ombre]§7 Glisse-toi dans la créature que tu regardes et §bpossède-la§7 30 s. Ton Ancrage ne baisse plus pendant ce temps. Les boss résistent. Recharge 60 s. §8(expérimental)"),
+        "§7§f[Primary, as a Shade]§7 Slip into the creature you look at and §bpossess§7 it. The stronger it is (max health, armor), the lower your chances and the shorter the hold: up to 30 s for a weak creature, 5 s for a giant. Your Anchor stops fading meanwhile. Bosses resist. Cooldown 60 s. §8(experimental)",
+        "§7§f[Active 1, en Ombre]§7 Glisse-toi dans la créature que tu regardes et §bpossède-la§7. Plus elle est forte (PV max, armure), plus tes chances baissent et plus la prise est courte : jusqu'à 30 s pour une créature faible, 5 s pour un géant. Ton Ancrage ne baisse plus pendant ce temps. Les boss résistent. Recharge 60 s. §8(expérimental)"),
     "key": key("primary"), "cooldown": 1200,
     "hud_render": {"should_render": True, "sprite_location": "apoli:textures/gui/resource_bar.png", "icon_index": 6},
     "condition": AND(NOT_SNEAK(), SHADE, {"type": "apoli:possessing", "inverted": True}),
@@ -488,7 +492,14 @@ power("usurp", {
          "bientity_condition": {"type": "apoli:target_condition", "condition": AND(
              {"type": "apoli:living"},
              is_type(f"type=!minecraft:player,type=!#{NS}:unjudgeable"))},
-         "bientity_action": {"type": "apoli:possess", "duration": 600}},
+         "bientity_action": {"type": "apoli:and", "actions": [
+             {"type": "apoli:target_action", "action": cmd(f"function {NS}:usurp/roll")},
+             {"type": "apoli:if_else",
+              "condition": {"type": "apoli:target_condition", "condition": {"type": "apoli:scoreboard", "objective": "rvn.uok", "comparison": ">=", "compare_to": 1}},
+              "if_action": {"type": "apoli:and", "actions": [
+                  {"type": "apoli:actor_action", "action": cmd(f"function {NS}:usurp/ok")},
+                  {"type": "apoli:possess", "duration": 600}]},
+              "else_action": {"type": "apoli:actor_action", "action": cmd(f"function {NS}:usurp/fail")}}]}},
         sound("minecraft:particle.soul_escape", 1.0, 0.5)),
 })
 
@@ -1368,6 +1379,7 @@ exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "rvn_sight.py
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "rvn_realm.py"), encoding="utf-8").read())
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "rvn_hud.py"), encoding="utf-8").read())
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "rvn_ascend.py"), encoding="utf-8").read())
+exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "rvn_polish.py"), encoding="utf-8").read())
 
 # ===========================================================================
 # 5. Langues (resource pack)
