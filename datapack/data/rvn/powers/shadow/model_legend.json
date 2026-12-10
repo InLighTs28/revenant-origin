@@ -1,0 +1,22 @@
+{
+  "type": "apoli:multiple",
+  "hidden": true,
+  "armor": {
+    "type": "apoli:custom_model_render",
+    "mode": "geometry",
+    "model": "rvn:shadow_legend",
+    "texture": "rvn:textures/entity/shadow/geo/legend.png",
+    "render_type": "cutout_no_cull",
+    "bind_body_parts": true,
+    "visible_while_invisible": false
+  },
+  "glow": {
+    "type": "apoli:custom_model_render",
+    "mode": "geometry",
+    "model": "rvn:shadow_legend",
+    "texture": "rvn:textures/entity/shadow/geo/legend_glow.png",
+    "render_type": "emissive",
+    "bind_body_parts": true,
+    "visible_while_invisible": false
+  }
+}

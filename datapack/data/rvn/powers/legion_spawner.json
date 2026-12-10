@@ -25,7 +25,8 @@
           "max_life_ticks": 6000,
           "summon_id": "rvn:legion",
           "powers": [
-            "rvn:shadow/body"
+            "rvn:shadow/body",
+            "rvn:shadow/model_soldier"
           ],
           "offset": {
             "x": 0,
@@ -91,7 +92,8 @@
           "max_life_ticks": 6000,
           "summon_id": "rvn:legion",
           "powers": [
-            "rvn:shadow/body"
+            "rvn:shadow/body",
+            "rvn:shadow/model_tracker"
           ],
           "offset": {
             "x": 1,
@@ -157,7 +159,8 @@
           "max_life_ticks": 6000,
           "summon_id": "rvn:legion",
           "powers": [
-            "rvn:shadow/body"
+            "rvn:shadow/body",
+            "rvn:shadow/model_colossus"
           ],
           "offset": {
             "x": -1,
@@ -223,7 +226,8 @@
           "max_life_ticks": 6000,
           "summon_id": "rvn:legion",
           "powers": [
-            "rvn:shadow/body"
+            "rvn:shadow/body",
+            "rvn:shadow/model_legend"
           ],
           "offset": {
             "x": 0,
@@ -289,7 +293,8 @@
           "max_life_ticks": 6000,
           "summon_id": "rvn:legion",
           "powers": [
-            "rvn:shadow/body"
+            "rvn:shadow/body",
+            "rvn:shadow/model_legend"
           ],
           "offset": {
             "x": 1,
@@ -355,7 +360,8 @@
           "max_life_ticks": 6000,
           "summon_id": "rvn:legion",
           "powers": [
-            "rvn:shadow/body"
+            "rvn:shadow/body",
+            "rvn:shadow/model_legend"
           ],
           "offset": {
             "x": -1,
@@ -421,7 +427,8 @@
           "max_life_ticks": 6000,
           "summon_id": "rvn:legion",
           "powers": [
-            "rvn:shadow/body"
+            "rvn:shadow/body",
+            "rvn:shadow/model_legend"
           ],
           "offset": {
             "x": 0,

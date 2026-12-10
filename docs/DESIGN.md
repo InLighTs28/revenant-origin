@@ -233,3 +233,11 @@ Un désert gris et plat, nuit éternelle, brume épaisse, cendres qui flottent, 
 - **Modèle Figura** : avatar premium, distribué à part (contenu payant, hors de ce dépôt).
 - **HUD propre** (jauge d'Ancrage en flamme, compteur d'âmes, icônes de la Légion), à la manière de ZyoN.
 - **Une masse forgée d'âmes**, propre au Revenant.
+
+
+## Ajouts 0.1.0-alpha.5
+
+- `tools/gen/rvn_shroud.py` : le cinquième serment, le **Linceul** (assassin). Le Fondu (score `rvn.meld`, tag `rvn.melded`) et ses pouvoirs `shroud/*`. Les nœuds de l'arbre sont dans `rvn_v2.py`.
+- `tools/gen/rvn_ascend.py` : l'**Ascension**, une croissance sans fin. Le coût est 400 + 100 × rang ; le palier vaut ⌊√rang⌋ ; les bonus passent par des macros (`ascend/hp`, `ascend/shadow`).
+- `tools/gen/rvn_minionart.py` : les **modèles 3D des ombres**. Ce sont des fichiers `.geo.json` (format Bedrock / Blockbench) dans `assets/rvn/geo/`, affichés par le pouvoir `apoli:custom_model_render` que reçoit chaque clone. Les os `head`, `body`, `right_arm`… suivent les membres du joueur.
+- `tools/gen/rvn_hudart.py` : le HUD en pixel art, à 1 pixel de texture pour 1 pixel d'interface.

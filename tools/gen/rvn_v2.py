@@ -14,6 +14,7 @@ CLASSES = {
     7: ("wings", "Wings of the Void", "Ailes du néant"),           # Dragon
 }
 LEGEND_OF = {4: "wither", 5: "warden", 6: "elder_guardian", 7: "ender_dragon"}
+MODEL_OF = {1: "soldier", 2: "tracker", 3: "colossus", 4: "legend", 5: "legend", 6: "legend", 7: "legend"}
 wjson(f"data/{NS}/tags/entity_type/class_soldier.json", {"values": [f"minecraft:{e}" for e in (
     "zombie", "husk", "drowned", "zombie_villager", "skeleton", "stray", "bogged", "wither_skeleton",
     "piglin", "piglin_brute", "zombified_piglin", "pillager", "vindicator", "evoker", "illusioner", "witch")]})
@@ -229,7 +230,7 @@ def clone(c):
             "can_attack": True, "can_sit": False, "follow_owner": True,
             "inherit_equipment": False, "inherit_enchantments": False,
             "max_life_ticks": 6000, "summon_id": f"{NS}:legion",
-            "powers": [f"{NS}:shadow/body"],
+            "powers": [f"{NS}:shadow/body", f"{NS}:shadow/model_{MODEL_OF[c]}"],
             "offset": {"x": (c % 3) - 1, "y": 0, "z": -1.5}, "space": "local",
             # Au moment de l'apparition : acteur = le Revenant, cible = le clone.
             "bientity_action": {"type": "apoli:and", "actions": [
@@ -298,6 +299,17 @@ wfn("legion/ossuary", "\n".join([
     '    tellraw @s ["\\n",{"translate":"rvn.menu.oss_title","fallback":"OSSUARY · %s / %s · active at once: %s","color":"dark_purple","bold":true,"with":[{"score":{"name":"#oss","objective":"rvn.tmp"}},{"score":{"name":"#cap","objective":"rvn.tmp"}},{"score":{"name":"#act","objective":"rvn.tmp"}}]}]',
 ] + oss))
 L("rvn.menu.oss_title", "OSSUARY · %s / %s · active at once: %s", "OSSUAIRE · %s / %s · actives en même temps : %s")
+
+# Les modèles 3D des ombres (géométrie Bedrock, dessinée par rvn_minionart.py) : un pouvoir par modèle,
+# donné au clone au moment où il apparaît. Deux couches : l'armure, puis ce qui brille (yeux, runes, fils).
+for m in ("soldier", "tracker", "colossus", "legend"):
+    power(f"shadow/model_{m}", {"type": "apoli:multiple", "hidden": True,
+        "armor": {"type": "apoli:custom_model_render", "mode": "geometry", "model": f"{NS}:shadow_{m}",
+                  "texture": f"{NS}:textures/entity/shadow/geo/{m}.png", "render_type": "cutout_no_cull",
+                  "bind_body_parts": True, "visible_while_invisible": False},
+        "glow": {"type": "apoli:custom_model_render", "mode": "geometry", "model": f"{NS}:shadow_{m}",
+                 "texture": f"{NS}:textures/entity/shadow/geo/{m}_glow.png", "render_type": "emissive",
+                 "bind_body_parts": True, "visible_while_invisible": False}})
 
 # Le corps des ombres : un pouvoir donné aux CLONES (champ "powers" de summon_clone).
 power("shadow/body", {

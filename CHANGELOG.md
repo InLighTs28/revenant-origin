@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.1.0-alpha.5 · The Faceless Dark
+
+- **The HUD is redrawn in real pixel art**, one texture pixel per screen pixel, in a spirit, ghost and shadow style: a diamond medallion with your four abilities and their cooldowns, a name plate with the Dominion numeral, an Anchor bar, a Souls bar, counters, and soul wisps.
+- **Ascension, endless growth.** After Dominion V, banked souls buy Ascension ranks with no ceiling. Each rank costs more (400 + 100 per rank) and the gains slow down (based on the square root of the rank): more health for you, more health and damage for your shadows, and titles at ranks 10, 25, 50, 100 and 250.
+- **A fifth oath, the Shroud (assassin).** Shadowmeld: you vanish, and your first blow from the dark deals +6 damage. Its branch has Unseen Edge, Death Mark, Phantom Step, Severance and the keystone The Unseen.
+- **Shadows have 3D models** (no extra mod, drawn with Apoli): the soldier gets a horned helm and a sword, the tracker a hood and two daggers, the colossus a tusked helm and a mace, and legends a soul crown and a greatsword. Eyes and runes glow. Their skins are redone as bodies of shadow.
+
 ## 0.1.0-alpha.1 · First Ash
 
 The first playable draft of the Revenant. Nothing is balanced yet, nothing has been tested in game.

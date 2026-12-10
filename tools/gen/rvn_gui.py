@@ -244,6 +244,8 @@ for name, (tone, g) in GLYPHS.items():
         os.makedirs(nd, exist_ok=True)
         im.save(os.path.join(nd, "soul.png"))
 
+# Les modèles 3D des ombres (rvn_minionart.py) : géométrie, peinture, peaux.
+exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "rvn_minionart.py"), encoding="utf-8").read())
 # Le HUD (rvn_hudart.py) : emblème, barres, chiffres, cases de recharge.
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "rvn_hudart.py"), encoding="utf-8").read())
 print("gui OK :", OUT)

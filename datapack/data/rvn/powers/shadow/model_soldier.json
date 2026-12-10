@@ -1,0 +1,22 @@
+{
+  "type": "apoli:multiple",
+  "hidden": true,
+  "armor": {
+    "type": "apoli:custom_model_render",
+    "mode": "geometry",
+    "model": "rvn:shadow_soldier",
+    "texture": "rvn:textures/entity/shadow/geo/soldier.png",
+    "render_type": "cutout_no_cull",
+    "bind_body_parts": true,
+    "visible_while_invisible": false
+  },
+  "glow": {
+    "type": "apoli:custom_model_render",
+    "mode": "geometry",
+    "model": "rvn:shadow_soldier",
+    "texture": "rvn:textures/entity/shadow/geo/soldier_glow.png",
+    "render_type": "emissive",
+    "bind_body_parts": true,
+    "visible_while_invisible": false
+  }
+}
