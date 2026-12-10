@@ -1,0 +1,27 @@
+{
+  "parent": "rvn:phantom",
+  "name": {
+    "translate": "rvn.node.k_shroud.n",
+    "fallback": "IV · KEYSTONE · The Unseen"
+  },
+  "description": {
+    "translate": "rvn.node.k_shroud.d",
+    "fallback": "Shadowmeld lasts 10 s. Each kill while hidden extends it by 3 s and mends 2 hearts. End of the branch."
+  },
+  "icon": {
+    "texture": "minecraft:textures/block/wither_rose.png",
+    "width": 16,
+    "height": 16
+  },
+  "frame": "challenge",
+  "cost": {
+    "points": 3
+  },
+  "placement": [
+    13,
+    3
+  ],
+  "powers": [
+    "rvn:path/k_shroud"
+  ]
+}

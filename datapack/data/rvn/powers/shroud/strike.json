@@ -1,0 +1,79 @@
+{
+  "type": "apoli:multiple",
+  "hidden": true,
+  "bonus": {
+    "type": "apoli:modify_damage_dealt",
+    "condition": {
+      "type": "apoli:has_command_tag",
+      "command_tag": "rvn.melded"
+    },
+    "modifier": {
+      "operation": "addition",
+      "amount": 6.0
+    }
+  },
+  "reveal": {
+    "type": "apoli:self_action_on_hit",
+    "condition": {
+      "type": "apoli:has_command_tag",
+      "command_tag": "rvn.melded"
+    },
+    "entity_action": {
+      "type": "apoli:execute_command",
+      "command": "function rvn:shroud/unmeld"
+    }
+  },
+  "nofall": {
+    "type": "apoli:invulnerability",
+    "condition": {
+      "type": "apoli:and",
+      "conditions": [
+        {
+          "type": "apoli:has_command_tag",
+          "command_tag": "rvn.melded"
+        },
+        {
+          "type": "apoli:has_command_tag",
+          "command_tag": "rvn.p_phantom"
+        }
+      ]
+    },
+    "damage_condition": {
+      "type": "apoli:in_tag",
+      "tag": "minecraft:is_fall"
+    }
+  },
+  "wraith": {
+    "type": "apoli:self_action_on_kill",
+    "condition": {
+      "type": "apoli:and",
+      "conditions": [
+        {
+          "type": "apoli:has_command_tag",
+          "command_tag": "rvn.melded"
+        },
+        {
+          "type": "apoli:has_command_tag",
+          "command_tag": "rvn.p_wraith"
+        }
+      ]
+    },
+    "entity_action": {
+      "type": "apoli:and",
+      "actions": [
+        {
+          "type": "apoli:execute_command",
+          "command": "scoreboard players add @s rvn.meld 60"
+        },
+        {
+          "type": "apoli:execute_command",
+          "command": "effect give @s minecraft:invisibility 10 0 true"
+        },
+        {
+          "type": "apoli:heal",
+          "amount": 4.0
+        }
+      ]
+    }
+  }
+}

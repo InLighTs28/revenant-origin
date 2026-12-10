@@ -1,0 +1,20 @@
+{
+  "type": "apoli:modify_damage_dealt",
+  "hidden": true,
+  "condition": {
+    "type": "apoli:or",
+    "conditions": [
+      {
+        "type": "apoli:sneaking"
+      },
+      {
+        "type": "apoli:status_effect",
+        "effect": "minecraft:invisibility"
+      }
+    ]
+  },
+  "modifier": {
+    "operation": "multiply_total",
+    "amount": 0.3
+  }
+}

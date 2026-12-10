@@ -12,3 +12,6 @@ execute if entity @s[tag=rvn.p_forge] run tellraw @s ["  ",{"translate":"rvn.men
 tellraw @s [{"translate":"rvn.menu.ossuary","fallback":"[Ossuary: your shadows]","color":"dark_purple","clickEvent":{"action":"run_command","value":"/trigger rvn.menu set 31"}}]
 execute if score @s rvn.emp matches 2.. unless entity @s[tag=rvn.oathed] run tellraw @s {"translate":"rvn.menu.threshold","fallback":"The Threshold is open: press K and swear an oath.","color":"gold","italic":true}
 execute if entity @s[tag=rvn.oathed] run tellraw @s [{"translate":"rvn.menu.renounce","fallback":"[Renounce your oath · 100]","color":"red","clickEvent":{"action":"run_command","value":"/trigger rvn.menu set 41"}}]
+function rvn:ascend/cost
+execute if score @s rvn.emp matches 5.. run tellraw @s [{"translate":"rvn.menu.asc_state","fallback":"Ascension rank %s · tier %s","color":"dark_aqua","with":[{"score":{"name":"@s","objective":"rvn.asc"},"color":"aqua"},{"score":{"name":"@s","objective":"rvn.asct"},"color":"aqua"}]}]
+execute if score @s rvn.emp matches 5.. run tellraw @s [{"translate":"rvn.menu.ascend","fallback":"[Ascend · %s souls]","color":"aqua","with":[{"score":{"name":"#cost","objective":"rvn.tmp"}}],"clickEvent":{"action":"run_command","value":"/trigger rvn.menu set 51"}}]

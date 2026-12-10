@@ -1,0 +1,27 @@
+{
+  "parent": "rvn:unseen",
+  "name": {
+    "translate": "rvn.node.phantom.n",
+    "fallback": "III · Phantom Step"
+  },
+  "description": {
+    "translate": "rvn.node.phantom.d",
+    "fallback": "During Shadowmeld: Speed II, and falls no longer hurt you."
+  },
+  "icon": {
+    "texture": "minecraft:textures/item/feather.png",
+    "width": 16,
+    "height": 16
+  },
+  "frame": "goal",
+  "cost": {
+    "points": 2
+  },
+  "placement": [
+    12,
+    2
+  ],
+  "powers": [
+    "rvn:path/phantom"
+  ]
+}

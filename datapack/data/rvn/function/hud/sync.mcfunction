@@ -9,6 +9,7 @@ scoreboard players set #100 rvn.tmp 100
 apoli:resource operation @s rvn:hud_cap = @s rvn.cap
 apoli:resource operation @s rvn:hud_emp = @s rvn.emp
 apoli:resource operation @s rvn:hud_ves = @s rvn.vessel
+apoli:resource operation @s rvn:hud_asc = @s rvn.asc
 scoreboard players operation #p rvn.tmp = @s rvn.cd1
 scoreboard players operation #p rvn.tmp *= #100 rvn.tmp
 execute if score @s rvn.cm1 matches 1.. run scoreboard players operation #p rvn.tmp /= @s rvn.cm1

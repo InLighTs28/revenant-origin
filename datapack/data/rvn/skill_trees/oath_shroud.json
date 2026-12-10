@@ -1,0 +1,35 @@
+{
+  "parent": "rvn:revenant",
+  "name": {
+    "translate": "rvn.node.oath_shroud.n",
+    "fallback": "I · OATH OF THE SHROUD · The Wraith"
+  },
+  "description": {
+    "translate": "rvn.node.oath_shroud.d",
+    "fallback": "You strike from the dark. Signature: Shadowmeld (secondary): vanish for 6 s, and your first blow from the shadows deals +6 damage. Start of a branch: closes the other oaths."
+  },
+  "icon": {
+    "texture": "minecraft:textures/item/ink_sac.png",
+    "width": 16,
+    "height": 16
+  },
+  "frame": "goal",
+  "cost": {
+    "points": 4
+  },
+  "placement": [
+    13,
+    0
+  ],
+  "powers": [
+    "rvn:oath/meld",
+    "rvn:shroud/strike",
+    "rvn:path/oath_shroud"
+  ],
+  "excludes": [
+    "rvn:oath_iron",
+    "rvn:oath_shadow",
+    "rvn:oath_veil",
+    "rvn:oath_vigil"
+  ]
+}

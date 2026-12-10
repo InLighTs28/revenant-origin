@@ -1,11 +1,11 @@
 {
   "name": {
     "translate": "rvn.tree.name",
-    "fallback": "THE FOUR OATHS"
+    "fallback": "THE FIVE OATHS"
   },
   "description": {
     "translate": "rvn.tree.desc",
-    "fallback": "START: the four oaths, top row (rank I, 4 points = Dominion 1 + 2). Then go down your branch. END: the keystone at the bottom (rank IV). Points: 2 per Dominion tier, 1 per legendary shadow. Renounce at your Altar."
+    "fallback": "START: the five oaths, top row (rank I, 4 points = Dominion 1 + 2). Then go down your branch. END: the keystone at the bottom (rank IV). Points: 2 per Dominion tier, 1 per legendary shadow. Renounce at your Altar."
   },
   "icon": {
     "texture": "minecraft:textures/item/iron_chestplate.png",

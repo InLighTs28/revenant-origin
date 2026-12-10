@@ -345,17 +345,17 @@ L("rvn.msg.point", "+1 Path point · press K", "+1 point de Voie · touche K")
 # Coût d'un serment : 4 points = exactement les points des paliers d'Emprise 1 et 2.
 # C'est ce qui place « le Seuil » au palier 2 sans aucune autre règle.
 wjson(f"data/{NS}/skill_trees/revenant.json", {
-    "name": T("rvn.tree.name", "THE FOUR OATHS", "LES QUATRE SERMENTS"),
+    "name": T("rvn.tree.name", "THE FIVE OATHS", "LES CINQ SERMENTS"),
     "description": T("rvn.tree.desc",
-        "START: the four oaths, top row (rank I, 4 points = Dominion 1 + 2). Then go down your branch. END: the keystone at the bottom (rank IV). Points: 2 per Dominion tier, 1 per legendary shadow. Renounce at your Altar.",
-        "DÉBUT : les quatre serments, en haut (rang I, 4 points = Emprise 1 + 2). Puis on descend sa branche. FIN : la clé de voûte, en bas (rang IV). Points : 2 par palier d'Emprise, 1 par ombre légendaire. On renie à l'Autel."),
+        "START: the five oaths, top row (rank I, 4 points = Dominion 1 + 2). Then go down your branch. END: the keystone at the bottom (rank IV). Points: 2 per Dominion tier, 1 per legendary shadow. Renounce at your Altar.",
+        "DÉBUT : les cinq serments, en haut (rang I, 4 points = Emprise 1 + 2). Puis on descend sa branche. FIN : la clé de voûte, en bas (rang IV). Points : 2 par palier d'Emprise, 1 par ombre légendaire. On renie à l'Autel."),
     "icon": {"texture": "minecraft:textures/item/iron_chestplate.png", "width": 16, "height": 16},
     "frame": "challenge",
     "background": f"{NS}:textures/gui/advancements/ash.png",
     "auto_grant": False, "refundable": True,
     "condition": {"type": "origins:origin", "layer": "origins:origin", "origin": f"{NS}:revenant"},
 })
-OATHS = ["oath_iron", "oath_shadow", "oath_veil", "oath_vigil"]
+OATHS = ["oath_iron", "oath_shadow", "oath_veil", "oath_vigil", "oath_shroud"]
 NODES = [
     # id, parent, icône, x, y, coût, cadre, tags posés, pouvoirs donnés, EN nom/desc, FR nom/desc
     # ---------------------------------------------------------------- Serment du Fer
@@ -434,6 +434,25 @@ NODES = [
     ("k_vigil", "lantern", "key", 10, 3, 3, "challenge", ["p_beacon"], [],
      "KEYSTONE · Beacon", "Every 10 s, allies within 8 blocks slowly regenerate.",
      "CLÉ · Phare", "Toutes les 10 s, les alliés à 8 blocs se régénèrent doucement."),
+    # ---------------------------------------------------------------- Serment du Linceul (assassin, rvn_shroud.py)
+    ("oath_shroud", "revenant", "shadow", 13, 0, 4, "goal", ["c_shroud", "oathed"], ["oath/meld", "shroud/strike"],
+     "OATH OF THE SHROUD · The Wraith", "You strike from the dark. Signature: Shadowmeld (secondary): vanish for 6 s, and your first blow from the shadows deals +6 damage.",
+     "SERMENT DU LINCEUL · Le Spectre", "Tu frappes depuis le noir. Signature : Fondu dans l'ombre (active 2) : tu disparais 6 s, et ton premier coup sorti de l'ombre fait +6 dégâts."),
+    ("unseen", "oath_shroud", "shadow", 12, 1, 1, "task", [], ["shroud/unseen"],
+     "Unseen Edge", "While sneaking or invisible, your blows deal +30 % damage.",
+     "Lame invisible", "Accroupi ou invisible, tes coups font +30 % de dégâts."),
+    ("mark", "oath_shroud", "shadow", 14, 1, 1, "task", [], ["shroud/mark"],
+     "Death Mark", "Your blows mark the target: it glows for 8 s, for you and your allies, and takes +20 % damage from you.",
+     "Marque funèbre", "Tes coups marquent la cible : elle brille 8 s, pour toi et tes alliés, et subit +20 % de tes dégâts."),
+    ("phantom", "unseen", "shadow", 12, 2, 2, "goal", ["p_phantom"], [],
+     "Phantom Step", "During Shadowmeld: Speed II, and falls no longer hurt you.",
+     "Pas fantôme", "Pendant le Fondu : Vitesse II, et les chutes ne te blessent plus."),
+    ("sever", "mark", "shadow", 14, 2, 1, "goal", [], ["shroud/sever"],
+     "Severance", "Your blows deal +5 damage to a target under 30 % health.",
+     "Sentence", "Tes coups font +5 dégâts à une cible sous 30 % de sa vie."),
+    ("k_shroud", "phantom", "key", 13, 3, 3, "challenge", ["p_wraith"], [],
+     "KEYSTONE · The Unseen", "Shadowmeld lasts 10 s. Each kill while hidden extends it by 3 s and mends 2 hearts.",
+     "CLÉ · L'Invisible", "Le Fondu dure 10 s. Chaque mise à mort pendant le Fondu le prolonge de 3 s et rend 2 cœurs."),
 ]
 # Icônes : des textures du jeu (propres, lisibles, reconnues d'un coup d'œil).
 ICONS = {
@@ -445,14 +464,16 @@ ICONS = {
     "deep": "block/lodestone_top", "mist": "item/ender_pearl", "k_realm": "item/heart_of_the_sea",
     "oath_vigil": "item/totem_of_undying", "pact": "item/lead", "reprieve": "item/golden_apple",
     "lantern": "item/soul_lantern", "guard": "item/turtle_helmet", "k_vigil": "block/beacon",
+    "oath_shroud": "item/ink_sac", "unseen": "item/spyglass", "mark": "block/target_top",
+    "phantom": "item/feather", "sever": "item/iron_sword", "k_shroud": "block/wither_rose",
 }
 RANK = ["I", "II", "III", "IV"]
 for (nid, parent, icon, x, y, cost, frame, tags, pw, en_n, en_d, fr_n, fr_d) in NODES:
     # Rang dans le nom (I = serment, en haut ; IV = clé de voûte, la fin de la branche).
     en_n, fr_n = f"{RANK[y]} · {en_n}", f"{RANK[y]} · {fr_n}"
     if y == 0:
-        en_d += " Start of a branch: closes the other three oaths."
-        fr_d += " Début d'une branche : ferme les trois autres serments."
+        en_d += " Start of a branch: closes the other oaths."
+        fr_d += " Début d'une branche : ferme les autres serments."
     if y == 3:
         en_d += " End of the branch."
         fr_d += " Fin de la branche."

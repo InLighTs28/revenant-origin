@@ -40,8 +40,8 @@ ADV = [
      "Dominion I · A Name", "The realm beyond the veil learns your name.",
      "Emprise I · Un nom", "Le royaume d'au-delà du voile apprend ton nom."),
     ("dom2", "dom1", "goat_horn", "goal",
-     "Dominion II · The Threshold", "Four oaths wait beyond the Threshold. Press K.",
-     "Emprise II · Le Seuil", "Quatre serments attendent au-delà du Seuil. Touche K."),
+     "Dominion II · The Threshold", "Five oaths wait beyond the Threshold. Press K.",
+     "Emprise II · Le Seuil", "Cinq serments attendent au-delà du Seuil. Touche K."),
     ("oath_iron", "dom2", "netherite_chestplate", "goal",
      "Oath of Iron", "You swore to become the fortress.",
      "Serment du Fer", "Tu as juré de devenir la forteresse."),
@@ -54,6 +54,9 @@ ADV = [
     ("oath_vigil", "dom2", "totem_of_undying", "goal",
      "Oath of the Vigil", "You swore to keep the living from your own fate.",
      "Serment de la Veille", "Tu as juré de garder les vivants de ton propre sort."),
+    ("oath_shroud", "dom2", "ink_sac", "goal",
+     "Oath of the Shroud", "You swore that the dark would have your face.",
+     "Serment du Linceul", "Tu as juré que le noir porterait ton visage."),
     ("dom3", "dom2", "lodestone", "task",
      "Dominion III · The Court of Ash", "Your realm has walls now, and walls keep echoes.",
      "Emprise III · La cour de cendre", "Ton royaume a des murs, et les murs gardent les échos."),
@@ -102,7 +105,7 @@ hook("veil/to_domain", grant("crossing"))
 hook("altar/deposit", grant("bank"))
 for n in range(1, 6):
     hook("altar/raise_do", f"execute if score @s rvn.emp matches {n}.. run {grant(f'dom{n}')}")
-for k in ("iron", "shadow", "veil", "vigil"):
+for k in ("iron", "shadow", "veil", "vigil", "shroud"):
     hook("tick/player", f"execute if entity @s[tag=rvn.c_{k},advancements={{{NS}:revenant/oath_{k}=false}}] run {grant(f'oath_{k}')}")
 hook("legion/arise_ok", grant("arise"))
 hook("legion/arise_ok", f"execute if score #c rvn.tmp matches 4.. run {grant('legend')}")

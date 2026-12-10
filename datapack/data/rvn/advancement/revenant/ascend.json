@@ -1,0 +1,26 @@
+{
+  "parent": "rvn:revenant/dom5",
+  "display": {
+    "icon": {
+      "id": "minecraft:end_crystal"
+    },
+    "title": {
+      "translate": "rvn.adv.ascend.t",
+      "fallback": "Beyond the Absolute"
+    },
+    "description": {
+      "translate": "rvn.adv.ascend.d",
+      "fallback": "Dominion was only the first throne. Rise once more.",
+      "color": "#E8E1CF"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "granted": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

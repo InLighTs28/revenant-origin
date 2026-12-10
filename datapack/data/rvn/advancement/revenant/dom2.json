@@ -9,7 +9,7 @@
     },
     "description": {
       "translate": "rvn.adv.dom2.d",
-      "fallback": "Four oaths wait beyond the Threshold. Press K.",
+      "fallback": "Five oaths wait beyond the Threshold. Press K.",
       "color": "#E8E1CF"
     },
     "frame": "goal",

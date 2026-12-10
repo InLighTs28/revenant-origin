@@ -23,12 +23,15 @@ OATH_INFO = [
     ("vigil", "soul",
      "§b§lOATH OF THE VIGIL §8· §7The Keeper\n§fRole §8→ §7protect your allies\n§fSignature §8→ §7Soul Bulwark\n§fBranch §8→ §7Pact, Reprieve, Lantern, Beacon\n§fGift §8→ §7your allies' kills feed you too (Pact)",
      "§b§lSERMENT DE LA VEILLE §8· §7Le Gardien\n§fRôle §8→ §7protéger tes alliés\n§fSignature §8→ §7Rempart d'âmes\n§fBranche §8→ §7Pacte, Sursis, Lanterne, Phare\n§fDon §8→ §7les kills de tes alliés te nourrissent aussi (Pacte)"),
+    ("shroud", "shadow",
+     "§3§lOATH OF THE SHROUD §8· §7The Wraith\n§fRole §8→ §7assassin, strike from the dark\n§fSignature §8→ §7Shadowmeld\n§fBranch §8→ §7Unseen Edge, Death Mark, Phantom Step, Severance\n§fGift §8→ §7your first blow from the shadows: +6 damage",
+     "§3§lSERMENT DU LINCEUL §8· §7Le Spectre\n§fRôle §8→ §7assassin, frapper depuis le noir\n§fSignature §8→ §7Fondu dans l'ombre\n§fBranche §8→ §7Lame invisible, Marque funèbre, Pas fantôme, Sentence\n§fDon §8→ §7ton premier coup sorti de l'ombre : +6 dégâts"),
 ]
 
 # --- Le pouvoir « vitrine » : visible sur l'écran d'origine, il ne fait rien d'autre que raconter.
 power("oaths", {
     "type": "apoli:simple",
-    "name": T("rvn.power.oaths.name", "§6The Four Oaths", "§6Les Quatre Serments"),
+    "name": T("rvn.power.oaths.name", "§6The Five Oaths", "§6Les Cinq Serments"),
     "description": dict(T("rvn.power.oaths.desc",
         "When your Dominion reaches its second tier, your Altar opens the Threshold. There you swear one oath, and it shapes all you will become. Hover the badges to read them.",
         "Quand ton Emprise atteint son deuxième palier, ton Autel ouvre le Seuil. Tu y prêtes un serment, et il façonne tout ce que tu deviendras. Survole les badges pour les lire."),
@@ -58,14 +61,14 @@ L("rvn.msg.renounced", "Your oath is broken. The Threshold opens again (key K)."
 wfn("oath/threshold", """
     # rvn:oath/threshold — le palier 2 vient d'être atteint : le Seuil s'ouvre.
     tellraw @s ["\\n",{"translate":"rvn.msg.threshold1","fallback":"The Threshold opens.","color":"gold","bold":true}]
-    tellraw @s {"translate":"rvn.msg.threshold2","fallback":"Four oaths wait beyond it: Iron, Shadows, Veil, Vigil. Press K and swear one.","color":"#E8E1CF","italic":true}
+    tellraw @s {"translate":"rvn.msg.threshold2","fallback":"Five oaths wait beyond it: Iron, Shadows, Veil, Vigil, Shroud. Press K and swear one.","color":"#E8E1CF","italic":true}
     playsound minecraft:block.beacon.activate player @s ~ ~ ~ 0.6 0.5
     playsound minecraft:entity.warden.heartbeat player @s ~ ~ ~ 1 0.6
     particle minecraft:soul ~ ~1 ~ 1.5 1 1.5 0.02 40
 """)
 L("rvn.msg.threshold1", "The Threshold opens.", "Le Seuil s'ouvre.")
-L("rvn.msg.threshold2", "Four oaths wait beyond it: Iron, Shadows, Veil, Vigil. Press K and swear one.",
-  "Quatre serments t'y attendent : le Fer, les Ombres, le Voile, la Veille. Touche K, et prête-en un.")
+L("rvn.msg.threshold2", "Five oaths wait beyond it: Iron, Shadows, Veil, Vigil, Shroud. Press K and swear one.",
+  "Cinq serments t'y attendent : le Fer, les Ombres, le Voile, la Veille, le Linceul. Touche K, et prête-en un.")
 
 wfn("oath/renounce", """
     # rvn:oath/renounce — bouton de l'Autel. Coûte 100 âmes déposées ; rvn:oath_queue fait le reste.

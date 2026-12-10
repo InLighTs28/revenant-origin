@@ -1,0 +1,27 @@
+{
+  "parent": "rvn:mark",
+  "name": {
+    "translate": "rvn.node.sever.n",
+    "fallback": "III · Severance"
+  },
+  "description": {
+    "translate": "rvn.node.sever.d",
+    "fallback": "Your blows deal +5 damage to a target under 30 % health."
+  },
+  "icon": {
+    "texture": "minecraft:textures/item/iron_sword.png",
+    "width": 16,
+    "height": 16
+  },
+  "frame": "goal",
+  "cost": {
+    "points": 1
+  },
+  "placement": [
+    14,
+    2
+  ],
+  "powers": [
+    "rvn:shroud/sever"
+  ]
+}

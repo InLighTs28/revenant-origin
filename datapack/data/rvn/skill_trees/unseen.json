@@ -1,0 +1,27 @@
+{
+  "parent": "rvn:oath_shroud",
+  "name": {
+    "translate": "rvn.node.unseen.n",
+    "fallback": "II · Unseen Edge"
+  },
+  "description": {
+    "translate": "rvn.node.unseen.d",
+    "fallback": "While sneaking or invisible, your blows deal +30 % damage."
+  },
+  "icon": {
+    "texture": "minecraft:textures/item/spyglass.png",
+    "width": 16,
+    "height": 16
+  },
+  "frame": "task",
+  "cost": {
+    "points": 1
+  },
+  "placement": [
+    12,
+    1
+  ],
+  "powers": [
+    "rvn:shroud/unseen"
+  ]
+}

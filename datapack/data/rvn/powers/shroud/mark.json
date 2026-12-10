@@ -1,0 +1,27 @@
+{
+  "type": "apoli:multiple",
+  "hidden": true,
+  "brand": {
+    "type": "apoli:target_action_on_hit",
+    "entity_action": {
+      "type": "apoli:apply_effect",
+      "effect": {
+        "effect": "minecraft:glowing",
+        "duration": 160,
+        "amplifier": 0,
+        "show_particles": false
+      }
+    }
+  },
+  "prey": {
+    "type": "apoli:modify_damage_dealt",
+    "target_condition": {
+      "type": "apoli:status_effect",
+      "effect": "minecraft:glowing"
+    },
+    "modifier": {
+      "operation": "multiply_total",
+      "amount": 0.2
+    }
+  }
+}

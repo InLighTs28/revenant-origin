@@ -14,24 +14,19 @@
 #    [I][II][⟡][III]                        recharges des touches
 
 TEX = f"{NS}:textures/gui/hud/"
-K = 4                    # les images sont peintes 4 fois plus fines que l'interface (voir rvn_hudart.py)
-X0, Y0 = 4, 4            # coin haut-gauche du HUD (pixels de l'interface)
-BX, BY = X0 + 32, Y0 + 9  # la double lame (passe sous l'emblème)
-F1, F2 = 107, 93         # largeur utile des barres d'Ancrage et d'âmes
-ROW = Y0 + 41            # rangée des pastilles
-CDY = Y0 + 50            # rangée des recharges
+X0, Y0 = 6, 12           # coin haut-gauche du médaillon (pixels de l'interface ; les volutes montent au-dessus)
+FA, FS = 108, 96         # largeur utile des barres d'Ancrage et d'âmes
+SLOTS = {1: (22, 12), 2: (32, 22), 3: (22, 32), 4: (12, 22)}   # cases du médaillon (voir rvn_hudart.py)
 
 
-def ov(tex, x, y, w, h, tw, th, u=0, v=0, rw=None, rh=None, cond=None, strength=1.0):
-    """Une image à l'écran. w, h : taille à l'écran ; rw, rh : taille de la zone lue dans la texture
-    (par défaut w*K, h*K : l'image haute définition est réduite). ATTENTION : region_width et
-    region_height sont des ENTIERS fixes dans Apoli (pas d'expression) ; x, y, width, height, u, v
-    acceptent des expressions."""
+def ov(tex, x, y, w, h, tw, th, u=0, v=0, rw=None, rh=None, cond=None):
+    """Une image à l'écran, en pixel art 1:1. ATTENTION : region_width / region_height sont des ENTIERS
+    fixes dans Apoli (pas d'expression) ; x, y, width, height, u, v acceptent des expressions."""
     e = {"texture": TEX + tex, "draw_mode": "texture", "draw_phase": "below_hud",
          "hide_with_hud": True, "visible_in_third_person": True, "anchor": "top_left",
          "x": x, "y": y, "width": w, "height": h, "u": u, "v": v,
-         "region_width": rw if rw is not None else w * K, "region_height": rh if rh is not None else h * K,
-         "texture_width": tw, "texture_height": th, "strength": strength,
+         "region_width": rw if rw is not None else w, "region_height": rh if rh is not None else h,
+         "texture_width": tw, "texture_height": th, "strength": 1.0,
          "red": 1.0, "green": 1.0, "blue": 1.0}
     if cond:
         e["condition"] = cond
@@ -42,48 +37,61 @@ def res(r, cmp, v):
     return {"type": "apoli:resource", "resource": f"{NS}:{r}", "comparison": cmp, "compare_to": v}
 
 
+def digits(x, y, val, res_id, n=3, hide_zero=False):
+    """n chiffres alignés à droite, sans zéros inutiles devant (chaque chiffre a sa condition)."""
+    out = []
+    for i in range(n):
+        p = 10 ** (n - 1 - i)
+        d = f"floor({val} / {p}) - 10 * floor({val} / {p * 10})"
+        cond = res(res_id, ">=", p) if (p > 1 or hide_zero) else None
+        out.append(ov("digits.png", x + i * 4, y, 4, 6, 44, 6, u=f"4 * ({d})", cond=cond))
+    return out
+
+
 S = "resource(rvn:souls_bar)"
 CAP = "max(1, resource(rvn:hud_cap))"
-A1 = f"floor({F1} * min(1, resource(rvn:anchor) / 100))"
-A2 = f"floor({F2} * min(1, {S} / {CAP}))"
+ANC = "resource(rvn:anchor)"
+A1 = f"floor({FA} * min(1, {ANC} / 100))"
+A2 = f"floor({FS} * min(1, {S} / {CAP}))"
 overlays = [
-    # --- les barres : remplissage entier, puis le « vide » posé par-dessus la part manquante
-    #     (le vide est une bande uniforme : l'étirer ne déforme rien), puis le cadre ---
-    ov("fill_anchor.png", BX + 6, BY + 6, F1, 8, F1 * K, 8 * K),
-    ov("track_anchor.png", f"{BX + 6} + {A1}", BY + 6, f"{F1} - {A1}", 8, K, 8 * K, rw=K, rh=8 * K),
-    ov("fill_souls.png", BX + 6, BY + 18, F2, 6, F2 * K, 6 * K),
-    ov("track_souls.png", f"{BX + 6} + {A2}", BY + 18, f"{F2} - {A2}", 6, K, 6 * K, rw=K, rh=6 * K),
-    ov("frame.png", BX, BY, 122, 30, 122 * K, 30 * K),
-    # --- l'emblème : argent, ou spectre quand on est une Ombre ---
-    ov("emblem.png", X0, Y0, 44, 57, 88 * K, 57 * K, cond=res("hud_ves", ">=", 1)),
-    ov("emblem.png", X0, Y0, 44, 57, 88 * K, 57 * K, u=44 * K, cond=res("hud_ves", "==", 0)),
-    # le palier d'Emprise en chiffres romains (bande de 6 cases : ◆, I, II, III, IV, V)
-    ov("numerals.png", X0 + 11, Y0 + 15, 22, 16, 132 * K, 16 * K, u=f"{22 * K} * resource(rvn:hud_emp)"),
+    # --- la plaque au nom, puis les barres (remplissage entier, le « vide » posé sur la part manquante,
+    #     le cadre par-dessus), tout ça passe SOUS le médaillon ---
+    ov("plate.png", X0 + 30, Y0 + 7, 124, 13, 124, 13),
+    ov("numerals.png", X0 + 112, Y0 + 10, 12, 7, 72, 7, u="12 * resource(rvn:hud_emp)"),
+    ov("fill_anchor.png", X0 + 38, Y0 + 23, FA, 6, FA, 6),
+    ov("track_anchor.png", f"{X0 + 38} + {A1}", Y0 + 23, f"{FA} - {A1}", 6, 1, 6, rw=1, rh=6),
+    ov("bar_anchor.png", X0 + 34, Y0 + 19, 118, 14, 118, 14),
+    ov("fill_souls.png", X0 + 41, Y0 + 35, FS, 3, FS, 3),
+    ov("track_souls.png", f"{X0 + 41} + {A2}", Y0 + 35, f"{FS} - {A2}", 3, 1, 3, rw=1, rh=3),
+    ov("bar_souls.png", X0 + 38, Y0 + 32, 104, 9, 104, 9),
+    # --- les volutes d'âme, puis le médaillon : ombre cerclée de spectre, translucide quand on est une Ombre ---
+    ov("wisps_up.png", X0 + 12, Y0 - 9, 22, 10, 22, 10),
+    ov("wisps_down.png", X0 + 12, Y0 + 44, 22, 10, 22, 10),
+    ov("medallion.png", X0, Y0, 45, 45, 90, 45, cond=res("hud_ves", ">=", 1)),
+    ov("medallion.png", X0, Y0, 45, 45, 90, 45, u=45, cond=res("hud_ves", "==", 0)),
 ]
-# --- l'Enveloppe : 4 plaques ---
-for i in range(4):
-    overlays.append(ov("pip_iron.png", X0 + 42 + i * 6, ROW, 5, 6, 10 * K, 6 * K,
-                       u=f"{5 * K} * min(1, max(0, resource(rvn:hud_ves) - {i}))"))
-# --- les âmes portées : flamme + 3 chiffres ---
-overlays.append(ov("soul.png", X0 + 68, ROW, 6, 7, 6 * K, 7 * K))
-DIG = [f"floor({S} / 100) - 10 * floor({S} / 1000)", f"floor({S} / 10) - 10 * floor({S} / 100)",
-       f"{S} - 10 * floor({S} / 10)"]
-for i, d in enumerate(DIG):
-    overlays.append(ov("digits.png", X0 + 75 + i * 4, ROW, 4, 7, 40 * K, 7 * K, u=f"{4 * K} * ({d})"))
-# --- la Marée funèbre : 3 charges ---
-for i in range(3):
-    overlays.append(ov("pip_soul.png", X0 + 92 + i * 7, ROW, 6, 6, 12 * K, 6 * K,
-                       u=f"{6 * K} * min(1, max(0, resource(rvn:dark_tide_bar) - {i}))"))
-# --- les recharges : 4 cases (I = active 1, II = active 2, voile = accroupi + active 2, III = active 3)
-for i in range(4):
-    cx = X0 + 42 + i * 16
-    overlays.append(ov("cd.png", cx, CDY, 14, 14, 56 * K, 14 * K, u=14 * K * i))
-    # un voile sombre sur l'intérieur de la case, qui descend à mesure que la recharge se termine
-    overlays.append(ov("cd_mask.png", cx + 2, CDY + 2, 10, f"floor(10 * resource(rvn:hud_c{i + 1}) / 100)", K, K,
-                       rw=K, rh=K, cond=res(f"hud_c{i + 1}", ">", 0)))
+# l'Ancrage écrit sur sa barre : « 72/100 »
+overlays += digits(X0 + 80, Y0 + 23, ANC, "anchor")
+overlays.append(ov("digits.png", X0 + 92, Y0 + 23, 4, 6, 44, 6, u=40))
+overlays += [ov("digits.png", X0 + 96 + i * 4, Y0 + 23, 4, 6, 44, 6, u=4 * d) for i, d in enumerate((1, 0, 0))]
+# l'Ascension (rang sans fin, après l'Emprise V) : « · 12 » après le chiffre romain
+overlays += digits(X0 + 126, Y0 + 10, "resource(rvn:hud_asc)", "hud_asc", hide_zero=True)
+# --- les recharges : un voile qui monte du bas de chaque case du médaillon ---
+for k, (cx, cy) in SLOTS.items():
+    overlays.append(ov("cd_mask.png", X0 + cx - 6, Y0 + cy - 6, 13, 13, 195, 13,
+                       u=f"13 * min(14, floor((14 * resource(rvn:hud_c{k}) + 99) / 100))",
+                       cond=res(f"hud_c{k}", ">", 0)))
+# --- les compteurs : âmes portées, charges de Marée, plaques de l'Enveloppe ---
+CY = Y0 + 42
+overlays.append(ov("counters.png", X0 + 38, CY, 9, 9, 27, 9, u=0))
+overlays += digits(X0 + 48, CY + 2, S, "souls_bar")
+overlays.append(ov("counters.png", X0 + 64, CY, 9, 9, 27, 9, u=9))
+overlays += digits(X0 + 74, CY + 2, "resource(rvn:dark_tide_bar)", "dark_tide_bar", n=1)
+overlays.append(ov("counters.png", X0 + 82, CY, 9, 9, 27, 9, u=18))
+overlays += digits(X0 + 92, CY + 2, "resource(rvn:hud_ves)", "hud_ves", n=1)
 
 hud = {"type": "apoli:multiple", "hidden": True, "draw": {"type": "apoli:overlay", "overlays": overlays}}
-for k, mx in (("cap", 1000), ("emp", 5), ("ves", 4), ("c1", 100), ("c2", 100), ("c3", 100), ("c4", 100)):
+for k, mx in (("cap", 1000), ("emp", 5), ("ves", 4), ("asc", 999), ("c1", 100), ("c2", 100), ("c3", 100), ("c4", 100)):
     hud[k] = {"type": "apoli:resource", "min": 0, "max": mx, "start_value": 0, "hud_render": {"should_render": False}}
 power("hud", hud)
 
@@ -98,7 +106,8 @@ hook("tick/player", "\n".join(
 sync = ["scoreboard players set #100 rvn.tmp 100",
         f"apoli:resource operation @s {NS}:hud_cap = @s rvn.cap",
         f"apoli:resource operation @s {NS}:hud_emp = @s rvn.emp",
-        f"apoli:resource operation @s {NS}:hud_ves = @s rvn.vessel"]
+        f"apoli:resource operation @s {NS}:hud_ves = @s rvn.vessel",
+        f"apoli:resource operation @s {NS}:hud_asc = @s rvn.asc"]
 for i in range(1, 5):
     sync += [f"scoreboard players operation #p rvn.tmp = @s rvn.cd{i}",
              "scoreboard players operation #p rvn.tmp *= #100 rvn.tmp",

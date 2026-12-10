@@ -1,0 +1,27 @@
+{
+  "parent": "rvn:oath_shroud",
+  "name": {
+    "translate": "rvn.node.mark.n",
+    "fallback": "II · Death Mark"
+  },
+  "description": {
+    "translate": "rvn.node.mark.d",
+    "fallback": "Your blows mark the target: it glows for 8 s, for you and your allies, and takes +20 % damage from you."
+  },
+  "icon": {
+    "texture": "minecraft:textures/block/target_top.png",
+    "width": 16,
+    "height": 16
+  },
+  "frame": "task",
+  "cost": {
+    "points": 1
+  },
+  "placement": [
+    14,
+    1
+  ],
+  "powers": [
+    "rvn:shroud/mark"
+  ]
+}

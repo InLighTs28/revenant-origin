@@ -6,7 +6,7 @@
   },
   "description": {
     "translate": "rvn.node.oath_iron.d",
-    "fallback": "You become the fortress. Signature: Shell of Sighs (secondary). Only one shadow may walk with you. Start of a branch: closes the other three oaths."
+    "fallback": "You become the fortress. Signature: Shell of Sighs (secondary). Only one shadow may walk with you. Start of a branch: closes the other oaths."
   },
   "icon": {
     "texture": "minecraft:textures/item/netherite_chestplate.png",
@@ -29,6 +29,7 @@
   "excludes": [
     "rvn:oath_shadow",
     "rvn:oath_veil",
-    "rvn:oath_vigil"
+    "rvn:oath_vigil",
+    "rvn:oath_shroud"
   ]
 }

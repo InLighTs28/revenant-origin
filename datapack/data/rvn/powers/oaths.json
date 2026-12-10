@@ -2,7 +2,7 @@
   "type": "apoli:simple",
   "name": {
     "translate": "rvn.power.oaths.name",
-    "fallback": "§6The Four Oaths"
+    "fallback": "§6The Five Oaths"
   },
   "description": {
     "translate": "rvn.power.oaths.desc",
@@ -44,6 +44,15 @@
       "text": {
         "translate": "rvn.badge.oath_vigil",
         "fallback": "§b§lOATH OF THE VIGIL §3· §fThe Keeper\n§bRole §3→ §fprotect your allies\n§bSignature §3→ §fSoul Bulwark\n§bBranch §3→ §fPact, Reprieve, Lantern, Beacon\n§bGift §3→ §fyour allies' kills feed you too (Pact)"
+      }
+    },
+    {
+      "type": "origins:tooltip",
+      "sprite": "rvn:textures/gui/badge/shadow.png",
+      "fallback": "origins:textures/gui/badge/isaacfanta/info.png",
+      "text": {
+        "translate": "rvn.badge.oath_shroud",
+        "fallback": "§3§lOATH OF THE SHROUD §3· §fThe Wraith\n§bRole §3→ §fassassin, strike from the dark\n§bSignature §3→ §fShadowmeld\n§bBranch §3→ §fUnseen Edge, Death Mark, Phantom Step, Severance\n§bGift §3→ §fyour first blow from the shadows: +6 damage"
       }
     },
     {

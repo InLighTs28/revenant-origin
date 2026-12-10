@@ -1,0 +1,45 @@
+{
+  "type": "apoli:active_self",
+  "name": {
+    "translate": "rvn.power.meld.name",
+    "fallback": "§3Shadowmeld"
+  },
+  "description": {
+    "translate": "rvn.power.meld.desc",
+    "fallback": "The Wraith does not hide in the dark. It becomes the dark, and the dark has no face.",
+    "color": "#E8E1CF"
+  },
+  "badges": [
+    {
+      "type": "origins:tooltip",
+      "sprite": "rvn:textures/gui/badge/shadow.png",
+      "fallback": "origins:textures/gui/badge/isaacfanta/info.png",
+      "text": {
+        "translate": "rvn.badge.meld",
+        "fallback": "§3§lSHADOWMELD\n§bKey §3→ §fsecondary, standing\n§bEffect §3→ §finvisible 6 s (10 s with The Unseen)\n§bFirst blow §3→ §c+6 damage§f, you reappear\n§bCooldown §3→ §f20 s"
+      }
+    }
+  ],
+  "key": {
+    "key": "key.origins.secondary_active",
+    "continuous": false
+  },
+  "cooldown": 400,
+  "condition": {
+    "type": "apoli:sneaking",
+    "inverted": true
+  },
+  "entity_action": {
+    "type": "apoli:and",
+    "actions": [
+      {
+        "type": "apoli:execute_command",
+        "command": "function rvn:hud/cd {s:2,t:400}"
+      },
+      {
+        "type": "apoli:execute_command",
+        "command": "function rvn:shroud/meld"
+      }
+    ]
+  }
+}

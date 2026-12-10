@@ -6,7 +6,7 @@
   },
   "description": {
     "translate": "rvn.node.oath_shadow.d",
-    "fallback": "Your Legion is your strength. Signature: Rally (secondary). Shadows rise as knights, +1 shadow at once. Start of a branch: closes the other three oaths."
+    "fallback": "Your Legion is your strength. Signature: Rally (secondary). Shadows rise as knights, +1 shadow at once. Start of a branch: closes the other oaths."
   },
   "icon": {
     "texture": "minecraft:textures/item/echo_shard.png",
@@ -28,6 +28,7 @@
   "excludes": [
     "rvn:oath_iron",
     "rvn:oath_veil",
-    "rvn:oath_vigil"
+    "rvn:oath_vigil",
+    "rvn:oath_shroud"
   ]
 }
