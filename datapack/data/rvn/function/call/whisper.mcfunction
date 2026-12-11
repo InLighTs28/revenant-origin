@@ -1,28 +1,11 @@
-# rvn:call/whisper — à l'Autel, 20 âmes déposées : souffle aux vivants une moitié de ton nom.
+# rvn:call/whisper — Autel, 20 âmes déposées : une Empreinte tombe aux pieds d'un vivant au hasard.
 execute if score @s rvn.bank matches ..19 run return run tellraw @s {"translate":"rvn.msg.poor","fallback":"Not enough banked souls.","color":"dark_gray"}
+execute unless entity @a[tag=!rvn.is_rvn] run return run tellraw @s {"translate":"rvn.name.nobody","fallback":"There is no one alive to hear you.","color":"dark_gray"}
 scoreboard players remove @s rvn.bank 20
-execute if score @s rvn.name matches 0 run tellraw @a[tag=!rvn.is_rvn] [{"translate":"rvn.call.whisper","fallback":"A voice beyond the veil promises power to whoever calls its name: %s","color":"dark_gray","italic":true,"with":[{"text":"§3V§ka§r§3e§kl§r§3-§kK§r§3o§kr§r§3","italic":false}]}]
-execute if score @s rvn.name matches 0 run tellraw @a[tag=!rvn.is_rvn] {"translate":"rvn.call.how","fallback":"(The Scrolls of the Calling tell how.)","color":"dark_gray"}
-execute if score @s rvn.name matches 1 run tellraw @a[tag=!rvn.is_rvn] [{"translate":"rvn.call.whisper","fallback":"A voice beyond the veil promises power to whoever calls its name: %s","color":"dark_gray","italic":true,"with":[{"text":"§3O§km§r§3m§kr§r§3a§kt§r§3h","italic":false}]}]
-execute if score @s rvn.name matches 1 run tellraw @a[tag=!rvn.is_rvn] {"translate":"rvn.call.how","fallback":"(The Scrolls of the Calling tell how.)","color":"dark_gray"}
-execute if score @s rvn.name matches 2 run tellraw @a[tag=!rvn.is_rvn] [{"translate":"rvn.call.whisper","fallback":"A voice beyond the veil promises power to whoever calls its name: %s","color":"dark_gray","italic":true,"with":[{"text":"§3S§ka§r§3d§kr§r§3u§ku§r§3n","italic":false}]}]
-execute if score @s rvn.name matches 2 run tellraw @a[tag=!rvn.is_rvn] {"translate":"rvn.call.how","fallback":"(The Scrolls of the Calling tell how.)","color":"dark_gray"}
-execute if score @s rvn.name matches 3 run tellraw @a[tag=!rvn.is_rvn] [{"translate":"rvn.call.whisper","fallback":"A voice beyond the veil promises power to whoever calls its name: %s","color":"dark_gray","italic":true,"with":[{"text":"§3K§ke§r§3t§kh§r§3i§ks§r§3-§kV§r§3a§kh§r§3l","italic":false}]}]
-execute if score @s rvn.name matches 3 run tellraw @a[tag=!rvn.is_rvn] {"translate":"rvn.call.how","fallback":"(The Scrolls of the Calling tell how.)","color":"dark_gray"}
-execute if score @s rvn.name matches 4 run tellraw @a[tag=!rvn.is_rvn] [{"translate":"rvn.call.whisper","fallback":"A voice beyond the veil promises power to whoever calls its name: %s","color":"dark_gray","italic":true,"with":[{"text":"§3M§ko§r§3r§kv§r§3a§kn§r§3e","italic":false}]}]
-execute if score @s rvn.name matches 4 run tellraw @a[tag=!rvn.is_rvn] {"translate":"rvn.call.how","fallback":"(The Scrolls of the Calling tell how.)","color":"dark_gray"}
-execute if score @s rvn.name matches 5 run tellraw @a[tag=!rvn.is_rvn] [{"translate":"rvn.call.whisper","fallback":"A voice beyond the veil promises power to whoever calls its name: %s","color":"dark_gray","italic":true,"with":[{"text":"§3U§kl§r§3g§kr§r§3a§kt§r§3h","italic":false}]}]
-execute if score @s rvn.name matches 5 run tellraw @a[tag=!rvn.is_rvn] {"translate":"rvn.call.how","fallback":"(The Scrolls of the Calling tell how.)","color":"dark_gray"}
-execute if score @s rvn.name matches 6 run tellraw @a[tag=!rvn.is_rvn] [{"translate":"rvn.call.whisper","fallback":"A voice beyond the veil promises power to whoever calls its name: %s","color":"dark_gray","italic":true,"with":[{"text":"§3T§kz§r§3e§kr§r§3a§kk§r§3","italic":false}]}]
-execute if score @s rvn.name matches 6 run tellraw @a[tag=!rvn.is_rvn] {"translate":"rvn.call.how","fallback":"(The Scrolls of the Calling tell how.)","color":"dark_gray"}
-execute if score @s rvn.name matches 7 run tellraw @a[tag=!rvn.is_rvn] [{"translate":"rvn.call.whisper","fallback":"A voice beyond the veil promises power to whoever calls its name: %s","color":"dark_gray","italic":true,"with":[{"text":"§3N§kh§r§3a§kl§r§3-§kD§r§3u§kr§r§3","italic":false}]}]
-execute if score @s rvn.name matches 7 run tellraw @a[tag=!rvn.is_rvn] {"translate":"rvn.call.how","fallback":"(The Scrolls of the Calling tell how.)","color":"dark_gray"}
-execute if score @s rvn.name matches 8 run tellraw @a[tag=!rvn.is_rvn] [{"translate":"rvn.call.whisper","fallback":"A voice beyond the veil promises power to whoever calls its name: %s","color":"dark_gray","italic":true,"with":[{"text":"§3V§ko§r§3r§kr§r§3a§ks§r§3k","italic":false}]}]
-execute if score @s rvn.name matches 8 run tellraw @a[tag=!rvn.is_rvn] {"translate":"rvn.call.how","fallback":"(The Scrolls of the Calling tell how.)","color":"dark_gray"}
-execute if score @s rvn.name matches 9 run tellraw @a[tag=!rvn.is_rvn] [{"translate":"rvn.call.whisper","fallback":"A voice beyond the veil promises power to whoever calls its name: %s","color":"dark_gray","italic":true,"with":[{"text":"§3I§ks§r§3h§kk§r§3a§ka§r§3l","italic":false}]}]
-execute if score @s rvn.name matches 9 run tellraw @a[tag=!rvn.is_rvn] {"translate":"rvn.call.how","fallback":"(The Scrolls of the Calling tell how.)","color":"dark_gray"}
-execute if score @s rvn.name matches 10 run tellraw @a[tag=!rvn.is_rvn] [{"translate":"rvn.call.whisper","fallback":"A voice beyond the veil promises power to whoever calls its name: %s","color":"dark_gray","italic":true,"with":[{"text":"§3D§kr§r§3e§kv§r§3u§kn§r§3","italic":false}]}]
-execute if score @s rvn.name matches 10 run tellraw @a[tag=!rvn.is_rvn] {"translate":"rvn.call.how","fallback":"(The Scrolls of the Calling tell how.)","color":"dark_gray"}
-execute if score @s rvn.name matches 11 run tellraw @a[tag=!rvn.is_rvn] [{"translate":"rvn.call.whisper","fallback":"A voice beyond the veil promises power to whoever calls its name: %s","color":"dark_gray","italic":true,"with":[{"text":"§3Z§ka§r§3h§kr§r§3i§km§r§3","italic":false}]}]
-execute if score @s rvn.name matches 11 run tellraw @a[tag=!rvn.is_rvn] {"translate":"rvn.call.how","fallback":"(The Scrolls of the Calling tell how.)","color":"dark_gray"}
-tellraw @s {"translate":"rvn.call.whispered","fallback":"Your whisper slips into the world of the living.","color":"#6FECDE","italic":true}
+tag @a remove rvn.w_to
+tag @r[tag=!rvn.is_rvn] add rvn.w_to
+execute at @p[tag=rvn.w_to] run function rvn:name/drop_here
+tellraw @a[tag=rvn.w_to] {"translate":"rvn.name.fell","fallback":"Something falls from nowhere at your feet. It is hard to look at.","color":"dark_aqua","italic":true}
+execute as @a[tag=rvn.w_to] at @s run playsound minecraft:ambient.soul_sand_valley.additions player @s ~ ~ ~ 1 0.7
+tellraw @s {"translate":"rvn.name.whispered","fallback":"Your Mark falls somewhere among the living. You do not know where.","color":"#9FE8DE","italic":true}
+tag @a remove rvn.w_to

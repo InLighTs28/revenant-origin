@@ -135,3 +135,14 @@ Raccourcis du menu :
 - [ ] *Se parjurer* : tu perds la moitié des âmes que tu portes et tu es affaibli. Un nouvel appel par ton vrai nom ne te parvient plus.
 - [ ] À deux joueurs : un vrai appel. L'invocateur voit les deux prix. Paie avec le sang : le Revenant tombe à −3 cœurs, et les retrouve à la fin.
 - [ ] À deux joueurs : le contractant tue des créatures, et le Revenant gagne 1 âme par créature. Si le contractant meurt, le Revenant gagne +25.
+
+## 14. Le Nom scellé
+
+- [ ] À l'éveil, ton nom s'affiche brouillé. Le texte change sans cesse et on ne peut pas le lire.
+- [ ] À l'Autel, section « La voix » :
+  - *[Court] / [Long]* et les 4 teintes changent l'aperçu ;
+  - *[Graver une Empreinte]* te donne un papier brillant au nom illisible.
+- [ ] À deux joueurs : donne l'Empreinte à ton ami. Il la jette dans un feu de camp des âmes, après avoir lu 3 parchemins. Tu reçois un vrai appel.
+- [ ] Réponds : tu vois [Des années] [Du sang] [Une âme]. Choisis, puis ton ami voit [Accepter] / [Refuser].
+- [ ] *[Brûler ton nom · 60]*, puis ton ami rejette une ancienne Empreinte : c'est un faux appel.
+- [ ] *[Laisser tomber une Empreinte]* : un papier apparaît aux pieds d'un vivant tiré au hasard.

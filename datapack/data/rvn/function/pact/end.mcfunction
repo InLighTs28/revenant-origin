@@ -9,3 +9,4 @@ scoreboard players set @a[tag=rvn.bound_c] rvn.pcome 0
 scoreboard players set #pcome rvn.tmp 0
 tag @a remove rvn.ctr
 tag @a remove rvn.bound_c
+tag @a remove rvn.ctr_soul

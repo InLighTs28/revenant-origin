@@ -19,8 +19,8 @@
               "components": {
                 "minecraft:custom_name": "{\"translate\": \"rvn.scroll.5\", \"fallback\": \"V · Of the Whisper\", \"color\": \"#6FECDE\", \"italic\": false}",
                 "minecraft:lore": [
-                  "{\"translate\": \"rvn.scroll.5.0\", \"fallback\": \"It whispers its own name to the living,\", \"color\": \"gray\", \"italic\": true}",
-                  "{\"translate\": \"rvn.scroll.5.1\", \"fallback\": \"but only ever by halves. Listen.\", \"color\": \"gray\", \"italic\": true}",
+                  "{\"translate\": \"rvn.scroll.5.0\", \"fallback\": \"It lets its Marks fall among the living,\", \"color\": \"gray\", \"italic\": true}",
+                  "{\"translate\": \"rvn.scroll.5.1\", \"fallback\": \"and may burn its name, to make them lie.\", \"color\": \"gray\", \"italic\": true}",
                   "{\"translate\": \"rvn.scroll.foot\", \"fallback\": \"A Scroll of the Calling\", \"color\": \"dark_aqua\", \"italic\": false}"
                 ],
                 "minecraft:custom_data": "{rvn_scroll:5}",

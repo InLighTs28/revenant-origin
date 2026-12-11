@@ -1,5 +1,22 @@
 # Changelog
 
+## 0.1.0-alpha.18 · The Sealed Name
+
+- **The true name is no longer a word.** It is a secret seal that no one ever sees, not even the Revenant. Wherever it shows, it is scrambled. It cannot be said, typed or traded in chat.
+- **The Revenant chooses its shape** at the Altar: short or long, and Ash, Soul, Blood or Void. This is all anyone sees of it.
+- **Marks of a Name** are the only way the name travels. At the Altar the Revenant can:
+  - *Carve a Mark* (10 banked souls) and hand it to whoever it chooses;
+  - *Let a Mark fall* (20) at the feet of a random living player;
+  - *Burn its name* (60): a new seal, and every Mark in circulation becomes a false name.
+- **The Calling** now burns a Mark in the soul campfire. The right seal is a true call. Any other Mark, or a paper renamed at the anvil, is a false call.
+- **The Revenant names its terms.** On a true call, the Revenant chooses what it demands:
+  - *Years*: 10 levels, for one day.
+  - *Blood*: 3 hearts, for three days.
+  - *A soul*: nothing now, for one day. If the caller dies during the Pact, the Revenant gets +60 souls.
+  
+  The caller then accepts or refuses.
+- The Scrolls of the Calling now describe the Marks.
+
 ## 0.1.0-alpha.17 · The Pact
 
 - **A true-name Calling now binds the Revenant.** When it arrives, the caller has 60 s to name the price: 10 levels (the Pact lasts one day, 20 min) or their blood (−3 hearts, three days, 1 h). They receive a *Sealed Contract*, and the Revenant gets 10 souls.

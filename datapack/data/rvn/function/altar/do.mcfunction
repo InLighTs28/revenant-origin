@@ -1,4 +1,12 @@
 # rvn:altar/do — aiguillage selon le bouton.
+execute if score @s rvn.menu matches 91 run function rvn:name/shape {k:1}
+execute if score @s rvn.menu matches 92 run function rvn:name/shape {k:2}
+execute if score @s rvn.menu matches 100 run function rvn:name/shape {k:10}
+execute if score @s rvn.menu matches 101 run function rvn:name/shape {k:11}
+execute if score @s rvn.menu matches 102 run function rvn:name/shape {k:12}
+execute if score @s rvn.menu matches 103 run function rvn:name/shape {k:13}
+execute if score @s rvn.menu matches 93 run function rvn:name/carve
+execute if score @s rvn.menu matches 94 run function rvn:name/rename
 execute if score @s rvn.menu matches 1 run function rvn:altar/deposit
 execute if score @s rvn.menu matches 2 run function rvn:altar/raise
 execute if score @s rvn.menu matches 11 run function rvn:altar/shape {w:"pillars",cost:20}

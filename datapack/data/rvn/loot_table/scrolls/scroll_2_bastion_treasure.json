@@ -19,8 +19,8 @@
               "components": {
                 "minecraft:custom_name": "{\"translate\": \"rvn.scroll.2\", \"fallback\": \"II · Of the Name\", \"color\": \"#6FECDE\", \"italic\": false}",
                 "minecraft:lore": [
-                  "{\"translate\": \"rvn.scroll.2.0\", \"fallback\": \"Write the name on paper, at the anvil.\", \"color\": \"gray\", \"italic\": true}",
-                  "{\"translate\": \"rvn.scroll.2.1\", \"fallback\": \"A whispered name is only half a name.\", \"color\": \"gray\", \"italic\": true}",
+                  "{\"translate\": \"rvn.scroll.2.0\", \"fallback\": \"The name cannot be spoken. It can only be carried.\", \"color\": \"gray\", \"italic\": true}",
+                  "{\"translate\": \"rvn.scroll.2.1\", \"fallback\": \"It gives its Mark to whom it pleases.\", \"color\": \"gray\", \"italic\": true}",
                   "{\"translate\": \"rvn.scroll.foot\", \"fallback\": \"A Scroll of the Calling\", \"color\": \"dark_aqua\", \"italic\": false}"
                 ],
                 "minecraft:custom_data": "{rvn_scroll:2}",

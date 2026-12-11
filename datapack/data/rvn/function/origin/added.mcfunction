@@ -11,3 +11,4 @@ function rvn:bound/id
 scoreboard players add @s rvn.cinek 0
 scoreboard players add @s rvn.asc 0
 function rvn:ascend/apply
+function rvn:name/ensure

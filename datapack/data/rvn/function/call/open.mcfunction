@@ -11,8 +11,8 @@ particle minecraft:sculk_soul ~ ~1 ~ 0.6 1 0.6 0.02 30
 playsound minecraft:ambient.soul_sand_valley.mood block @a ~ ~ ~ 2 0.6
 # vrai nom ? (#cn = numéro du nom, -1 = un nom faux)
 scoreboard players set #ok rvn.tmp 0
-execute as @a[scores={rvn.id=1..}] if score @s rvn.name = #cn rvn.tmp run scoreboard players set #ok rvn.tmp 1
-execute if score #ok rvn.tmp matches 1 as @a[scores={rvn.id=1..}] if score @s rvn.name = #cn rvn.tmp run function rvn:call/ring {k:1}
+execute as @a[scores={rvn.id=1..}] if score @s rvn.seal = #seal rvn.tmp run scoreboard players set #ok rvn.tmp 1
+execute if score #ok rvn.tmp matches 1 as @a[scores={rvn.id=1..}] if score @s rvn.seal = #seal rvn.tmp run function rvn:call/ring {k:1}
 execute if score #ok rvn.tmp matches 0 as @a[scores={rvn.id=1..}] run function rvn:call/ring {k:2}
 execute unless entity @a[scores={rvn.call=1..}] run tellraw @a[tag=rvn.caller] {"translate":"rvn.call.silence","fallback":"The fire burns your name away. Only silence answers.","color":"dark_gray","italic":true}
 execute unless entity @a[scores={rvn.call=1..}] run kill @e[type=minecraft:marker,tag=rvn.circle]

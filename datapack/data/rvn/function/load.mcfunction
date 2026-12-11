@@ -86,3 +86,7 @@ scoreboard objectives add rvn.forsw dummy
 scoreboard objectives add rvn.ckl dummy
 scoreboard objectives add rvn.ck minecraft.custom:minecraft.mob_kills
 scoreboard objectives add rvn.cdeath deathCount
+scoreboard objectives add rvn.seal dummy
+scoreboard objectives add rvn.nlen dummy
+scoreboard objectives add rvn.nhue dummy
+scoreboard objectives add rvn.pdem dummy
