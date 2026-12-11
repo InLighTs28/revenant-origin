@@ -16,3 +16,4 @@ function rvn:fig/off_sun
 function rvn:fig/off_meld
 tag @s remove rvn.is_rvn
 attribute @s minecraft:generic.max_health modifier remove rvn:ascension
+execute if entity @s[tag=rvn.bound_c] run function rvn:pact/end

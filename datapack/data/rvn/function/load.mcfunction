@@ -76,3 +76,13 @@ scoreboard objectives add rvn.sight dummy
 scoreboard objectives add rvn.uok dummy
 scoreboard objectives add rvn.ust dummy
 scoreboard objectives add rvn.wt dummy
+scoreboard objectives add rvn.order trigger
+scoreboard objectives add rvn.pact dummy
+scoreboard objectives add rvn.pactw dummy
+scoreboard objectives add rvn.pguard dummy
+scoreboard objectives add rvn.preap dummy
+scoreboard objectives add rvn.pcome dummy
+scoreboard objectives add rvn.forsw dummy
+scoreboard objectives add rvn.ckl dummy
+scoreboard objectives add rvn.ck minecraft.custom:minecraft.mob_kills
+scoreboard objectives add rvn.cdeath deathCount

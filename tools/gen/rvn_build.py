@@ -1382,6 +1382,7 @@ exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "rvn_hud.py")
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "rvn_ascend.py"), encoding="utf-8").read())
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "rvn_polish.py"), encoding="utf-8").read())
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "rvn_living.py"), encoding="utf-8").read())
+exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "rvn_pact.py"), encoding="utf-8").read())
 
 # ===========================================================================
 # 5. Langues (resource pack)

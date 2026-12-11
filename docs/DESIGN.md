@@ -248,3 +248,12 @@ Un désert gris et plat, nuit éternelle, brume épaisse, cendres qui flottent, 
 Derrière le voile, le Revenant murmure. Il promet la puissance à qui dira son nom. Les vivants dressent un feu des âmes et l'appellent. Avec le vrai nom, un pacte les lie : il vient, et tient parole. Avec un faux nom, rien ne le retient : il vient libre, l'âme de l'invocateur lui est due, et il en trempe son Enveloppe.
 
 Le récit s'inspire de l'idée d'un tyran ramené par des invocateurs qui se trompent sur son nom. Les noms, le rituel et les récompenses sont propres au Revenant. Le code est dans `tools/gen/rvn_calling.py`.
+
+## Le Pacte (alpha.17)
+
+L'appel par le vrai nom lie le Revenant à l'invocateur, qui devient son **contractant**.
+- **Sceau** : l'invocateur fixe le prix, soit 10 niveaux pour un jour, soit 3 cœurs pour trois jours. Il reçoit le Contrat scellé.
+- **Ordres** : Viens, Garde-moi, Moissonne, Ordonne (un ordre libre dit dans le chat), Libère-le.
+- **Dîme** : chaque créature tuée par le contractant donne une âme au Revenant.
+- **Parjure** : le Revenant peut toujours désobéir, mais il le paie. Il perd la moitié des âmes qu'il porte, subit Faiblesse et ne peut répondre à aucun appel pendant un jour. Le contractant récupère son prix.
+- **Mort du contractant** : son âme revient au Revenant.

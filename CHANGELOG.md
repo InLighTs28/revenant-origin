@@ -1,5 +1,20 @@
 # Changelog
 
+## 0.1.0-alpha.17 · The Pact
+
+- **A true-name Calling now binds the Revenant.** When it arrives, the caller has 60 s to name the price: 10 levels (the Pact lasts one day, 20 min) or their blood (−3 hearts, three days, 1 h). They receive a *Sealed Contract*, and the Revenant gets 10 souls.
+- **Orders.** The contractor sneaks with the Contract in hand to open the menu:
+  - *Come*: the Revenant is torn to their side after a 5-second warning. Once a minute.
+  - *Guard me*: for 3 min. Within 24 blocks, the contractor gets Resistance and the Revenant Strength. Beyond 48 blocks, the Pact drains 20 Anchor per second.
+  - *Reap for me*: for 3 min, every soul taken gives the contractor 4 XP.
+  - *Command*: a free order said in chat. The Revenant must *Obey* or *Break the Pact*.
+  - *Release it*: ends the Pact, and the Revenant gets +20 souls.
+- **Tithe.** Every mob the contractor kills gives the Revenant 1 soul.
+- **Endings.** The Pact can end in three ways:
+  - Time runs out.
+  - The contractor dies: their soul goes to the Revenant (+25).
+  - The Revenant forswears: it loses half the souls it carries, gets Weakness II for 5 min and cannot answer any call for one day. The contractor gets their price back.
+
 ## 0.1.0-alpha.16 · Nothing to See Here
 
 - **The secret is kept.** On the origin screen, *Mortal* looks like an ordinary joke origin: bread icon, impact 0, two harmless traits ("Perfectly Ordinary", "Nothing to See Here") and a one-word teaser ("Usually."). The power that triggers the awakening is hidden. Nothing about the Revenant shows until you wake up as one.

@@ -121,3 +121,17 @@ Raccourcis du menu :
 - [ ] Nouveau monde : la page « Mortel » ne montre rien du Revenant (pain, deux traits anodins, « D'habitude. »).
 - [ ] Va loin du parvis dans les Confins (terrain neuf) : colonnes brisées, piliers d'os, lanternes d'âmes.
 - [ ] Des lueurs d'âmes dérivent autour de toi ; marche dedans : +2 âmes, un son, et un murmure la première fois.
+
+## 13. Le Pacte
+
+- [ ] Seul : `/function rvn:debug`, puis `[Seal with me]`. Tu reçois le Contrat scellé et le message « LIÉ ».
+- [ ] Accroupis-toi avec le Contrat en main : le menu des ordres s'ouvre.
+- [ ] Teste chaque ordre :
+  - *Viens* : avertissement, puis téléportation 5 s après.
+  - *Garde-moi* : Résistance et Force.
+  - *Moissonne* : de l'XP pour chaque âme.
+  - *Ordonne* : boutons [Obéir] / [Se parjurer].
+  - *Libère-le* : +20 âmes.
+- [ ] *Se parjurer* : tu perds la moitié des âmes que tu portes et tu es affaibli. Un nouvel appel par ton vrai nom ne te parvient plus.
+- [ ] À deux joueurs : un vrai appel. L'invocateur voit les deux prix. Paie avec le sang : le Revenant tombe à −3 cœurs, et les retrouve à la fin.
+- [ ] À deux joueurs : le contractant tue des créatures, et le Revenant gagne 1 âme par créature. Si le contractant meurt, le Revenant gagne +25.

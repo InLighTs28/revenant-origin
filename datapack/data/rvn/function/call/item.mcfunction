@@ -1,4 +1,5 @@
 # rvn:call/item — en tant qu'un objet posé dans un feu de camp des âmes. Quel nom porte-t-il ?
+execute if data entity @s Item.components."minecraft:custom_data".rvn_contract run return 0
 execute if data entity @s Item.components."minecraft:custom_data".rvn_scroll run return 0
 scoreboard players set #cn rvn.tmp -2
 execute if data entity @s Item.components."minecraft:custom_name" run scoreboard players set #cn rvn.tmp -1

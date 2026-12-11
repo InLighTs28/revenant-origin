@@ -88,3 +88,5 @@ execute if score #u rvn.tmp matches 0 if dimension rvn:ashen_reach run function 
 execute if entity @s[tag=rvn.possessing] if score @s rvn.ust matches 1.. run scoreboard players remove @s rvn.ust 1
 execute if dimension rvn:ashen_reach if score @s rvn.cinek matches 0 run function rvn:reach/wisp_near
 execute if score #h rvn.tmp matches 0 if dimension rvn:ashen_reach if score @s rvn.cinek matches 0 run function rvn:reach/wisps
+execute if entity @s[tag=rvn.bound_c] run function rvn:pact/bound_tick
+execute if score @s rvn.forsw matches 1.. run scoreboard players remove @s rvn.forsw 1

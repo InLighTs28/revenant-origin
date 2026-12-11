@@ -12,3 +12,4 @@ execute if entity @s[tag=rvn.p_night] if predicate rvn:night run scoreboard play
 $execute if score @s rvn.emp matches 5.. if score @s rvn.vessel matches 4 run scoreboard players add @s rvn.souls $(n)
 function rvn:souls/clamp
 advancement grant @s only rvn:revenant/first_soul
+execute if score @s rvn.preap matches 1.. run xp add @a[tag=rvn.ctr] 4 points

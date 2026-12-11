@@ -1,0 +1,5 @@
+tellraw @s ["\n",{"text":"────────────────────","color":"#24474A"}]
+tellraw @s [{"text":"  ","color":"#2E8A8A"},{"translate": "rvn.pact.bound", "fallback": "BOUND", "color": "#6FECDE", "bold": true}]
+tellraw @s [{"text":"  ","color":"#2E8A8A"},{"translate": "rvn.pact.bound_d", "fallback": "%s holds your contract. You come when called. You may defy them, but an oathbreaker pays.", "color": "gray", "with": [{"selector": "@p[tag=rvn.ctr]", "color": "white"}]}]
+tellraw @s [{"text":"  ","color":"#2E8A8A"},{"translate": "rvn.pact.tithe", "fallback": "Every life they take feeds you one soul.", "color": "dark_aqua"}]
+tellraw @s [{"text":"────────────────────","color":"#24474A"}]
