@@ -1,0 +1,11 @@
+{
+  "type": "apoli:simple",
+  "name": {
+    "translate": "rvn.power.tale.name",
+    "fallback": "Nothing to See Here"
+  },
+  "description": {
+    "translate": "rvn.power.tale.desc",
+    "fallback": "This origin does nothing. Really. Pick it if you like a challenge."
+  }
+}

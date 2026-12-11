@@ -28,5 +28,19 @@
   "spawners": {},
   "spawn_costs": {},
   "carvers": {},
-  "features": []
+  "features": [
+    [],
+    [],
+    [],
+    [],
+    [
+      "rvn:ruin_column"
+    ],
+    [],
+    [],
+    [],
+    [],
+    [],
+    []
+  ]
 }

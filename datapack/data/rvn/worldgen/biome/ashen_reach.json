@@ -28,5 +28,23 @@
   "spawners": {},
   "spawn_costs": {},
   "carvers": {},
-  "features": []
+  "features": [
+    [],
+    [],
+    [],
+    [
+      "minecraft:fossil_upper"
+    ],
+    [
+      "rvn:ruin_column",
+      "rvn:ruin_stump",
+      "rvn:soul_lamp"
+    ],
+    [],
+    [],
+    [],
+    [],
+    [],
+    []
+  ]
 }

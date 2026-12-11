@@ -13,3 +13,5 @@ execute if score @s rvn.sight matches 1.. unless dimension rvn:ashen_reach unles
 execute if score @s rvn.sight matches 1.. unless dimension rvn:ashen_reach unless entity @s[tag=rvn.h_dark] run tag @s add rvn.h_dark
 execute if score @s rvn.emp matches 2.. unless entity @s[tag=rvn.h_emp2] run tellraw @s ["",{"text":"  ✦ ","color":"#2E8A8A"},{"translate":"rvn.hint.emp2","fallback":"Your Dominion grows. Some doors that were closed are not anymore.","color":"#8FB8B4","italic":true}]
 execute if score @s rvn.emp matches 2.. unless entity @s[tag=rvn.h_emp2] run tag @s add rvn.h_emp2
+execute if entity @e[type=minecraft:marker,tag=rvn.wisp,distance=..10] unless entity @s[tag=rvn.h_wisp] run tellraw @s ["",{"text":"  ✦ ","color":"#2E8A8A"},{"translate":"rvn.hint.wisp","fallback":"Lost souls drift through the Reach. They come to you if you let them.","color":"#8FB8B4","italic":true}]
+execute if entity @e[type=minecraft:marker,tag=rvn.wisp,distance=..10] run tag @s add rvn.h_wisp

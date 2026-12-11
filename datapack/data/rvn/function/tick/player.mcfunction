@@ -86,3 +86,5 @@ scoreboard players operation #v rvn.tmp %= #v5 rvn.tmp
 execute if score #v rvn.tmp matches 0 run function rvn:sight/tick
 execute if score #u rvn.tmp matches 0 if dimension rvn:ashen_reach run function rvn:reach/beacon
 execute if entity @s[tag=rvn.possessing] if score @s rvn.ust matches 1.. run scoreboard players remove @s rvn.ust 1
+execute if dimension rvn:ashen_reach if score @s rvn.cinek matches 0 run function rvn:reach/wisp_near
+execute if score #h rvn.tmp matches 0 if dimension rvn:ashen_reach if score @s rvn.cinek matches 0 run function rvn:reach/wisps

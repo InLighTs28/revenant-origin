@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.0-alpha.16 · Nothing to See Here
+
+- **The secret is kept.** On the origin screen, *Mortal* looks like an ordinary joke origin: bread icon, impact 0, two harmless traits ("Perfectly Ordinary", "Nothing to See Here") and a one-word teaser ("Usually."). The power that triggers the awakening is hidden. Nothing about the Revenant shows until you wake up as one.
+- **A living Reach** (new chunks only): broken deepslate columns and stumps, bone pillars, soul lamps, and buried fossils, depending on the biome.
+- **Lost souls**: small soul lights drift around the Revenant in the Reach (3 at most). Walking into one gathers it (+2 souls). They fade after 2 minutes. A whisper points at them the first time.
+
 ## 0.1.0-alpha.15 · Refused
 
 - **You start mortal.** The origin screen offers *Mortal*: an ordinary life, with no powers. The Revenant can no longer be chosen there. The first killing blow does not kill: a short cinematic plays (*Your heart stops… but something will not let you go*), then you become the Revenant and wake up in the Ashen Reach. There is only one per world: if the place is taken, the mortal really dies.

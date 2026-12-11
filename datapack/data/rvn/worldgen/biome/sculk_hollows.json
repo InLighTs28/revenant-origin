@@ -28,5 +28,20 @@
   "spawners": {},
   "spawn_costs": {},
   "carvers": {},
-  "features": []
+  "features": [
+    [],
+    [],
+    [],
+    [],
+    [
+      "rvn:ruin_stump",
+      "rvn:soul_lamp"
+    ],
+    [],
+    [],
+    [],
+    [],
+    [],
+    []
+  ]
 }

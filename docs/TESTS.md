@@ -115,3 +115,9 @@ Raccourcis du menu :
 - [ ] Dans un nouveau monde, l'écran des origines propose « Mortel » et plus « Revenant ».
 - [ ] Marée (3 charges) au milieu de plusieurs zombies : ils prennent des dégâts toutes les secondes, même juste après un coup d'épée.
 - [ ] Les murmures (« ✦ ») apparaissent une seule fois chacun.
+
+## 12. Origine déguisée, Confins vivants
+
+- [ ] Nouveau monde : la page « Mortel » ne montre rien du Revenant (pain, deux traits anodins, « D'habitude. »).
+- [ ] Va loin du parvis dans les Confins (terrain neuf) : colonnes brisées, piliers d'os, lanternes d'âmes.
+- [ ] Des lueurs d'âmes dérivent autour de toi ; marche dedans : +2 âmes, un son, et un murmure la première fois.

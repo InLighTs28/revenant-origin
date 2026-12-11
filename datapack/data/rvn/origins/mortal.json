@@ -6,15 +6,17 @@
   },
   "description": {
     "translate": "rvn.origin.mortal.d",
-    "fallback": "An ordinary life, in an ordinary body. Nothing special about you.\n\nNot yet.",
+    "fallback": "Just a human. No powers, no weaknesses, no surprises.\n\nPeople live, people die. That is how it goes.\n\nUsually.",
     "color": "#B8B2A6"
   },
   "icon": {
-    "id": "minecraft:candle"
+    "id": "minecraft:bread"
   },
   "order": 199,
   "impact": 0,
   "powers": [
+    "rvn:mortal_plain",
+    "rvn:mortal_tale",
     "rvn:mortal_fate"
   ]
 }

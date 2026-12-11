@@ -75,3 +75,4 @@ scoreboard objectives add rvn.asct dummy
 scoreboard objectives add rvn.sight dummy
 scoreboard objectives add rvn.uok dummy
 scoreboard objectives add rvn.ust dummy
+scoreboard objectives add rvn.wt dummy

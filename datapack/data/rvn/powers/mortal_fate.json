@@ -1,14 +1,6 @@
 {
   "type": "apoli:multiple",
-  "name": {
-    "translate": "rvn.power.mortal.name",
-    "fallback": "§fOnly Human"
-  },
-  "description": {
-    "translate": "rvn.power.mortal.desc",
-    "fallback": "You live, you bleed, you will die. Most souls go quietly when they do.",
-    "color": "#B8B2A6"
-  },
+  "hidden": true,
   "fate": {
     "type": "apoli:prevent_death",
     "condition": {

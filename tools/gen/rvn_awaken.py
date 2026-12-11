@@ -31,24 +31,30 @@ open(_tp, "w", encoding="utf-8", newline="\n").write(_ts)
 
 # --------------------------------------------------------------------- 1. l'origine « Mortel »
 power("mortal_fate", {
-    "type": "apoli:multiple",
-    "name": T("rvn.power.mortal.name", "§7Only Human", "§7Rien qu'un humain"),
-    "description": dict(T("rvn.power.mortal.desc",
-        "You live, you bleed, you will die. Most souls go quietly when they do.",
-        "Tu vis, tu saignes, tu mourras. La plupart des âmes s'en vont sans bruit."), color="#B8B2A6"),
+    # Caché : l'écran des origines ne doit rien dévoiler (le Mortel a l'air d'une origine « pour rire »).
+    "type": "apoli:multiple", "hidden": True,
     "fate": {"type": "apoli:prevent_death",
              "condition": {"type": "apoli:scoreboard", "objective": "rvn.fate", "comparison": "<", "compare_to": 1},
              "entity_action": cmd(f"function {NS}:awaken/start")},
     "tick": {"type": "apoli:action_over_time", "interval": 1,
              "entity_action": cmd(f"function {NS}:awaken/mortal_tick")},
 })
+# Deux « pouvoirs » de façade, sans effet : la page ressemble à n'importe quelle origine.
+power("mortal_plain", {"type": "apoli:simple",
+    "name": T("rvn.power.plain.name", "Perfectly Ordinary", "Parfaitement ordinaire"),
+    "description": T("rvn.power.plain.desc", "No gifts. No curses. You eat, sleep and bleed like everybody else.",
+                     "Aucun don. Aucune malédiction. Tu manges, tu dors et tu saignes comme tout le monde.")})
+power("mortal_tale", {"type": "apoli:simple",
+    "name": T("rvn.power.tale.name", "Nothing to See Here", "Rien à voir ici"),
+    "description": T("rvn.power.tale.desc", "This origin does nothing. Really. Pick it if you like a challenge.",
+                     "Cette origine ne fait rien. Vraiment. Prends-la si tu aimes les défis.")})
 wjson(f"data/{NS}/origins/mortal.json", {
     "name": dict(T("rvn.origin.mortal", "Mortal", "Mortel"), color="#D8D2C4"),
     "description": dict(T("rvn.origin.mortal.d",
-        "An ordinary life, in an ordinary body. Nothing special about you.\n\nNot yet.",
-        "Une vie ordinaire, dans un corps ordinaire. Rien de spécial en toi.\n\nPas encore."), color="#B8B2A6"),
-    "icon": {"id": "minecraft:candle"}, "order": 199, "impact": 0,
-    "powers": [f"{NS}:mortal_fate"]})
+        "Just a human. No powers, no weaknesses, no surprises.\n\nPeople live, people die. That is how it goes.\n\nUsually.",
+        "Juste un humain. Pas de pouvoirs, pas de faiblesses, pas de surprises.\n\nOn vit, on meurt. C'est comme ça.\n\nD'habitude."), color="#B8B2A6"),
+    "icon": {"id": "minecraft:bread"}, "order": 199, "impact": 0,
+    "powers": [f"{NS}:mortal_plain", f"{NS}:mortal_tale", f"{NS}:mortal_fate"]})
 wjson("data/origins/origin_layers/origin.json", {"replace": False, "origins": [f"{NS}:mortal", f"{NS}:revenant"]})
 _op = os.path.join(DP, "data", NS, "origins", "revenant.json")
 _o = json.load(open(_op, encoding="utf-8"))

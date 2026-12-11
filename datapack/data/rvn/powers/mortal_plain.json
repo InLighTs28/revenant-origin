@@ -1,0 +1,11 @@
+{
+  "type": "apoli:simple",
+  "name": {
+    "translate": "rvn.power.plain.name",
+    "fallback": "Perfectly Ordinary"
+  },
+  "description": {
+    "translate": "rvn.power.plain.desc",
+    "fallback": "No gifts. No curses. You eat, sleep and bleed like everybody else."
+  }
+}
